@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-28T15:46:19Z",
+  "updated_at": "2026-11-29T11:49:35Z",
   "match": {
     "home": "Como",
     "away": "Juventus",
@@ -35,13 +35,13 @@
   },
   "updates": [
     {
-      "category": "Condizioni",
-      "title": "Verso Como: Nico Gonzalez verso il forfait, attesi Kalulu ed Ekhator",
-      "summary": "Kalulu ha recuperato ed Ekhator ha lavorato a parte per precauzione. Entrambi sono attesi nella lista; Nico Gonzalez dovrebbe restare fuori.",
-      "detail": "Dopo la rifinitura del 28 novembre, Kalulu ed Ekhator sono indicati come disponibili per la trasferta. Nico Gonzalez è segnalato in uscita dalla lista. I convocati ufficiali non sono ancora stati pubblicati.",
-      "source": "Tuttomercatoweb",
-      "source_url": "https://www.tuttomercatoweb.com/serie-a/ekhator-kalulu-recuperati-como-ultime-juventus-rientrare-nico-gonzalez-2298400",
-      "published_at": "2026-11-28T12:45:00Z",
+      "category": "Convocati",
+      "title": "Como-Juventus: Kalulu ed Ekhator convocati, fuori Nico Gonzalez",
+      "summary": "Kalulu rientra tra i 23 convocati per il Sinigaglia. C'è anche Ekhator, mentre Nico Gonzalez non figura nella lista.",
+      "detail": "La lista ufficiale per la 13ª giornata di Serie A conferma Pierre Kalulu e Jeff Ekhator. Nico Gonzalez non è stato convocato.",
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-como-juventus-i-convocati",
+      "published_at": "2026-11-29T09:07:04.096Z",
       "significant": true
     },
     {

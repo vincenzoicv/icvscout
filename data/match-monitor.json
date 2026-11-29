@@ -1,48 +1,12 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T14:42:32Z",
+  "updated_at": "2026-11-29T21:49:42Z",
   "match": {
-    "home": "Como",
-    "away": "Juventus",
-    "kickoff": "2026-11-29T19:45:00Z",
-    "competition": "Serie A"
+    "home": "Juventus",
+    "away": "Sassuolo",
+    "kickoff": "2026-12-03T20:00:00Z",
+    "competition": "Coppa Italia"
   },
-  "formation": {
-    "status": "Probabile",
-    "module": "4-3-3",
-    "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni/juventus",
-    "updated_at": "2026-11-28T15:46:19Z",
-    "players": [
-      {"name": "Vicario", "x": 0, "z": 7.4},
-      {"name": "Çelik", "x": 4.5, "z": 4.5},
-      {"name": "Bremer", "x": 1.5, "z": 4.5},
-      {"name": "Lucumí", "x": -1.5, "z": 4.5},
-      {"name": "Cambiaso", "x": -4.5, "z": 4.5},
-      {"name": "McKennie", "x": 3.6, "z": 0.5},
-      {"name": "Douglas Luiz", "x": 0, "z": 0.5},
-      {"name": "Koopmeiners", "x": -3.6, "z": 0.5},
-      {"name": "Kolo Muani", "x": 3.6, "z": -5},
-      {"name": "Woltemade", "x": 0, "z": -5.8},
-      {"name": "Alajbegović", "x": -3.6, "z": -5}
-    ],
-    "details": [
-      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
-      {"label": "Ballottaggio", "text": "Cambiaso-Cabal sulla sinistra."},
-      {"label": "Squalificati", "text": "Nessuno segnalato."},
-      {"label": "Indisponibili", "text": "Yildiz, Locatelli, Thuram, Grabara e Nico Gonzalez."}
-    ]
-  },
-  "updates": [
-    {
-      "category": "Convocati",
-      "title": "Como-Juventus: Kalulu ed Ekhator convocati, fuori Nico Gonzalez",
-      "summary": "Kalulu rientra tra i 23 convocati per il Sinigaglia. C'è anche Ekhator, mentre Nico Gonzalez non figura nella lista.",
-      "detail": "La lista ufficiale per la 13ª giornata di Serie A conferma Pierre Kalulu e Jeff Ekhator. Nico Gonzalez non è stato convocato.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-como-juventus-i-convocati",
-      "published_at": "2026-11-29T09:07:04.096Z",
-      "significant": true
-    }
-  ]
+  "formation": null,
+  "updates": []
 }

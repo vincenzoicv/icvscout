@@ -27,9 +27,9 @@ test('Serie A rounds 6-19 use the confirmed dates and Rome kickoffs',async()=>{
   for(const [round,home,away,kickoff] of fixtures){
     const event=calendar.split('BEGIN:VEVENT').find(item=>item.includes(`UID:juventus-serie-a-2026-27-g${round}@`));
     assert.ok(event,`manca la ${round}ª giornata`);
-    assert.match(event,new RegExp(`SUMMARY:Serie A: ${home} - ${away}`));
+    assert.match(event,round === 13 ? /SUMMARY:Juventus: Como 3-0 Juventus/ : new RegExp(`SUMMARY:Serie A: ${home} - ${away}`));
     assert.match(event,new RegExp(`DTSTART:${kickoff}`));
-    assert.match(event,new RegExp(round >= 12 ? 'LAST-MODIFIED:20260925T000000Z' : 'LAST-MODIFIED:20260903T124600Z'));
+    assert.match(event,new RegExp(round === 13 ? 'LAST-MODIFIED:20261129T214047Z' : round >= 12 ? 'LAST-MODIFIED:20260925T000000Z' : 'LAST-MODIFIED:20260903T124600Z'));
     if (round === 12) assert.match(event,/Diretta: DAZN/);
     else if (round <= 11) assert.match(event,/quando-si-gioca-anticipi-e-posticipi-fino-alla-12a-giornata/);
     else assert.match(event,/il-calendario-della-juventus-nella-serie-a-2026-27/);
@@ -82,11 +82,21 @@ test('the public match detail corrects an archived stale 15th-round date',async 
 
 test('the match page has an official scheduled fallback without a match report',async t=>{
   t.mock.method(Date,'now',()=>Date.parse('2026-11-23T12:00:00Z'));
-  const response=await onRequest({request:new Request('https://example.test/api/public/match?date=2026-11-29T19%3A45%3A00.000Z&home=Como&away=Juventus'),env:{}});
+  const response=await onRequest({request:new Request('https://example.test/api/public/match?date=2026-12-06T17%3A00%3A00.000Z&home=Juventus&away=Udinese'),env:{}});
   const body=await response.json();
   assert.equal(response.status,200);
-  assert.equal(body.date,'2026-11-29T19:45:00Z');
+  assert.equal(body.date,'2026-12-06T17:00:00Z');
   assert.equal(body.status,'scheduled');
+});
+
+test('verified Como final preserves stoppage time and both goals by Douvikas',async()=>{
+  const response=await onRequest({request:new Request('https://example.test/api/public/match?match_id=558511'),env:{}});
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.deepEqual([body.status,body.homeScore,body.awayScore],['finished',3,0]);
+  assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.injuryTime,goal.player]),[
+    [45,1,'Nico Paz'],[63,null,'Douvikas'],[80,null,'Douvikas'],
+  ]);
 });
 
 test('Coppa Italia match page exposes its official round and kickoff',async t=>{

@@ -934,8 +934,8 @@ function verifiedFinal(date, competition, matchday, home, away, homeScore, awayS
         score: { fullTime: { home: homeScore, away: awayScore } }, matchday, venue,
       },
     },
-    goals: goals.map(([minute, name, side]) => ({
-      minute, scorer: { name }, team: { name: side === "home" ? home : away }, type: "REGULAR",
+    goals: goals.map(([minute, name, side, injuryTime]) => ({
+      minute, injuryTime, scorer: { name }, team: { name: side === "home" ? home : away }, type: "REGULAR",
     })),
     homeLineup: homeLineup.map(name => ({ name })),
     awayLineup: awayLineup.map(name => ({ name })),
@@ -943,6 +943,13 @@ function verifiedFinal(date, competition, matchday, home, away, homeScore, awayS
 }
 
 const VERIFIED_PUBLIC_MATCH_DETAILS = {
+  "558511": { ...verifiedFinal("2026-11-29T19:45:00Z", "Serie A", 13, "Como 1907", "Juventus FC", 3, 0,
+    "Stadio Giuseppe Sinigaglia · Como", "serie-a-como-juventus-il-tabellino", [
+      [45, "Nico Paz", "home", 1], [63, "Douvikas", "home"], [80, "Douvikas", "home"],
+    ], ["Butez", "Couto", "Ramon", "Chalobah", "Valle", "Milla", "Perrone", "Da Cunha", "Nico Paz", "Baturina", "Douvikas"],
+    ["Vicario", "Kalulu", "Bremer", "Lucumí", "Çelik", "McKennie", "Sarr", "Koopmeiners", "Cambiaso", "Kolo Muani", "Woltemade"]),
+    updatedAt: "2026-11-29T21:40:47.760Z",
+  },
   "558552": verifiedFinal("2026-10-28T19:45:00Z", "Serie A", 9, "Genoa CFC", "Juventus FC", 2, 0,
     "Stadio Luigi Ferraris · Genova", "serie-a-genoa-juventus-il-tabellino", [
       [12, "Ehizibue", "home"], [28, "Baldanzi", "home"],
@@ -4108,7 +4115,7 @@ async function juventusCalendar(request, env, context) {
     const end = kickoff ? new Date(kickoff.getTime() + 2 * 60 * 60 * 1000) : null;
     const home = fixture.home;
     const away = fixture.away;
-    const verified = fixture.code === "EL" && VERIFIED_PUBLIC_MATCH_DETAILS[verifiedMatchIdByFixture(fixture.kickoff, home, away)];
+    const verified = VERIFIED_PUBLIC_MATCH_DETAILS[verifiedMatchIdByFixture(fixture.kickoff, home, away)];
     const providerScore = match && ["FINISHED", "AWARDED"].includes(match.status) ? match.score?.fullTime : null;
     const verifiedScore = verified?.updatedAt ? verified.fallback?.source_payload.score.fullTime : null;
     const score = verifiedScore || providerScore || {};

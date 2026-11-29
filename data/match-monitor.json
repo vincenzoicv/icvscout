@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T11:49:35Z",
+  "updated_at": "2026-11-29T14:42:32Z",
   "match": {
     "home": "Como",
     "away": "Juventus",
@@ -42,16 +42,6 @@
       "source": "Juventus.com",
       "source_url": "https://www.juventus.com/it/news/articoli/serie-a-como-juventus-i-convocati",
       "published_at": "2026-11-29T09:07:04.096Z",
-      "significant": true
-    },
-    {
-      "category": "Bollettino medico",
-      "title": "Adžić operato al ginocchio destro",
-      "summary": "Il centrocampista, in prestito al Sassuolo, ha iniziato la riabilitazione dopo l'intervento del 26 novembre.",
-      "detail": "Il centrocampista, in prestito al Sassuolo, ha subito un piccolo distacco osteocondrale con il Montenegro. Operato a Lione il 26 novembre, ha iniziato la riabilitazione.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/bollettino-medico-le-condizioni-di-adzic-271126",
-      "published_at": "2026-11-27T16:35:08Z",
       "significant": true
     }
   ]

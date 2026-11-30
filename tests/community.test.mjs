@@ -459,9 +459,12 @@ test("la home propone l'installazione PWA senza essere invadente", async () => {
   assert.match(html, /onclick="closeInstallCard\(true\)"/);
   assert.match(html, /window\.addEventListener\("load", scheduleInstallCard\)/);
   assert.match(manifest, /"display": "standalone"/);
-  assert.match(worker, /const CACHE = 'icv-v24'/);
-  assert.match(worker, /\/assets\/vince-hero\.css\?v=20261003-1/);
-  assert.match(worker, /\/assets\/vince-hero\.js\?v=20261003-1/);
+  for (const asset of ['home-20261025.min.css', 'vince-hero.js']) {
+    const url = html.match(/(?:href|src)="(\/assets\/[^"]+\?v=[^"]+)"/g)
+      ?.find(attribute => attribute.includes(asset))?.split('"')[1];
+    assert.ok(url, `manca la versione di ${asset}`);
+    assert.ok(worker.includes("'" + url + "'"), `manca ${url} nella cache`);
+  }
 });
 
 test("ICV Match Hub gestisce avvicinamento, live e finale senza stampante referto", async () => {

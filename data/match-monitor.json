@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T21:49:42Z",
+  "updated_at": "2026-12-01T20:00:00Z",
   "match": {
     "home": "Juventus",
     "away": "Sassuolo",
@@ -8,5 +8,26 @@
     "competition": "Coppa Italia"
   },
   "formation": null,
-  "updates": []
+  "updates": [
+    {
+      "category": "Disciplina",
+      "title": "Kolo Muani: due giornate di stop in Serie A, disponibile in Coppa",
+      "detail": "Il Giudice Sportivo lo ha squalificato dopo il rosso di Como. Salterà Udinese e Monza in campionato; la sanzione non gli impedisce di giocare contro il Sassuolo.",
+      "summary": "Il Giudice Sportivo lo ha squalificato dopo il rosso di Como. Salterà Udinese e Monza in campionato; la sanzione non gli impedisce di giocare contro il Sassuolo.",
+      "significant": true,
+      "source": "SportMediaset",
+      "source_url": "https://www.sportmediaset.mediaset.it/calcio/juventus/juventus-arriva-la-squalifica-per-kolo-muani-due-giornate-e-10mila-euro-di-ammenda_119645696-202602k.shtml",
+      "published_at": "2026-12-01T13:11:00+01:00"
+    },
+    {
+      "category": "Allenamento",
+      "title": "Nico González e Yıldız si allenano con una parte del gruppo",
+      "detail": "Il 30 novembre alla Continassa hanno lavorato con i compagni meno impiegati a Como. La partecipazione alla seduta non equivale a una convocazione per il Sassuolo.",
+      "summary": "Il 30 novembre alla Continassa hanno lavorato con i compagni meno impiegati a Como. La partecipazione alla seduta non equivale a una convocazione per il Sassuolo.",
+      "significant": true,
+      "source": "Tuttosport",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/01-152965739/yildiz_sprint_in_gruppo_con_la_juve_ecco_il_primo_via_libera_per_spalletti",
+      "published_at": "2026-12-01T09:25:00+01:00"
+    }
+  ]
 }

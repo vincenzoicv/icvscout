@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T20:00:00Z",
+  "updated_at": "2026-12-02T20:56:24Z",
   "match": {
     "home": "Juventus",
     "away": "Sassuolo",
@@ -9,6 +9,26 @@
   },
   "formation": null,
   "updates": [
+    {
+      "category": "Conferenza stampa",
+      "title": "Spalletti ritrova Nico González e Milik per la Coppa Italia",
+      "detail": "Nella conferenza del 2 dicembre alle 16:00 il tecnico ha indicato entrambi come disponibili per la gara contro il Sassuolo.",
+      "summary": "Nella conferenza del 2 dicembre alle 16:00 il tecnico ha indicato entrambi come disponibili per la gara contro il Sassuolo.",
+      "significant": true,
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/juventus-sassuolo-la-conferenza-stampa-di-luciano-spalletti",
+      "published_at": "2026-12-02T16:12:58.789Z"
+    },
+    {
+      "category": "Condizioni",
+      "title": "Kelly da valutare dopo un colpo alla caviglia",
+      "detail": "Il difensore ha preso un colpo alla caviglia in allenamento. Spalletti ha rinviato la valutazione alla mattina del 3 dicembre.",
+      "summary": "Il difensore ha preso un colpo alla caviglia in allenamento. Spalletti ha rinviato la valutazione alla mattina del 3 dicembre.",
+      "significant": true,
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/juventus-sassuolo-la-conferenza-stampa-di-luciano-spalletti",
+      "published_at": "2026-12-02T16:12:58.789Z"
+    },
     {
       "category": "Disciplina",
       "title": "Kolo Muani: due giornate di stop in Serie A, disponibile in Coppa",

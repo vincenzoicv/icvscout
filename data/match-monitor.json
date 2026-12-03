@@ -1,13 +1,38 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T20:56:24Z",
+  "updated_at": "2026-12-03T02:03:29Z",
   "match": {
     "home": "Juventus",
     "away": "Sassuolo",
     "kickoff": "2026-12-03T20:00:00Z",
     "competition": "Coppa Italia"
   },
-  "formation": null,
+  "formation": {
+    "status": "Probabile",
+    "module": "3-4-2-1",
+    "source": "Sky Sport",
+    "source_url": "https://sport.sky.it/calcio/coppa-italia/2026/12/02/juventus-sassuolo-probabili-formazioni-ottavi",
+    "updated_at": "2026-12-03T01:14:00+01:00",
+    "players": [
+      {"name": "Vicario", "x": 0, "z": 7.4},
+      {"name": "Gatti", "x": 3.2, "z": 4.5},
+      {"name": "Bremer", "x": 0, "z": 4.5},
+      {"name": "Lucumí", "x": -3.2, "z": 4.5},
+      {"name": "Cambiaso", "x": 4.5, "z": 0.6},
+      {"name": "Douglas Luiz", "x": 1.5, "z": 0.6},
+      {"name": "Koopmeiners", "x": -1.5, "z": 0.6},
+      {"name": "Cabal", "x": -4.5, "z": 0.6},
+      {"name": "Conceição", "x": 2.4, "z": -3.1},
+      {"name": "Alajbegović", "x": -2.4, "z": -3.1},
+      {"name": "Kolo Muani", "x": 0, "z": -5.8}
+    ],
+    "details": [
+      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
+      {"label": "Ballottaggi", "text": "Koopmeiners favorito su Sarr; Alajbegović favorito su Boga."},
+      {"label": "Squalificati", "text": "Nessuno segnalato per la Coppa Italia."},
+      {"label": "Indisponibili", "text": "Nessun elenco completo nella preview. Kelly resta da valutare."}
+    ]
+  },
   "updates": [
     {
       "category": "Conferenza stampa",

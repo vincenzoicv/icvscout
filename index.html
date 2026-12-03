@@ -842,7 +842,7 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
 .icv-story-play{min-width:0;max-width:100%;padding:0;border:0;}
 .icv-story-poster{display:block;width:100%;max-width:100%;height:100%;object-fit:contain;}
 </style>
-<link rel="stylesheet" href="/assets/home-20261025.min.css?v=20261203-2">
+<link rel="stylesheet" href="/assets/home-20261025.min.css?v=20261203-3">
 <script defer src="/assets/vince-hero.js?v=20261130-2"></script>
 <script defer src="/assets/editorial-videos.js?v=20261013-3"></script>
 <script defer src="/assets/featured-conference.js?v=20261128-1"></script>
@@ -922,10 +922,7 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
     <p class="hero-desc"><span>Formazioni, analisi tattiche e statistiche della Juventus.</span></p>
     <p class="manifesto">Il calcio vissuto da chi lo vive davvero.<span class="manifesto-line" aria-hidden="true"></span></p>
     <div class="hero-actions" id="heroActions">
-      <a class="hero-match-link vb-beam" href="#homeDash" id="heroMatchLink" hidden>
-        <span id="heroMatchMeta"></span>
-        <strong id="heroMatchLabel"></strong>
-      </a>
+      <a class="hero-season-link vb-beam" href="#homeDash" id="heroMatchLink" hidden></a>
       <a class="hero-season-link vb-beam" href="/calendario-juventus" id="heroCalendarLink">Calendario ufficiale 2026/27</a>
     </div>
   </div>
@@ -2294,19 +2291,11 @@ function openMatchHubFormMatch(match) {
 
 function renderHeroMatchAction(match, phase) {
   var active = !!match && (phase === "matchday" || phase === "live" || (phase === "final" && !!matchHubOutcome(match)));
-  document.getElementById("heroActions").classList.toggle("has-match", active);
   document.getElementById("heroMatchLink").hidden = !active;
   document.getElementById("heroMatchCue").hidden = active;
   setMatchHubText("heroCalendarLink", active ? "Calendario" : "Calendario ufficiale 2026/27");
   if (!active) return;
-  var meta = match.competition || "Partita";
-  if (phase === "final") meta += " · " + match.homeScore + "–" + match.awayScore;
-  else if (phase === "live") meta += " · In diretta";
-  else if (!match.dateOnly) meta += " · Ore " + new Intl.DateTimeFormat("it-IT", {
-    timeZone:"Europe/Rome", hour:"2-digit", minute:"2-digit"
-  }).format(new Date(match.date));
-  setMatchHubText("heroMatchMeta", meta);
-  setMatchHubText("heroMatchLabel", matchHubCompactTeam(match.home) + "–" + matchHubCompactTeam(match.away)
+  setMatchHubText("heroMatchLink", matchHubCompactTeam(match.home) + "–" + matchHubCompactTeam(match.away)
     + " · " + (phase === "final" ? "Vedi il risultato" : "Entra nel match"));
 }
 

@@ -18,8 +18,8 @@ test('hero prioritizes the current match and switches only to a confirmed final 
   await page.evaluate(() => renderMatchHub([]));
   await expect(match).toBeVisible();
   await expect(match).toHaveAttribute('href', '#homeDash');
-  await expect(match).toContainText('Coppa Italia · Ore 21:00');
-  await expect(match).toContainText('Juventus–Sassuolo · Entra nel match');
+  await expect(match).toHaveClass(await calendar.getAttribute('class'));
+  await expect(match).toHaveText('Juventus–Sassuolo · Entra nel match');
   await expect(calendar).toHaveText('Calendario');
   await expect(hero.locator('#heroMatchCue')).toBeHidden();
 
@@ -38,8 +38,7 @@ test('hero prioritizes the current match and switches only to a confirmed final 
       score: { fullTime: { home: 2, away: 1 } },
     },
   }]));
-  await expect(match).toContainText('Coppa Italia · 2–1');
-  await expect(match).toContainText('Juventus–Sassuolo · Vedi il risultato');
+  await expect(match).toHaveText('Juventus–Sassuolo · Vedi il risultato');
 });
 
 test('approved wordmark fits desktop, iPad and phones with a visible match hub', async ({ page }) => {
@@ -51,14 +50,15 @@ test('approved wordmark fits desktop, iPad and phones with a visible match hub',
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(async () => { await document.fonts.load('900 62px Inter', 'IL CALCIO'); });
     await expect(page.getByRole('heading', {name:'Il Calcio di Vince',exact:true})).toBeVisible();
-    await expect(page.locator('.hero-season-link')).toHaveAttribute('href','/calendario-juventus');
+    await expect(page.locator('#heroCalendarLink')).toHaveAttribute('href','/calendario-juventus');
     await expect(page.locator('#heroMatchLink')).toBeVisible();
     await expect(page.locator('.hero')).not.toHaveClass(/is-entering/);
+    await expect.poll(() => page.locator('.hero-stadium-img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     const layout = await page.evaluate(() => {
       const title = document.querySelector('.vince-wordmark').getBoundingClientRect();
       const top = document.querySelector('.vince-top');
       const actions = [...document.querySelectorAll('.hero-actions a')].map(link => link.getBoundingClientRect());
-      return {left:title.left,right:title.right,actionsFit:actions.every(rect => rect.left >= 0 && rect.right <= innerWidth),overflow:document.documentElement.scrollWidth>innerWidth,titleClipped:top.scrollWidth>top.clientWidth,fontLoaded:document.fonts.check('900 62px Inter','IL CALCIO'),hub:document.querySelector('#homeDash').getBoundingClientRect().top,image:document.querySelector('.hero-stadium-img').naturalWidth};
+      return {left:title.left,right:title.right,actionsFit:actions.every(rect => rect.left >= 0 && rect.right <= innerWidth),overflow:document.documentElement.scrollWidth>innerWidth,titleClipped:top.scrollWidth>top.clientWidth,fontLoaded:document.fonts.check('900 62px Inter','IL CALCIO'),hub:document.querySelector('#homeDash').getBoundingClientRect().top};
     });
     expect(layout.left).toBeGreaterThanOrEqual(0);
     expect(layout.right).toBeLessThanOrEqual(width);
@@ -67,10 +67,9 @@ test('approved wordmark fits desktop, iPad and phones with a visible match hub',
     expect(layout.actionsFit).toBe(true);
     expect(layout.fontLoaded).toBe(true);
     expect(layout.hub).toBeLessThan(height - (width < 600 ? 70 : 0));
-    expect(layout.image).toBeGreaterThan(0);
-    await page.locator('.hero-season-link').focus();
-    expect(await page.locator('.hero-season-link').evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
-    await page.locator('.hero-season-link').evaluate(el=>el.blur());
+    await page.locator('#heroCalendarLink').focus();
+    expect(await page.locator('#heroCalendarLink').evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
+    await page.locator('#heroCalendarLink').evaluate(el=>el.blur());
     const rejectCookies = page.getByRole('button', { name: 'Rifiuta tutti', exact: true });
     if (await rejectCookies.isVisible()) await rejectCookies.click();
     await page.screenshot({path:`/tmp/icv-hero-preview-${width}.png`});
@@ -116,7 +115,7 @@ test('reduced motion stays readable and stops a running title entrance', async (
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.hero')).not.toHaveClass(/is-entering/);
-  expect(await page.locator('.hero-season-link').evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
+  expect(await page.locator('#heroCalendarLink').evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('.hero')).toHaveClass(/is-entering/);

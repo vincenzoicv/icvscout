@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T02:03:29Z",
+  "updated_at": "2026-12-03T16:57:25Z",
   "match": {
     "home": "Juventus",
     "away": "Sassuolo",
@@ -30,25 +30,25 @@
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
       {"label": "Ballottaggi", "text": "Koopmeiners favorito su Sarr; Alajbegović favorito su Boga."},
       {"label": "Squalificati", "text": "Nessuno segnalato per la Coppa Italia."},
-      {"label": "Indisponibili", "text": "Nessun elenco completo nella preview. Kelly resta da valutare."}
+      {"label": "Indisponibili", "text": "Non convocati: Grabara, Locatelli, Thuram e Yıldız."}
     ]
   },
   "updates": [
+    {
+      "category": "Convocati",
+      "title": "Juventus-Sassuolo: Kelly, Nico González e Milik tra i convocati",
+      "detail": "Spalletti ha convocato 25 giocatori. Kelly è in lista dopo il colpo alla caviglia del 2 dicembre; ci sono anche Nico González e Milik.",
+      "summary": "Spalletti ha convocato 25 giocatori. Kelly è in lista dopo il colpo alla caviglia del 2 dicembre; ci sono anche Nico González e Milik.",
+      "significant": true,
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/coppa-italia-juventus-sassuolo-i-convocati",
+      "published_at": "2026-12-03T12:09:40.63Z"
+    },
     {
       "category": "Conferenza stampa",
       "title": "Spalletti ritrova Nico González e Milik per la Coppa Italia",
       "detail": "Nella conferenza del 2 dicembre alle 16:00 il tecnico ha indicato entrambi come disponibili per la gara contro il Sassuolo.",
       "summary": "Nella conferenza del 2 dicembre alle 16:00 il tecnico ha indicato entrambi come disponibili per la gara contro il Sassuolo.",
-      "significant": true,
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/juventus-sassuolo-la-conferenza-stampa-di-luciano-spalletti",
-      "published_at": "2026-12-02T16:12:58.789Z"
-    },
-    {
-      "category": "Condizioni",
-      "title": "Kelly da valutare dopo un colpo alla caviglia",
-      "detail": "Il difensore ha preso un colpo alla caviglia in allenamento. Spalletti ha rinviato la valutazione alla mattina del 3 dicembre.",
-      "summary": "Il difensore ha preso un colpo alla caviglia in allenamento. Spalletti ha rinviato la valutazione alla mattina del 3 dicembre.",
       "significant": true,
       "source": "Juventus.com",
       "source_url": "https://www.juventus.com/it/news/articoli/juventus-sassuolo-la-conferenza-stampa-di-luciano-spalletti",

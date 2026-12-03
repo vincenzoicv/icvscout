@@ -1,6 +1,6 @@
 // ICV Scout — Service Worker
 // Strategia: cache-first per risorse statiche, network-only per API/Supabase
-const CACHE = 'icv-v27';
+const CACHE = 'icv-v28';
 const STATIC = [
   '/',
   '/index.html',
@@ -11,7 +11,7 @@ const STATIC = [
   '/manifest.json',
   '/icon-192.png',
   '/assets/icv-logo-160.jpg',
-  '/assets/home-20261025.min.css?v=20261130-3',
+  '/assets/home-20261025.min.css?v=20261203-2',
   '/assets/fonts.css',
   '/assets/vb-motion-effects.css?v=20261003-1',
   '/assets/vince-hero.js?v=20261130-2'

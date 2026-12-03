@@ -397,7 +397,7 @@ test("il Match Hub separa l'ultimo risultato, il prossimo incontro e il calendar
 
 test("la home lascia le amichevoli al calendario ufficiale", async () => {
   const html = await read("index.html");
-  assert.match(html, /class="hero-season-link vb-beam" href="\/calendario-juventus">Calendario ufficiale 2026\/27/);
+  assert.match(html, /class="hero-season-link vb-beam" href="\/calendario-juventus" id="heroCalendarLink">Calendario ufficiale 2026\/27/);
   assert.doesNotMatch(html, /<div class="friendly-strip"/);
   assert.doesNotMatch(html, /Risultati e prossime/);
 });

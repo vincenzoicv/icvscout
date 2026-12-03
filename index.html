@@ -145,8 +145,6 @@ main{padding-top:58px;position:relative;z-index:1;}
 .home-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 28%,rgba(232,184,75,.075) 48%,transparent 68%);transform:translateX(-115%);pointer-events:none;}
 .home-panel:hover{transform:translateY(-3px);border-color:rgba(196,150,42,.32);box-shadow:0 20px 42px rgba(0,0,0,.28),0 0 24px rgba(196,150,42,.055),inset 0 1px 0 rgba(255,255,255,.06);}
 .home-panel:hover::after{animation:panelSheen .85s ease both;}
-.hero-season-link{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;min-height:34px;padding:0 13px;border:1px solid rgba(196,150,42,.28);border-radius:5px;background:rgba(196,150,42,.07);color:var(--gold-l);font-family:"Barlow Condensed";font-size:10px;font-weight:900;letter-spacing:1.6px;text-decoration:none;text-transform:uppercase;transition:background .2s ease,border-color .2s ease;}
-.hero-season-link:hover{border-color:var(--gold);background:rgba(196,150,42,.14);}
 .home-match-hub{grid-column:1/-1;min-height:300px;padding:0;border-left:3px solid var(--gold);background:linear-gradient(145deg,rgba(27,27,27,.99),rgba(13,13,13,.98));box-shadow:0 22px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055);}
 .match-hub-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--bdr2);}
 .match-hub-brand{display:flex;align-items:center;gap:10px;min-width:0;}
@@ -562,9 +560,8 @@ body.light .install-close{color:var(--t3);}
 body.light .install-steps,body.light .install-actions button.secondary{color:var(--t2);}
 body.light .install-actions button.secondary{background:#fff;border-color:var(--bdr2);}
 body.light .hero h1 strong{color:#fff;}
-body.light .hero h1 span,body.light .manifesto,body.light .hero-tag,body.light .hero-season-link,body.light .hero-stadium-meta b{color:#efbd52;}
+body.light .hero h1 span,body.light .manifesto,body.light .hero-tag,body.light .hero-actions > a,body.light .hero-stadium-meta b{color:#efbd52;}
 body.light .hero-desc,body.light .hero-stadium-meta,body.light .hero-scroll-cue{color:rgba(255,255,255,.84);}
-body.light .hero-season-link{background:rgba(6,6,6,.34);border-color:rgba(239,189,82,.56);}
 body.light .hero-stadium-meta::before,body.light .hero-scroll-cue span::after{background:#efbd52;}
 body.light .home-panel,body.light .field-card,body.light .lineup-card,body.light .stat-card,body.light .chart-box,body.light .result-item,body.light .market-card,body.light .news-card,body.light .graphic-card,body.light .graphic-empty,body.light .news-empty-state,body.light .offseason-main,body.light .offseason-side{border-color:var(--bdr);box-shadow:0 14px 34px rgba(24,23,19,.07);}
 body.light .home-match-hub{background:linear-gradient(145deg,#fff,#ecebe4);border-color:rgba(118,81,0,.34);box-shadow:0 18px 42px rgba(24,23,19,.09),inset 0 1px 0 #fff;}
@@ -845,7 +842,7 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
 .icv-story-play{min-width:0;max-width:100%;padding:0;border:0;}
 .icv-story-poster{display:block;width:100%;max-width:100%;height:100%;object-fit:contain;}
 </style>
-<link rel="stylesheet" href="/assets/home-20261025.min.css?v=20261130-3">
+<link rel="stylesheet" href="/assets/home-20261025.min.css?v=20261203-2">
 <script defer src="/assets/vince-hero.js?v=20261130-2"></script>
 <script defer src="/assets/editorial-videos.js?v=20261013-3"></script>
 <script defer src="/assets/featured-conference.js?v=20261128-1"></script>
@@ -924,10 +921,16 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
     <h1 class="vince-wordmark" aria-label="Il Calcio di Vince"><span class="vince-top" aria-hidden="true"><b>IL</b> <b>CALCIO</b></span><span class="vince-signature" aria-hidden="true"><i>di</i> <em>Vince</em></span></h1>
     <p class="hero-desc"><span>Formazioni, analisi tattiche e statistiche della Juventus.</span></p>
     <p class="manifesto">Il calcio vissuto da chi lo vive davvero.<span class="manifesto-line" aria-hidden="true"></span></p>
-    <a class="hero-season-link vb-beam" href="/calendario-juventus">Calendario ufficiale 2026/27</a>
+    <div class="hero-actions" id="heroActions">
+      <a class="hero-match-link vb-beam" href="#homeDash" id="heroMatchLink" hidden>
+        <span id="heroMatchMeta"></span>
+        <strong id="heroMatchLabel"></strong>
+      </a>
+      <a class="hero-season-link vb-beam" href="/calendario-juventus" id="heroCalendarLink">Calendario ufficiale 2026/27</a>
+    </div>
   </div>
   <div class="hero-stadium-meta"><b>Allianz Stadium</b><span>Torino</span></div>
-  <a class="hero-scroll-cue" href="#homeDash">Entra nel match <span aria-hidden="true"></span></a>
+  <a class="hero-scroll-cue" href="#homeDash" id="heroMatchCue">Entra nel match <span aria-hidden="true"></span></a>
 </div>
 <section class="home-dash" id="homeDash">
   <div class="home-sync-status" id="homeSyncStatus" hidden>
@@ -2289,6 +2292,24 @@ function openMatchHubFormMatch(match) {
   dialog.showModal();
 }
 
+function renderHeroMatchAction(match, phase) {
+  var active = !!match && (phase === "matchday" || phase === "live" || (phase === "final" && !!matchHubOutcome(match)));
+  document.getElementById("heroActions").classList.toggle("has-match", active);
+  document.getElementById("heroMatchLink").hidden = !active;
+  document.getElementById("heroMatchCue").hidden = active;
+  setMatchHubText("heroCalendarLink", active ? "Calendario" : "Calendario ufficiale 2026/27");
+  if (!active) return;
+  var meta = match.competition || "Partita";
+  if (phase === "final") meta += " · " + match.homeScore + "–" + match.awayScore;
+  else if (phase === "live") meta += " · In diretta";
+  else if (!match.dateOnly) meta += " · Ore " + new Intl.DateTimeFormat("it-IT", {
+    timeZone:"Europe/Rome", hour:"2-digit", minute:"2-digit"
+  }).format(new Date(match.date));
+  setMatchHubText("heroMatchMeta", meta);
+  setMatchHubText("heroMatchLabel", matchHubCompactTeam(match.home) + "–" + matchHubCompactTeam(match.away)
+    + " · " + (phase === "final" ? "Vedi il risultato" : "Entra nel match"));
+}
+
 function renderMatchHub(apiRows) {
   var hub = document.getElementById("homeMatchHub");
   if (!hub) return;
@@ -2296,7 +2317,7 @@ function renderMatchHub(apiRows) {
   var matches = allMatchHubRows(apiRows);
   renderSeasonInsights(matches);
   var now = Date.now();
-  var live = matches.find(function(match) { return match.status === "live"; });
+  var live = matches.find(function(match) { return match.status === "live" || match.status === "halftime"; });
   var upcoming = live || matches.find(function(match) {
     return match.status === "scheduled" && new Date(match.date).getTime() >= now;
   });
@@ -2304,8 +2325,17 @@ function renderMatchHub(apiRows) {
     return match.status === "finished" && new Date(match.date).getTime() <= now;
   });
   var latest = finished[finished.length - 1] || null;
+  // Keep the current fixture visible while its live or final status is still pending.
+  var pending = matches.find(function(match) {
+    var kickoff = new Date(match.date).getTime();
+    return match.status === "scheduled" && !match.dateOnly && kickoff <= now
+      && now - kickoff < 4 * 3600000 && (!latest || kickoff > new Date(latest.date).getTime());
+  });
+  if (!live && pending) upcoming = pending;
   var phase = matchHubPhase(upcoming, latest, live);
+  if (!live && pending) phase = "matchday";
   var display = phase === "final" || phase === "post" ? latest : upcoming;
+  renderHeroMatchAction(display, phase);
   hub.dataset.state = phase;
   setMatchHubText("matchHubState", {live:"Live", final:"Finale", post:"Post partita", matchday:"Matchday", buildup:"Avvicinamento"}[phase]);
   var previousScore = matchHubPreviousScore(latest, display);
@@ -2318,7 +2348,7 @@ function renderMatchHub(apiRows) {
 
   if (display) {
     var showScore = ["live", "final", "post"].includes(phase) && display.homeScore != null && display.awayScore != null;
-    setMatchHubText("matchHubPrimaryKicker", phase === "live" ? "In diretta" : (phase === "final" || phase === "post" ? "Ultimo risultato" : "Prossimo incontro"));
+    setMatchHubText("matchHubPrimaryKicker", phase === "live" ? "In diretta" : (phase === "final" || phase === "post" ? "Ultimo risultato" : pending ? "Partita di oggi" : "Prossimo incontro"));
     setMatchHubText("matchHubNextDate", matchHubDate(display, phase === "final" || phase === "post"));
     setMatchHubText("matchHubNextHome", matchHubCompactTeam(display.home));
     setMatchHubText("matchHubNextAway", matchHubCompactTeam(display.away));
@@ -3011,6 +3041,7 @@ function setupHomeMotion() {
 setupImmersiveHero();
 setupIcvAnimations();
 setupHomeMotion();
+renderMatchHub([]);
 loadHomeDashboard();
 loadHomeGraphics();
 loadAndRenderNews();

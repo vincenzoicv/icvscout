@@ -15,7 +15,10 @@ test('hero prioritizes the current match and switches only to a confirmed final 
   await expect(calendar).toHaveText('Calendario ufficiale 2026/27');
 
   await page.clock.setFixedTime(new Date('2026-12-03T08:00:00Z'));
-  await page.evaluate(() => renderMatchHub([]));
+  await page.evaluate(() => {
+    ICV_MATCH_FALLBACKS.find(fixture => fixture.matchId === 'ci-20261203').status = 'scheduled';
+    renderMatchHub([]);
+  });
   await expect(match).toBeVisible();
   await expect(match).toHaveAttribute('href', '#homeDash');
   await expect(match).toHaveClass(await calendar.getAttribute('class'));
@@ -27,17 +30,10 @@ test('hero prioritizes the current match and switches only to a confirmed final 
   await page.evaluate(() => renderMatchHub([]));
   await expect(match).toContainText('Juventus–Sassuolo · Entra nel match');
   await expect(page.locator('#matchHubNextAway')).toHaveText('Sassuolo');
-  await page.evaluate(() => renderMatchHub([{
-    match_id: 'test-cup-final',
-    match_date: '2026-12-03T20:00:00Z',
-    competition: 'Coppa Italia',
-    status: 'finished',
-    source_payload: {
-      homeTeam: { name: 'Juventus' },
-      awayTeam: { name: 'Sassuolo' },
-      score: { fullTime: { home: 2, away: 1 } },
-    },
-  }]));
+  await page.evaluate(() => {
+    ICV_MATCH_FALLBACKS.find(fixture => fixture.matchId === 'ci-20261203').status = 'finished';
+    renderMatchHub([]);
+  });
   await expect(match).toHaveText('Juventus–Sassuolo · Vedi il risultato');
 });
 
@@ -48,6 +44,10 @@ test('approved wordmark fits desktop, iPad and phones with a visible match hub',
   for (const [width, height] of [[1440,900],[820,1180],[390,844],[320,700]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      ICV_MATCH_FALLBACKS.find(fixture => fixture.matchId === 'ci-20261203').status = 'scheduled';
+      renderMatchHub([]);
+    });
     await page.evaluate(async () => { await document.fonts.load('900 62px Inter', 'IL CALCIO'); });
     await expect(page.getByRole('heading', {name:'Il Calcio di Vince',exact:true})).toBeVisible();
     await expect(page.locator('#heroCalendarLink')).toHaveAttribute('href','/calendario-juventus');

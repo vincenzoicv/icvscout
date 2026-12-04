@@ -1,78 +1,12 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T16:57:25Z",
+  "updated_at": "2026-12-04T00:04:31Z",
   "match": {
     "home": "Juventus",
-    "away": "Sassuolo",
-    "kickoff": "2026-12-03T20:00:00Z",
-    "competition": "Coppa Italia"
+    "away": "Udinese",
+    "kickoff": "2026-12-06T17:00:00Z",
+    "competition": "Serie A"
   },
-  "formation": {
-    "status": "Probabile",
-    "module": "3-4-2-1",
-    "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/coppa-italia/2026/12/02/juventus-sassuolo-probabili-formazioni-ottavi",
-    "updated_at": "2026-12-03T01:14:00+01:00",
-    "players": [
-      {"name": "Vicario", "x": 0, "z": 7.4},
-      {"name": "Gatti", "x": 3.2, "z": 4.5},
-      {"name": "Bremer", "x": 0, "z": 4.5},
-      {"name": "Lucumí", "x": -3.2, "z": 4.5},
-      {"name": "Cambiaso", "x": 4.5, "z": 0.6},
-      {"name": "Douglas Luiz", "x": 1.5, "z": 0.6},
-      {"name": "Koopmeiners", "x": -1.5, "z": 0.6},
-      {"name": "Cabal", "x": -4.5, "z": 0.6},
-      {"name": "Conceição", "x": 2.4, "z": -3.1},
-      {"name": "Alajbegović", "x": -2.4, "z": -3.1},
-      {"name": "Kolo Muani", "x": 0, "z": -5.8}
-    ],
-    "details": [
-      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
-      {"label": "Ballottaggi", "text": "Koopmeiners favorito su Sarr; Alajbegović favorito su Boga."},
-      {"label": "Squalificati", "text": "Nessuno segnalato per la Coppa Italia."},
-      {"label": "Indisponibili", "text": "Non convocati: Grabara, Locatelli, Thuram e Yıldız."}
-    ]
-  },
-  "updates": [
-    {
-      "category": "Convocati",
-      "title": "Juventus-Sassuolo: Kelly, Nico González e Milik tra i convocati",
-      "detail": "Spalletti ha convocato 25 giocatori. Kelly è in lista dopo il colpo alla caviglia del 2 dicembre; ci sono anche Nico González e Milik.",
-      "summary": "Spalletti ha convocato 25 giocatori. Kelly è in lista dopo il colpo alla caviglia del 2 dicembre; ci sono anche Nico González e Milik.",
-      "significant": true,
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/coppa-italia-juventus-sassuolo-i-convocati",
-      "published_at": "2026-12-03T12:09:40.63Z"
-    },
-    {
-      "category": "Conferenza stampa",
-      "title": "Spalletti ritrova Nico González e Milik per la Coppa Italia",
-      "detail": "Nella conferenza del 2 dicembre alle 16:00 il tecnico ha indicato entrambi come disponibili per la gara contro il Sassuolo.",
-      "summary": "Nella conferenza del 2 dicembre alle 16:00 il tecnico ha indicato entrambi come disponibili per la gara contro il Sassuolo.",
-      "significant": true,
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/juventus-sassuolo-la-conferenza-stampa-di-luciano-spalletti",
-      "published_at": "2026-12-02T16:12:58.789Z"
-    },
-    {
-      "category": "Disciplina",
-      "title": "Kolo Muani: due giornate di stop in Serie A, disponibile in Coppa",
-      "detail": "Il Giudice Sportivo lo ha squalificato dopo il rosso di Como. Salterà Udinese e Monza in campionato; la sanzione non gli impedisce di giocare contro il Sassuolo.",
-      "summary": "Il Giudice Sportivo lo ha squalificato dopo il rosso di Como. Salterà Udinese e Monza in campionato; la sanzione non gli impedisce di giocare contro il Sassuolo.",
-      "significant": true,
-      "source": "SportMediaset",
-      "source_url": "https://www.sportmediaset.mediaset.it/calcio/juventus/juventus-arriva-la-squalifica-per-kolo-muani-due-giornate-e-10mila-euro-di-ammenda_119645696-202602k.shtml",
-      "published_at": "2026-12-01T13:11:00+01:00"
-    },
-    {
-      "category": "Allenamento",
-      "title": "Nico González e Yıldız si allenano con una parte del gruppo",
-      "detail": "Il 30 novembre alla Continassa hanno lavorato con i compagni meno impiegati a Como. La partecipazione alla seduta non equivale a una convocazione per il Sassuolo.",
-      "summary": "Il 30 novembre alla Continassa hanno lavorato con i compagni meno impiegati a Como. La partecipazione alla seduta non equivale a una convocazione per il Sassuolo.",
-      "significant": true,
-      "source": "Tuttosport",
-      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/01-152965739/yildiz_sprint_in_gruppo_con_la_juve_ecco_il_primo_via_libera_per_spalletti",
-      "published_at": "2026-12-01T09:25:00+01:00"
-    }
-  ]
+  "formation": null,
+  "updates": []
 }

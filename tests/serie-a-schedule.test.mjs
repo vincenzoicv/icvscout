@@ -36,7 +36,7 @@ test('Serie A rounds 6-19 use the confirmed dates and Rome kickoffs',async()=>{
   }
   const cup=calendar.split('BEGIN:VEVENT').find(item=>item.includes('UID:juventus-coppa-italia-2026-27-ottavi@'));
   assert.ok(cup,'manca l’ottavo di Coppa Italia');
-  assert.match(cup,/SUMMARY:Coppa Italia: Juventus - Sassuolo/);
+  assert.match(cup,/SUMMARY:Juventus: Juventus 2-1 Sassuolo/);
   assert.match(cup,/DTSTART:20261203T200000Z/);
   assert.match(cup,/Ottavi di finale di Coppa Italia 2026\/27/);
 });
@@ -99,14 +99,18 @@ test('verified Como final preserves stoppage time and both goals by Douvikas',as
   ]);
 });
 
-test('Coppa Italia match page exposes its official round and kickoff',async t=>{
-  t.mock.method(Date,'now',()=>Date.parse('2026-11-23T12:00:00Z'));
+test('Coppa Italia match page exposes the verified final and goal types',async ()=>{
   const response=await onRequest({request:new Request('https://example.test/api/public/match?date=2026-12-03T20%3A00%3A00.000Z&home=Juventus&away=Sassuolo'),env:{}});
   const body=await response.json();
   assert.equal(response.status,200);
   assert.equal(body.date,'2026-12-03T20:00:00Z');
   assert.equal(body.competition,'Coppa Italia');
   assert.equal(body.roundLabel,'Ottavi di finale');
+  assert.deepEqual([body.status,body.homeScore,body.awayScore],['finished',2,1]);
+  assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player,goal.type]),[
+    [11,'Douglas Luiz','REGULAR'],[21,'Cabal','OWN_GOAL'],[43,'Kolo Muani','PENALTY'],
+  ]);
+  assert.equal(body.source,'Sky Sport');
 });
 
 test('calendar revision stays stable when the provider omits lastUpdated',async(t)=>{

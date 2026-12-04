@@ -943,6 +943,23 @@ function verifiedFinal(date, competition, matchday, home, away, homeScore, awayS
 }
 
 const VERIFIED_PUBLIC_MATCH_DETAILS = {
+  "ci-20261203": {
+    source: "Sky Sport",
+    sourceUrl: "https://sport.sky.it/calcio/coppa-italia/partite/2026/ottavi/juventus-sassuolo",
+    updatedAt: "2026-12-04T00:04:31Z",
+    fallback: {
+      match_date: "2026-12-03T20:00:00Z", status: "finished", competition: "Coppa Italia",
+      source_payload: {
+        homeTeam: { name: "Juventus" }, awayTeam: { name: "Sassuolo" },
+        score: { fullTime: { home: 2, away: 1 } }, venue: "Allianz Stadium · Torino",
+      },
+    },
+    goals: [
+      [11, "Douglas Luiz", "Juventus", "REGULAR"],
+      [21, "Cabal", "Sassuolo", "OWN_GOAL"],
+      [43, "Kolo Muani", "Juventus", "PENALTY"],
+    ].map(([minute, name, team, type]) => ({ minute, scorer: { name }, team: { name: team }, type })),
+  },
   "558511": { ...verifiedFinal("2026-11-29T19:45:00Z", "Serie A", 13, "Como 1907", "Juventus FC", 3, 0,
     "Stadio Giuseppe Sinigaglia · Como", "serie-a-como-juventus-il-tabellino", [
       [45, "Nico Paz", "home", 1], [63, "Douvikas", "home"], [80, "Douvikas", "home"],
@@ -1095,7 +1112,7 @@ function applyVerifiedMatchDetails(row, fixtureId) {
       bookings: payload.bookings?.length ? payload.bookings : details.bookings,
       icv_verified_details: { ...payload.icv_verified_details, substitutions: payload.icv_verified_details?.substitutions?.length
         ? payload.icv_verified_details.substitutions : details.substitutions },
-      icv_meta: { ...payload.icv_meta, provider: "Juventus.com", source_url: details.sourceUrl },
+      icv_meta: { ...payload.icv_meta, provider: details.source || "Juventus.com", source_url: details.sourceUrl },
     },
   };
 }

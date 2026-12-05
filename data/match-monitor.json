@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T17:00:49Z",
+  "updated_at": "2026-12-05T17:57:41Z",
   "match": {
     "home": "Juventus",
     "away": "Udinese",
@@ -9,28 +9,28 @@
   },
   "formation": {
     "status": "Probabile",
-    "module": "4-2-3-1",
+    "module": "3-4-2-1",
     "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni/juventus",
-    "updated_at": "2026-12-04T17:00:49Z",
+    "source_url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-14/juventus-udinese/formazioni",
+    "updated_at": "2026-12-05T17:57:41Z",
     "players": [
       {"name": "Vicario", "x": 0, "z": 7.4},
-      {"name": "Kalulu", "x": 4.5, "z": 4.5},
-      {"name": "Bremer", "x": 1.5, "z": 4.5},
-      {"name": "Lucumí", "x": -1.5, "z": 4.5},
-      {"name": "Cambiaso", "x": -4.5, "z": 4.5},
-      {"name": "Koopmeiners", "x": 1.8, "z": 1.3},
-      {"name": "Douglas Luiz", "x": -1.8, "z": 1.3},
-      {"name": "Alajbegović", "x": 3.9, "z": -2.6},
-      {"name": "McKennie", "x": 0, "z": -2.6},
-      {"name": "Boga", "x": -3.9, "z": -2.6},
+      {"name": "Kalulu", "x": 3.2, "z": 4.5},
+      {"name": "Bremer", "x": 0, "z": 4.5},
+      {"name": "Lucumí", "x": -3.2, "z": 4.5},
+      {"name": "McKennie", "x": 4.5, "z": 0.6},
+      {"name": "Koopmeiners", "x": 1.5, "z": 0.6},
+      {"name": "Sarr", "x": -1.5, "z": 0.6},
+      {"name": "Çelik", "x": -4.5, "z": 0.6},
+      {"name": "Conceição", "x": 2.4, "z": -3.1},
+      {"name": "Alajbegović", "x": -2.4, "z": -3.1},
       {"name": "Woltemade", "x": 0, "z": -5.8}
     ],
     "details": [
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
       {"label": "In dubbio", "text": "Ekhator."},
       {"label": "Squalificati", "text": "Kolo Muani."},
-      {"label": "Indisponibili", "text": "Yıldız, Locatelli, Thuram e Grabara; anche Cabal, come confermato dal bollettino del 4 dicembre."}
+      {"label": "Indisponibili", "text": "Yıldız, Locatelli, Thuram, Grabara e Cabal."}
     ]
   },
   "updates": [

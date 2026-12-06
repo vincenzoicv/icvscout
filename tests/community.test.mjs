@@ -114,7 +114,7 @@ test("dopo il Celta il referto e le prossime tre sono aggiornati", async () => {
   assert.equal(last.mvp, undefined);
   assert.equal(last.worst, undefined);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Celta Vigo/);
 });
 
@@ -136,7 +136,7 @@ test("il finale con la Lazio conserva marcatori verificati e prossime tre senza 
   assert.equal(fallback.awayScore, 3);
   assert.equal(fallback.scorers, match.scorers);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Lazio/);
 });
 
@@ -159,7 +159,7 @@ test("il finale col Rennes usa il tabellino ufficiale e deduplica Genoa CFC", as
   assert.equal(phase(null, last, null), "final");
   assert.equal(rows.filter(match => /genoa/i.test(match.home)).length, 1);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Rennes/);
   assert.equal((box.innerHTML.match(/class="match-hub-upcoming-item"/g) || []).length, 3);
   assert.deepEqual(rows.filter(match => match.status === "finished" && new Date(match.date).getTime() <= MatchDate.now()).slice(-5).map(match => [match.homeScore,match.awayScore]), [[2,0],[1,1],[1,2],[0,3],[2,2]]);
@@ -188,7 +188,7 @@ test("il finale di Lecce resiste a un provider obsoleto e aggiorna forma e pross
   assert.equal(outcome(last), "win");
   assert.deepEqual(rows.filter(match => match.status === "finished" && new Date(match.date).getTime() <= MatchDate.now()).slice(-5).map(outcome), ["draw", "win", "loss", "draw", "win"]);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Lecce/);
   const monitor = JSON.parse(await read("data/match-monitor.json"));
   if (monitor.formation) {
@@ -225,7 +225,7 @@ test("il finale di Genoa conserva marcatori, forma e prossime tre senza premi", 
   assert.equal(fallback.mvp, undefined);
   assert.equal(fallback.worst, undefined);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Genoa/);
 });
 
@@ -254,7 +254,7 @@ test("il finale col Napoli prevale sul live obsoleto e conserva marcatori e form
   assert.equal(rows.filter(row => /napoli/i.test(row.away)).length, 1);
   assert.deepEqual(rows.filter(row => row.status === "finished" && new Date(row.date).getTime() <= MatchDate.now()).slice(-5).map(outcome), ["loss","draw","win","loss","win"]);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Napoli/);
 });
 
@@ -275,7 +275,7 @@ test("il referto AZ verificato aggiorna forma e calendario senza premi editorial
   assert.equal(last.worst, undefined);
   assert.deepEqual(rows.filter(row => row.status === "finished" && new Date(row.date).getTime() <= MatchDate.now()).slice(-5).map(outcome), ["draw","win","loss","win","win"]);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /AZ Alkmaar/);
 });
 
@@ -296,7 +296,7 @@ test("il calendario deduplica le gare e conserva il referto di Cagliari", async 
   render(upcomingRows);
   assert.equal(panel.hidden, false);
   assert.equal((box.innerHTML.match(/class="match-hub-upcoming-item"/g) || []).length, 3);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Cagliari/);
   const last = allRows([]).find(match => match.matchday === 6 && match.competition === 'Serie A');
   assert.equal(last.status, 'finished');
@@ -344,7 +344,7 @@ test("il finale Omonia aggiorna referto, forma e prossime tre", async () => {
   assert.equal(last.mvp, undefined);
   assert.equal(last.worst, undefined);
   render(rows);
-  assert.match(box.innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(box.innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(box.innerHTML, /Omonia/);
 });
 
@@ -375,7 +375,7 @@ test("il Match Hub separa l'ultimo risultato, il prossimo incontro e il calendar
   assert.equal(get("matchHubVenue").textContent, "Stadio Giuseppe Sinigaglia · Como");
   assert.equal(venue({home:"Roma"}), "");
   assert.equal(get("matchHubUpcomingTitle").textContent, "A seguire");
-  assert.match(get("matchHubUpcoming").innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(get("matchHubUpcoming").innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(get("matchHubUpcoming").innerHTML, /Como/);
 
   now = Date.parse("2026-11-27T08:00:00Z");
@@ -383,7 +383,7 @@ test("il Match Hub separa l'ultimo risultato, il prossimo incontro e il calendar
   assert.equal(get("matchHubPrevious").hidden, true);
   assert.equal(get("matchHubVersus").textContent, "4-1");
   assert.equal(get("matchHubUpcomingTitle").textContent, "Prossime partite");
-  assert.match(get("matchHubUpcoming").innerHTML, /Como[\s\S]*Udinese[\s\S]*Hapoel Beer-Sheva/);
+  assert.match(get("matchHubUpcoming").innerHTML, /Como[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
 
   now = Date.parse("2026-11-29T21:49:42Z");
   como.status = finalStatus;
@@ -391,7 +391,7 @@ test("il Match Hub separa l'ultimo risultato, il prossimo incontro e il calendar
   assert.equal(get("homeMatchHub").dataset.state, "final");
   assert.equal(get("matchHubVersus").textContent, "3-0");
   assert.equal(get("matchHubResultScorers").textContent, "Nico Paz 45+1' · Douvikas 63' · Douvikas 80'");
-  assert.match(get("matchHubUpcoming").innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(get("matchHubUpcoming").innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
   assert.doesNotMatch(get("matchHubUpcoming").innerHTML, /Como/);
 
   now = Date.parse("2026-12-04T00:04:31Z");
@@ -400,7 +400,14 @@ test("il Match Hub separa l'ultimo risultato, il prossimo incontro e il calendar
   assert.equal(get("matchHubVersus").textContent, "2-1");
   assert.equal(get("matchHubCompetition").textContent, "Coppa Italia · Ottavi di finale");
   assert.equal(get("matchHubResultScorers").textContent, "Douglas Luiz 11' · Cabal 21' (aut.) · Kolo Muani 43' (rig.)");
-  assert.match(get("matchHubUpcoming").innerHTML, /Udinese[\s\S]*Hapoel Beer-Sheva[\s\S]*Monza/);
+  assert.match(get("matchHubUpcoming").innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
+
+  now = Date.parse("2026-12-06T20:03:05Z");
+  render([{match_id:"558500",match_date:"2026-12-06T17:00:00Z",status:"finished",competition:"Serie A",source_payload:{homeTeam:{name:"Juventus FC"},awayTeam:{name:"Udinese Calcio"},matchday:14}}]);
+  assert.equal(get("homeMatchHub").dataset.state, "final");
+  assert.equal(get("matchHubVersus").textContent, "4-0");
+  assert.equal(get("matchHubResultScorers").textContent, "Kabasele 17' (aut.) · Woltemade 51' · Alajbegović 77' · Boga 80'");
+  assert.match(get("matchHubUpcoming").innerHTML, /Hapoel Beer-Sheva[\s\S]*Monza[\s\S]*Roma/);
 });
 
 test("la home lascia le amichevoli al calendario ufficiale", async () => {

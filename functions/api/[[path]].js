@@ -934,8 +934,8 @@ function verifiedFinal(date, competition, matchday, home, away, homeScore, awayS
         score: { fullTime: { home: homeScore, away: awayScore } }, matchday, venue,
       },
     },
-    goals: goals.map(([minute, name, side, injuryTime]) => ({
-      minute, injuryTime, scorer: { name }, team: { name: side === "home" ? home : away }, type: "REGULAR",
+    goals: goals.map(([minute, name, side, injuryTime, type = "REGULAR"]) => ({
+      minute, injuryTime, scorer: { name }, team: { name: side === "home" ? home : away }, type,
     })),
     homeLineup: homeLineup.map(name => ({ name })),
     awayLineup: awayLineup.map(name => ({ name })),
@@ -943,6 +943,14 @@ function verifiedFinal(date, competition, matchday, home, away, homeScore, awayS
 }
 
 const VERIFIED_PUBLIC_MATCH_DETAILS = {
+  "558500": { ...verifiedFinal("2026-12-06T17:00:00Z", "Serie A", 14, "Juventus FC", "Udinese", 4, 0,
+    "Allianz Stadium · Torino", "serie-a-juventus-udinese-il-tabellino-x0316", [
+      [17, "Kabasele", "home", null, "OWN_GOAL"], [51, "Woltemade", "home"],
+      [77, "Alajbegović", "home"], [80, "Boga", "home"],
+    ], ["Vicario", "Kalulu", "Bremer", "Kelly", "Çelik", "Koopmeiners", "McKennie", "Conceição", "Alajbegović", "Cambiaso", "Woltemade"],
+    ["Okoye", "Abankwah", "Kabasele", "Solet", "Vojvoda", "Zarraga", "Karlstrom", "Kamara", "Lovric", "Ekkelenkamp", "Zaniolo"]),
+    updatedAt: "2026-12-06T20:03:05Z",
+  },
   "ci-20261203": {
     source: "Sky Sport",
     sourceUrl: "https://sport.sky.it/calcio/coppa-italia/partite/2026/ottavi/juventus-sassuolo",

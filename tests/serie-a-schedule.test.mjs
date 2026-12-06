@@ -27,9 +27,13 @@ test('Serie A rounds 6-19 use the confirmed dates and Rome kickoffs',async()=>{
   for(const [round,home,away,kickoff] of fixtures){
     const event=calendar.split('BEGIN:VEVENT').find(item=>item.includes(`UID:juventus-serie-a-2026-27-g${round}@`));
     assert.ok(event,`manca la ${round}ª giornata`);
-    assert.match(event,round === 13 ? /SUMMARY:Juventus: Como 3-0 Juventus/ : new RegExp(`SUMMARY:Serie A: ${home} - ${away}`));
+    const final = {
+      13: ['Como 3-0 Juventus','20261129T214047Z'],
+      14: ['Juventus 4-0 Udinese','20261206T200305Z'],
+    }[round];
+    assert.match(event,new RegExp(final ? `SUMMARY:Juventus: ${final[0]}` : `SUMMARY:Serie A: ${home} - ${away}`));
     assert.match(event,new RegExp(`DTSTART:${kickoff}`));
-    assert.match(event,new RegExp(round === 13 ? 'LAST-MODIFIED:20261129T214047Z' : round >= 12 ? 'LAST-MODIFIED:20260925T000000Z' : 'LAST-MODIFIED:20260903T124600Z'));
+    assert.match(event,new RegExp(`LAST-MODIFIED:${final ? final[1] : round >= 12 ? '20260925T000000Z' : '20260903T124600Z'}`));
     if (round === 12) assert.match(event,/Diretta: DAZN/);
     else if (round <= 11) assert.match(event,/quando-si-gioca-anticipi-e-posticipi-fino-alla-12a-giornata/);
     else assert.match(event,/il-calendario-della-juventus-nella-serie-a-2026-27/);
@@ -80,13 +84,15 @@ test('the public match detail corrects an archived stale 15th-round date',async 
   assert.equal(body.date,'2026-12-14T19:45:00Z');
 });
 
-test('the match page has an official scheduled fallback without a match report',async t=>{
-  t.mock.method(Date,'now',()=>Date.parse('2026-11-23T12:00:00Z'));
+test('the match page exposes the verified Juventus-Udinese final by fixture',async ()=>{
   const response=await onRequest({request:new Request('https://example.test/api/public/match?date=2026-12-06T17%3A00%3A00.000Z&home=Juventus&away=Udinese'),env:{}});
   const body=await response.json();
   assert.equal(response.status,200);
   assert.equal(body.date,'2026-12-06T17:00:00Z');
-  assert.equal(body.status,'scheduled');
+  assert.deepEqual([body.status,body.homeScore,body.awayScore,body.matchday],['finished',4,0,14]);
+  assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player,goal.type]),[
+    [17,'Kabasele','OWN_GOAL'],[51,'Woltemade','REGULAR'],[77,'Alajbegović','REGULAR'],[80,'Boga','REGULAR'],
+  ]);
 });
 
 test('verified Como final preserves stoppage time and both goals by Douvikas',async()=>{

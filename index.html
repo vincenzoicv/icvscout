@@ -1677,7 +1677,7 @@ var ICV_MATCH_FALLBACKS = [
   {matchId:"558529",date:"2026-11-08T20:45:00+01:00",status:"finished",competition:"Serie A",home:"Fiorentina",away:"Juventus FC",homeScore:2,awayScore:2,venue:"Stadio Artemio Franchi · Firenze",matchday:11,scorers:"Pellegrino 4' · Woltemade 32' · Njie 54' · Bremer 66'",sourceUrl:"https://www.juventus.com/it/news/articoli/serie-a-fiorentina-juventus-il-tabellino-x1037"},
   {matchId:"558521",date:"2026-11-22T12:30:00+01:00",previousKickoff:"2026-11-23T20:45:00+01:00",status:"finished",competition:"Serie A",home:"Juventus FC",away:"Venezia FC",homeScore:4,awayScore:0,venue:"Allianz Stadium · Torino",matchday:12,broadcaster:"DAZN",scorers:"Woltemade 53' · Koopmeiners 59' · Cabal 65' · Kolo Muani 71' (rig.)",sourceUrl:"https://www.juventus.com/it/news/articoli/serie-a-juventus-venezia-il-tabellino"},
   {matchId:"558511",date:"2026-11-29T20:45:00+01:00",status:"finished",competition:"Serie A",home:"Como 1907",away:"Juventus FC",homeScore:3,awayScore:0,venue:"Stadio Giuseppe Sinigaglia · Como",matchday:13,scorers:"Nico Paz 45+1' · Douvikas 63' · Douvikas 80'",sourceUrl:"https://www.juventus.com/it/news/articoli/serie-a-como-juventus-il-tabellino"},
-  {date:"2026-12-06T18:00:00+01:00",status:"scheduled",competition:"Serie A",home:"Juventus FC",away:"Udinese",venue:"Allianz Stadium · Torino",matchday:14},
+  {matchId:"558500",date:"2026-12-06T18:00:00+01:00",status:"finished",competition:"Serie A",home:"Juventus FC",away:"Udinese",homeScore:4,awayScore:0,venue:"Allianz Stadium · Torino",matchday:14,scorers:"Kabasele 17' (aut.) · Woltemade 51' · Alajbegović 77' · Boga 80'",sourceUrl:"https://www.juventus.com/it/news/articoli/serie-a-juventus-udinese-il-tabellino-x0316"},
   {date:"2026-12-14T20:45:00+01:00",previousKickoff:"2026-12-13T20:45:00+01:00",status:"scheduled",competition:"Serie A",home:"Juventus FC",away:"Monza",venue:"Allianz Stadium · Torino",matchday:15},
   {date:"2026-12-19T20:45:00+01:00",status:"scheduled",competition:"Serie A",home:"Roma",away:"Juventus FC",matchday:16},
   {date:"2027-01-03T20:45:00+01:00",status:"scheduled",competition:"Serie A",home:"Bologna",away:"Juventus FC",matchday:17},
@@ -1689,7 +1689,7 @@ var ICV_MATCH_FALLBACKS = [
   {date:"2026-10-22T16:45:00Z",status:"finished",competition:"Europa League",home:"Juventus",away:"Rennes",homeScore:2,awayScore:2,venue:"Allianz Stadium · Torino",matchday:3,scorers:"Celik 5' · Al-Tamari 15' · Dia 43' (rig.) · Woltemade 67' (rig.)",sourceUrl:"https://www.juventus.com/it/news/articoli/uefa-europa-league-juventus-rennes-il-tabellino"},
   {date:"2026-11-05T20:00:00Z",status:"finished",competition:"Europa League",home:"AZ Alkmaar",away:"Juventus",homeScore:1,awayScore:2,venue:"AFAS Stadion · Alkmaar",matchday:4,scorers:"Koopmeiners 19' · Kolo Muani 37' · Meerdink 88'",sourceUrl:"https://www.juventus.com/it/news/articoli/uefa-europa-league-az-alkmaar-juventus-il-tabellino"},
   {date:"2026-11-26T20:00:00Z",status:"finished",competition:"Europa League",home:"Juventus",away:"Omonia Nicosia",homeScore:4,awayScore:1,venue:"Allianz Stadium · Torino",matchday:5,scorers:"Šatka 15' · Cambiaso 37' · Ekhator 43' · Conceição 68' · Boga 73'",sourceUrl:"https://www.juventus.com/it/news/articoli/uefa-europa-league-juventus-omonia-il-tabellino"},
-  {date:"2026-12-10T17:45:00Z",status:"scheduled",competition:"Europa League",home:"Hapoel Beer-Sheva",away:"Juventus",matchday:6},
+  {date:"2026-12-10T17:45:00Z",status:"scheduled",competition:"Europa League",home:"Hapoel Beer-Sheva",away:"Juventus",venue:"Arena Giulești · Bucarest",matchday:6},
   {date:"2027-01-21T17:45:00Z",status:"scheduled",competition:"Europa League",home:"Ferencvárosi",away:"Juventus",matchday:7},
   {date:"2027-01-28T20:00:00Z",status:"scheduled",competition:"Europa League",home:"Juventus",away:"Real Sociedad",matchday:8}
 ];
@@ -1903,6 +1903,11 @@ function allMatchHubRows(apiRows) {
     }
     if (previous.status === "finished" && match.status !== "finished") return;
     var next = Object.assign({}, previous, match);
+    if (previous.status === "finished" && next.status === "finished"
+        && (next.homeScore == null || next.awayScore == null)) {
+      next.homeScore = previous.homeScore;
+      next.awayScore = previous.awayScore;
+    }
     if (!match.scorers && previous.scorers) next.scorers = previous.scorers;
     if (!match.roundLabel && previous.roundLabel) next.roundLabel = previous.roundLabel;
     if (!match.broadcaster && previous.broadcaster) next.broadcaster = previous.broadcaster;

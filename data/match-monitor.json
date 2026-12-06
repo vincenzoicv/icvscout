@@ -1,68 +1,12 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T13:55:59Z",
+  "updated_at": "2026-12-06T20:03:05Z",
   "match": {
-    "home": "Juventus",
-    "away": "Udinese",
-    "kickoff": "2026-12-06T17:00:00Z",
-    "competition": "Serie A"
+    "home": "Hapoel Beer-Sheva",
+    "away": "Juventus",
+    "kickoff": "2026-12-10T17:45:00Z",
+    "competition": "Europa League"
   },
-  "formation": {
-    "status": "Probabile",
-    "module": "3-4-2-1",
-    "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-14/juventus-udinese/formazioni",
-    "updated_at": "2026-12-05T17:57:41Z",
-    "players": [
-      {"name": "Vicario", "x": 0, "z": 7.4},
-      {"name": "Kalulu", "x": 3.2, "z": 4.5},
-      {"name": "Bremer", "x": 0, "z": 4.5},
-      {"name": "Lucumí", "x": -3.2, "z": 4.5},
-      {"name": "McKennie", "x": 4.5, "z": 0.6},
-      {"name": "Koopmeiners", "x": 1.5, "z": 0.6},
-      {"name": "Sarr", "x": -1.5, "z": 0.6},
-      {"name": "Çelik", "x": -4.5, "z": 0.6},
-      {"name": "Conceição", "x": 2.4, "z": -3.1},
-      {"name": "Alajbegović", "x": -2.4, "z": -3.1},
-      {"name": "Woltemade", "x": 0, "z": -5.8}
-    ],
-    "details": [
-      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
-      {"label": "Convocati", "text": "Ekhator è nella lista ufficiale."},
-      {"label": "Squalificati", "text": "Kolo Muani."},
-      {"label": "Indisponibili", "text": "Yıldız, Locatelli, Thuram, Grabara e Cabal."}
-    ]
-  },
-  "updates": [
-    {
-      "category": "Convocati",
-      "title": "Ekhator e Kelly convocati per Juventus–Udinese",
-      "summary": "Spalletti ha convocato 22 giocatori. Ci sono anche Ekhator, che era in dubbio, e Nico González.",
-      "detail": "La lista per la 14ª giornata include Jeff Ekhator, Lloyd Kelly e Nico González. Non figura Arkadiusz Milik, sceso in campo giovedì in Coppa Italia.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-juventus-udinese-i-convocati",
-      "published_at": "2026-12-06T10:55:48.818Z",
-      "significant": true
-    },
-    {
-      "category": "Bollettino medico",
-      "title": "Cabal: lesione al tendine dell’adduttore, in programma un intervento",
-      "summary": "Gli esami hanno rilevato un distacco parziale del tendine del muscolo lungo adduttore. L’intervento è previsto nei prossimi giorni.",
-      "detail": "Gli esami al J|medical, dopo il fastidio all’inguine accusato al termine della gara col Sassuolo, hanno rilevato un distacco parziale del tendine del muscolo lungo adduttore. L’intervento è previsto nei prossimi giorni.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/bollettino-medico-le-condizioni-di-cabal",
-      "published_at": "2026-12-04T15:57:23.321Z",
-      "significant": true
-    },
-    {
-      "category": "Disciplina",
-      "title": "Kolo Muani salta Udinese e Monza per squalifica",
-      "summary": "Due giornate di stop in Serie A dopo l’espulsione contro il Como.",
-      "detail": "Il Giudice Sportivo ha disposto due giornate di stop in Serie A dopo l’espulsione contro il Como.",
-      "source": "Lega Serie A",
-      "source_url": "https://www.legaseriea.it/serie-a/news/le-decisioni-del-giudice-sportivo-x0594",
-      "published_at": "2026-12-01T12:27:48.41Z",
-      "significant": true
-    }
-  ]
+  "formation": null,
+  "updates": []
 }

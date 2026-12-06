@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T17:57:41Z",
+  "updated_at": "2026-12-06T13:55:59Z",
   "match": {
     "home": "Juventus",
     "away": "Udinese",
@@ -28,12 +28,22 @@
     ],
     "details": [
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
-      {"label": "In dubbio", "text": "Ekhator."},
+      {"label": "Convocati", "text": "Ekhator è nella lista ufficiale."},
       {"label": "Squalificati", "text": "Kolo Muani."},
       {"label": "Indisponibili", "text": "Yıldız, Locatelli, Thuram, Grabara e Cabal."}
     ]
   },
   "updates": [
+    {
+      "category": "Convocati",
+      "title": "Ekhator e Kelly convocati per Juventus–Udinese",
+      "summary": "Spalletti ha convocato 22 giocatori. Ci sono anche Ekhator, che era in dubbio, e Nico González.",
+      "detail": "La lista per la 14ª giornata include Jeff Ekhator, Lloyd Kelly e Nico González. Non figura Arkadiusz Milik, sceso in campo giovedì in Coppa Italia.",
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-juventus-udinese-i-convocati",
+      "published_at": "2026-12-06T10:55:48.818Z",
+      "significant": true
+    },
     {
       "category": "Bollettino medico",
       "title": "Cabal: lesione al tendine dell’adduttore, in programma un intervento",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T20:03:05Z",
+  "updated_at": "2026-12-08T17:50:06Z",
   "match": {
     "home": "Hapoel Beer-Sheva",
     "away": "Juventus",
@@ -8,5 +8,26 @@
     "competition": "Europa League"
   },
   "formation": null,
-  "updates": []
+  "updates": [
+    {
+      "category": "Condizioni",
+      "title": "Woltemade, da valutare per la trasferta di Bucarest",
+      "summary": "Accertamenti annunciati dopo il fastidio al ginocchio. Presenza in dubbio.",
+      "detail": "L'attaccante ha avvertito dolore al ginocchio sinistro contro l'Udinese. Sono stati annunciati accertamenti: non c'è ancora una conferma del club sull'esito o sulla disponibilità per l'Hapoel.",
+      "source": "Tuttosport",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/07-153118068/woltemade_dall_elogio_di_del_piero_allo_stop_esami_al_ginocchio_per_quante_partite_lo_perde_la_juve",
+      "published_at": "2026-12-07T12:07:00+01:00",
+      "significant": true
+    },
+    {
+      "category": "Conferenza stampa",
+      "title": "Spalletti in conferenza il 9 dicembre alle 19:50",
+      "summary": "Il tecnico e un giocatore presenteranno la gara a Bucarest.",
+      "detail": "Secondo il programma della vigilia, Spalletti e un giocatore della Juventus presenteranno la partita allo stadio di Bucarest.",
+      "source": "Juve Oggi",
+      "source_url": "https://www.juveoggi.it/notizie/hapoel-beer-sheva-juventus-il-programma-della-vigilia-orario-allenamento-e-conferenze/",
+      "published_at": "2026-12-07T11:29:00+01:00",
+      "significant": true
+    }
+  ]
 }

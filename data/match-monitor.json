@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08T17:50:06Z",
+  "updated_at": "2026-12-08T22:47:11Z",
   "match": {
     "home": "Hapoel Beer-Sheva",
     "away": "Juventus",
@@ -11,12 +11,12 @@
   "updates": [
     {
       "category": "Condizioni",
-      "title": "Woltemade, da valutare per la trasferta di Bucarest",
-      "summary": "Accertamenti annunciati dopo il fastidio al ginocchio. Presenza in dubbio.",
-      "detail": "L'attaccante ha avvertito dolore al ginocchio sinistro contro l'Udinese. Sono stati annunciati accertamenti: non c'è ancora una conferma del club sull'esito o sulla disponibilità per l'Hapoel.",
+      "title": "Woltemade, Koopmeiners e Yıldız si allenano a parte",
+      "summary": "Lavoro differenziato per i tre nella seduta dell'8 dicembre. Da verificare la disponibilità per l'Hapoel.",
+      "detail": "Woltemade e Koopmeiners non si sono allenati con il gruppo alla Continassa. Yıldız ha svolto lavoro personalizzato. Woltemade aveva avvertito un fastidio al ginocchio sinistro contro l'Udinese.",
       "source": "Tuttosport",
-      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/07-153118068/woltemade_dall_elogio_di_del_piero_allo_stop_esami_al_ginocchio_per_quante_partite_lo_perde_la_juve",
-      "published_at": "2026-12-07T12:07:00+01:00",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/08-153144071/woltemade_novit_dall_allenamento_juve_verso_l_europa_league_e_yildiz_",
+      "published_at": "2026-12-08T15:27:00+01:00",
       "significant": true
     },
     {

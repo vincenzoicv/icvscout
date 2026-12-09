@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T18:50:14Z",
+  "updated_at": "2026-12-09T23:48:49Z",
   "match": {
     "home": "Hapoel Beer-Sheva",
     "away": "Juventus",
@@ -11,12 +11,12 @@
   "updates": [
     {
       "category": "Conferenza stampa",
-      "title": "Spalletti: Neto e Nico González titolari, Woltemade dalla panchina",
-      "summary": "Il tecnico ha annunciato due titolari. Woltemade è a disposizione per subentrare.",
-      "detail": "Nella conferenza del 9 dicembre, Spalletti ha confermato che Neto e Nico González partiranno dal primo minuto contro l'Hapoel. Woltemade inizierà dalla panchina e potrà entrare a gara in corso.",
-      "source": "Sky Sport",
-      "source_url": "https://sport.sky.it/calcio/europa-league/2026/12/09/hapoel-beer-sheva-juventus-spalletti-conferenza-video",
-      "published_at": "2026-12-09T19:05:00+01:00",
+      "title": "Spalletti annuncia Ekhator e Kolo Muani dal primo minuto",
+      "summary": "Partiranno titolari anche Neto e Nico González. Woltemade dalla panchina.",
+      "detail": "Nella conferenza del 9 dicembre Spalletti ha annunciato Ekhator e Kolo Muani dal primo minuto contro l'Hapoel, oltre a Neto e Nico González. Woltemade inizierà dalla panchina e potrà subentrare.",
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/hapoel-beer-sheva-juventus-la-conferenza-stampa-dei-bianconeri",
+      "published_at": "2026-12-09T19:00:00Z",
       "significant": true
     },
     {

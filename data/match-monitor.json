@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T13:46:41Z",
+  "updated_at": "2026-12-09T18:50:14Z",
   "match": {
     "home": "Hapoel Beer-Sheva",
     "away": "Juventus",
@@ -10,23 +10,23 @@
   "formation": null,
   "updates": [
     {
-      "category": "Condizioni",
-      "title": "Woltemade e Koopmeiners tornano in gruppo",
-      "summary": "I due hanno svolto la rifinitura con la squadra. Yıldız si è allenato con i compagni evitando i contrasti.",
-      "detail": "Dopo il lavoro differenziato dell'8 dicembre, Woltemade e Koopmeiners sono tornati in gruppo nella rifinitura del 9 dicembre alla Continassa. Yıldız ha partecipato senza prendere parte ai contrasti. La seduta non equivale a una convocazione.",
-      "source": "Fantacalcio.it",
-      "source_url": "https://www.fantacalcio.it/news/calcio-italia/09_12_2026/juventus-woltemade-e-koopmeiners-si-allenano-in-gruppo-le-loro-condizioni-501780",
-      "published_at": "2026-12-09T12:59:00+01:00",
+      "category": "Conferenza stampa",
+      "title": "Spalletti: Neto e Nico González titolari, Woltemade dalla panchina",
+      "summary": "Il tecnico ha annunciato due titolari. Woltemade è a disposizione per subentrare.",
+      "detail": "Nella conferenza del 9 dicembre, Spalletti ha confermato che Neto e Nico González partiranno dal primo minuto contro l'Hapoel. Woltemade inizierà dalla panchina e potrà entrare a gara in corso.",
+      "source": "Sky Sport",
+      "source_url": "https://sport.sky.it/calcio/europa-league/2026/12/09/hapoel-beer-sheva-juventus-spalletti-conferenza-video",
+      "published_at": "2026-12-09T19:05:00+01:00",
       "significant": true
     },
     {
-      "category": "Conferenza stampa",
-      "title": "Spalletti in conferenza il 9 dicembre alle 19:50",
-      "summary": "Il tecnico e un giocatore presenteranno la gara a Bucarest.",
-      "detail": "Secondo il programma della vigilia, Spalletti e un giocatore della Juventus presenteranno la partita allo stadio di Bucarest.",
-      "source": "Juve Oggi",
-      "source_url": "https://www.juveoggi.it/notizie/hapoel-beer-sheva-juventus-il-programma-della-vigilia-orario-allenamento-e-conferenze/",
-      "published_at": "2026-12-07T11:29:00+01:00",
+      "category": "Convocati",
+      "title": "Woltemade e Koopmeiners convocati, Radu al posto di Pinsoglio",
+      "summary": "Entrambi nella lista per Bucarest. Tra i portieri c'è Radu; non figurano Pinsoglio, Yıldız e Zhegrova.",
+      "detail": "Woltemade e Koopmeiners sono nella lista ufficiale per l'Hapoel dopo il rientro in gruppo. I portieri convocati sono Vicario, Neto e Radu. Non figurano Pinsoglio, Yıldız e Zhegrova.",
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/uefa-europa-league-hapoel-beer-sheva-juventus-i-convocati",
+      "published_at": "2026-12-09T13:36:24.809Z",
       "significant": true
     }
   ]

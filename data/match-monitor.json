@@ -1,13 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T23:48:49Z",
+  "updated_at": "2026-12-10T04:48:53Z",
   "match": {
     "home": "Hapoel Beer-Sheva",
     "away": "Juventus",
     "kickoff": "2026-12-10T17:45:00Z",
     "competition": "Europa League"
   },
-  "formation": null,
+  "formation": {
+    "status": "Probabile",
+    "module": "4-2-3-1",
+    "source": "Sky Sport",
+    "source_url": "https://sport.sky.it/calcio/europa-league/2026/12/09/h-beer-sheva-juventus-probabili-formazioni-6-giornata",
+    "updated_at": "2026-12-09T19:09:00+01:00",
+    "players": [
+      {"name": "Neto", "x": 0, "z": 7.4},
+      {"name": "Kalulu", "x": 4.5, "z": 4.6},
+      {"name": "Gatti", "x": 1.5, "z": 4.6},
+      {"name": "Lucumí", "x": -1.5, "z": 4.6},
+      {"name": "Cambiaso", "x": -4.5, "z": 4.6},
+      {"name": "Douglas Luiz", "x": 2, "z": 1.2},
+      {"name": "Sarr", "x": -2, "z": 1.2},
+      {"name": "Nico González", "x": 4, "z": -2.5},
+      {"name": "Kolo Muani", "x": 0, "z": -2.5},
+      {"name": "Boga", "x": -4, "z": -2.5},
+      {"name": "Ekhator", "x": 0, "z": -5.8}
+    ],
+    "details": [
+      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
+      {"label": "Squalificati", "text": "Nessuno segnalato per l'Europa League. Lo stop di Kolo Muani vale in Serie A."},
+      {"label": "Indisponibili", "text": "Fuori dai convocati: Pinsoglio, Grabara, Cabal, Locatelli, Thuram, Yıldız, Zhegrova, Rugani e Milik."}
+    ]
+  },
   "updates": [
     {
       "category": "Conferenza stampa",

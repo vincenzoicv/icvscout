@@ -995,6 +995,14 @@ const VERIFIED_PUBLIC_MATCH_DETAILS = {
       [4, "Pellegrino", "home"], [32, "Woltemade", "away"], [54, "Njie", "home"], [66, "Bremer", "away"],
     ], ["De Gea", "Jimenez", "Dragusin", "Viery", "Joao Mario", "Ndour", "Oulai", "Goncalves", "Mastantuono", "Pellegrino", "Njie"],
     ["Vicario", "Kalulu", "Bremer", "Lucumi", "Cabal", "Douglas Luiz", "Koopmeiners", "McKennie", "Woltemade", "Boga", "Kolo Muani"]),
+  "uel-2050162": { ...verifiedFinal("2026-12-10T17:45:00Z", "Europa League", 6, "Hapoel Beer-Sheva", "Juventus", 1, 5,
+    "Arena Giulești · Bucarest", "uefa-europa-league-hapoel-beer-sheva-juventus-il-tabellino", [
+      [1, "Ekhator", "away"], [7, "Nico González", "away"], [32, "Kolo Muani", "away"],
+      [53, "Ekhator", "away"], [80, "Kolo Muani", "away"], [87, "João Victor", "home"],
+    ], ["Wolff", "Mizrahi", "Vitor", "Nachmias", "Amador", "Forson", "Yehoshuha", "Peretz", "Rumi", "Zlatanovic", "Ahmad"],
+    ["Neto", "Gatti", "Bremer", "Lucumí", "Çelik", "Douglas Luiz", "Sarr", "Cambiaso", "Nico González", "Ekhator", "Kolo Muani"]),
+    updatedAt: "2026-12-10T19:45:03Z",
+  },
   "uel-2050129": { ...verifiedFinal("2026-11-26T20:00:00Z", "Europa League", 5, "Juventus", "Omonia Nicosia", 4, 1,
     "Allianz Stadium · Torino", "uefa-europa-league-juventus-omonia-il-tabellino", [
       [15, "Šatka", "away"], [37, "Cambiaso", "home"], [43, "Ekhator", "home"],

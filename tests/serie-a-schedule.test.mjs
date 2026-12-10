@@ -95,6 +95,16 @@ test('the match page exposes the verified Juventus-Udinese final by fixture',asy
   ]);
 });
 
+test('verified Europa League final preserves both braces in chronological order',async()=>{
+  const response=await onRequest({request:new Request('https://example.test/api/public/match?date=2026-12-10T17%3A45%3A00Z&home=Hapoel%20Beer-Sheva&away=Juventus'),env:{}});
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.deepEqual([body.status,body.homeScore,body.awayScore,body.matchday],['finished',1,5,6]);
+  assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player]),[
+    [1,'Ekhator'],[7,'Nico González'],[32,'Kolo Muani'],[53,'Ekhator'],[80,'Kolo Muani'],[87,'João Victor'],
+  ]);
+});
+
 test('verified Como final preserves stoppage time and both goals by Douvikas',async()=>{
   const response=await onRequest({request:new Request('https://example.test/api/public/match?match_id=558511'),env:{}});
   const body=await response.json();

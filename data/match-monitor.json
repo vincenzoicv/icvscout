@@ -1,57 +1,12 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T04:48:53Z",
+  "updated_at": "2026-12-10T19:45:03Z",
   "match": {
-    "home": "Hapoel Beer-Sheva",
-    "away": "Juventus",
-    "kickoff": "2026-12-10T17:45:00Z",
-    "competition": "Europa League"
+    "home": "Juventus",
+    "away": "Monza",
+    "kickoff": "2026-12-14T19:45:00Z",
+    "competition": "Serie A"
   },
-  "formation": {
-    "status": "Probabile",
-    "module": "4-2-3-1",
-    "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/europa-league/2026/12/09/h-beer-sheva-juventus-probabili-formazioni-6-giornata",
-    "updated_at": "2026-12-09T19:09:00+01:00",
-    "players": [
-      {"name": "Neto", "x": 0, "z": 7.4},
-      {"name": "Kalulu", "x": 4.5, "z": 4.6},
-      {"name": "Gatti", "x": 1.5, "z": 4.6},
-      {"name": "Lucumí", "x": -1.5, "z": 4.6},
-      {"name": "Cambiaso", "x": -4.5, "z": 4.6},
-      {"name": "Douglas Luiz", "x": 2, "z": 1.2},
-      {"name": "Sarr", "x": -2, "z": 1.2},
-      {"name": "Nico González", "x": 4, "z": -2.5},
-      {"name": "Kolo Muani", "x": 0, "z": -2.5},
-      {"name": "Boga", "x": -4, "z": -2.5},
-      {"name": "Ekhator", "x": 0, "z": -5.8}
-    ],
-    "details": [
-      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
-      {"label": "Squalificati", "text": "Nessuno segnalato per l'Europa League. Lo stop di Kolo Muani vale in Serie A."},
-      {"label": "Indisponibili", "text": "Fuori dai convocati: Pinsoglio, Grabara, Cabal, Locatelli, Thuram, Yıldız, Zhegrova, Rugani e Milik."}
-    ]
-  },
-  "updates": [
-    {
-      "category": "Conferenza stampa",
-      "title": "Spalletti annuncia Ekhator e Kolo Muani dal primo minuto",
-      "summary": "Partiranno titolari anche Neto e Nico González. Woltemade dalla panchina.",
-      "detail": "Nella conferenza del 9 dicembre Spalletti ha annunciato Ekhator e Kolo Muani dal primo minuto contro l'Hapoel, oltre a Neto e Nico González. Woltemade inizierà dalla panchina e potrà subentrare.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/hapoel-beer-sheva-juventus-la-conferenza-stampa-dei-bianconeri",
-      "published_at": "2026-12-09T19:00:00Z",
-      "significant": true
-    },
-    {
-      "category": "Convocati",
-      "title": "Woltemade e Koopmeiners convocati, Radu al posto di Pinsoglio",
-      "summary": "Entrambi nella lista per Bucarest. Tra i portieri c'è Radu; non figurano Pinsoglio, Yıldız e Zhegrova.",
-      "detail": "Woltemade e Koopmeiners sono nella lista ufficiale per l'Hapoel dopo il rientro in gruppo. I portieri convocati sono Vicario, Neto e Radu. Non figurano Pinsoglio, Yıldız e Zhegrova.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/uefa-europa-league-hapoel-beer-sheva-juventus-i-convocati",
-      "published_at": "2026-12-09T13:36:24.809Z",
-      "significant": true
-    }
-  ]
+  "formation": null,
+  "updates": []
 }

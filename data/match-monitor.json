@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T11:48:55Z",
+  "updated_at": "2026-12-14T12:17:24.854Z",
   "match": {
     "home": "Juventus",
     "away": "Monza",
@@ -30,18 +30,19 @@
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
       {"label": "Ballottaggio", "text": "Lucumí e Kelly si giocano un posto in difesa."},
       {"label": "Squalificati", "text": "Kolo Muani."},
-      {"label": "Indisponibili", "text": "Yıldız, Locatelli, Thuram, Grabara e Cabal."}
+      {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara e Cabal."},
+      {"label": "Convocati", "text": "Yıldız torna a disposizione. Convocati anche Ekhator e Douglas Luiz."}
     ]
   },
   "updates": [
     {
-      "category": "Allenamento",
-      "title": "Yıldız in gruppo, convocazione non confermata",
-      "summary": "Il numero 10 si è allenato con i compagni alla Continassa il 13 dicembre.",
-      "detail": "Il 13 dicembre Yıldız si è allenato con i compagni alla Continassa. La Juventus non ha ancora confermato la sua convocazione per il Monza.",
-      "source": "Tuttosport",
-      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/13-153277571/yildiz_tornato_il_10_juve_si_allena_con_il_gruppo_cosa_filtra_per_la_sfida_col_monza",
-      "published_at": "2026-12-13T16:16:00Z",
+      "category": "Convocati",
+      "title": "Juventus-Monza: Yıldız torna tra i convocati",
+      "summary": "Il numero 10 è nella lista ufficiale dei 23 di Spalletti.",
+      "detail": "I 23 convocati: Çelik, Bremer, Gatti, Kelly, Conceição, Koopmeiners, Yıldız, Zhegrova, Douglas Luiz, Boga, Kalulu, Alajbegović, Ekhator, Cambiaso, McKennie, Rugani, Vicario, Lucumí, Woltemade, Sarr, Nico González, Neto e Radu.",
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-juventus-monza-i-convocati?appview=true",
+      "published_at": "2026-12-14T12:17:24.854Z",
       "significant": true
     },
     {

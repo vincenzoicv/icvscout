@@ -410,11 +410,15 @@ test("il Match Hub separa l'ultimo risultato, il prossimo incontro e il calendar
   assert.match(get("matchHubUpcoming").innerHTML, /Roma[\s\S]*Bologna[\s\S]*Torino/);
 
   now = Date.parse("2026-12-14T21:47:33Z");
-  render([{match_date:"2026-12-19T19:45:00Z",status:"scheduled",competition:"Serie A",source_payload:{homeTeam:{name:"AS Roma"},awayTeam:{name:"Juventus FC"},matchday:16}}]);
+  render([
+    {match_date:"2026-12-19T19:45:00Z",status:"scheduled",competition:"Serie A",source_payload:{homeTeam:{name:"AS Roma"},awayTeam:{name:"Juventus FC"},matchday:16}},
+    {match_date:"2027-01-03T19:45:00Z",status:"scheduled",competition:"Serie A",source_payload:{homeTeam:{name:"Bologna FC 1909"},awayTeam:{name:"Juventus FC"},matchday:17}}
+  ]);
   assert.equal(get("matchHubVersus").textContent, "1-2");
   assert.equal(get("matchHubResultScorers").textContent, "Woltemade 35' · Touré 77' · Gatti 87' (aut.)");
   assert.match(get("matchHubUpcoming").innerHTML, /Roma[\s\S]*Bologna[\s\S]*Torino/);
   assert.equal((get("matchHubUpcoming").innerHTML.match(/Roma/g) || []).length, 1);
+  assert.equal((get("matchHubUpcoming").innerHTML.match(/Bologna/g) || []).length, 1);
 });
 
 test("la home lascia le amichevoli al calendario ufficiale", async () => {

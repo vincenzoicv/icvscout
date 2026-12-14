@@ -30,6 +30,7 @@ test('Serie A rounds 6-19 use the confirmed dates and Rome kickoffs',async()=>{
     const final = {
       13: ['Como 3-0 Juventus','20261129T214047Z'],
       14: ['Juventus 4-0 Udinese','20261206T200305Z'],
+      15: ['Juventus 1-2 Monza','20261214T214244Z'],
     }[round];
     assert.match(event,new RegExp(final ? `SUMMARY:Juventus: ${final[0]}` : `SUMMARY:Serie A: ${home} - ${away}`));
     assert.match(event,new RegExp(`DTSTART:${kickoff}`));
@@ -102,6 +103,17 @@ test('verified Europa League final preserves both braces in chronological order'
   assert.deepEqual([body.status,body.homeScore,body.awayScore,body.matchday],['finished',1,5,6]);
   assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player]),[
     [1,'Ekhator'],[7,'Nico González'],[32,'Kolo Muani'],[53,'Ekhator'],[80,'Kolo Muani'],[87,'João Victor'],
+  ]);
+});
+
+test('verified Monza final credits the own goal to the away score',async()=>{
+  const response=await onRequest({request:new Request('https://example.test/api/public/match?match_id=558496'),env:{}});
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.deepEqual([body.status,body.homeScore,body.awayScore,body.matchday],['finished',1,2,15]);
+  assert.equal(body.scorers,"Woltemade 35' · Touré 77' · Gatti 87' (aut.)");
+  assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player,goal.type,goal.team]),[
+    [35,'Woltemade','REGULAR','Juventus FC'],[77,'Touré','REGULAR','AC Monza'],[87,'Gatti','OWN_GOAL','AC Monza'],
   ]);
 });
 

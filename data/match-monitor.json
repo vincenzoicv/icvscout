@@ -1,12 +1,57 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T21:42:44.178Z",
+  "updated_at": "2026-12-17T19:45:00Z",
   "match": {
     "home": "Roma",
     "away": "Juventus",
     "kickoff": "2026-12-19T19:45:00Z",
     "competition": "Serie A"
   },
-  "formation": null,
-  "updates": []
+  "formation": {
+    "status": "Probabile",
+    "module": "3-4-3",
+    "source": "Sky Sport",
+    "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
+    "updated_at": "2026-12-17T18:29:00Z",
+    "players": [
+      {"name": "Vicario", "x": 0, "z": 7.4},
+      {"name": "Kalulu", "x": 3.2, "z": 4.5},
+      {"name": "Bremer", "x": 0, "z": 4.5},
+      {"name": "Lucumí", "x": -3.2, "z": 4.5},
+      {"name": "Çelik", "x": 4.5, "z": 0.6},
+      {"name": "Douglas Luiz", "x": 1.5, "z": 0.6},
+      {"name": "McKennie", "x": -1.5, "z": 0.6},
+      {"name": "Cambiaso", "x": -4.5, "z": 0.6},
+      {"name": "Nico González", "x": 3.7, "z": -5},
+      {"name": "Woltemade", "x": 0, "z": -5.8},
+      {"name": "Kolo Muani", "x": -3.7, "z": -5}
+    ],
+    "details": [
+      {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
+      {"label": "Squalificati", "text": "Nessuno."},
+      {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara e Cabal."}
+    ]
+  },
+  "updates": [
+    {
+      "category": "Disciplina",
+      "title": "Kolo Muani rientra dalla squalifica",
+      "summary": "Scontati i due turni contro Udinese e Monza, può tornare a disposizione all'Olimpico.",
+      "detail": "Randal Kolo Muani ha scontato i due turni di stop in Serie A. Per la gara con la Roma non ha più vincoli disciplinari.",
+      "source": "Sky Sport",
+      "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
+      "published_at": "2026-12-17T18:29:00Z",
+      "significant": true
+    },
+    {
+      "category": "Disciplina",
+      "title": "Roma, Gasperini squalificato contro la Juventus",
+      "summary": "Due giornate di stop dopo il derby con la Lazio. In panchina ci sarà il vice Gritti.",
+      "detail": "Il Giudice Sportivo ha squalificato Gian Piero Gasperini per due giornate dopo l'espulsione nel derby. Il tecnico non sarà in panchina contro Juventus e Frosinone.",
+      "source": "Sky Sport",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/15/gasperini-squalifica-lazio-roma",
+      "published_at": "2026-12-15T15:49:00Z",
+      "significant": true
+    }
+  ]
 }

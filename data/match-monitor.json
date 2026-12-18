@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:45:04Z",
+  "updated_at": "2026-12-18T15:42:24Z",
   "match": {
     "home": "Roma",
     "away": "Juventus",
@@ -11,16 +11,16 @@
     "status": "Probabile",
     "module": "3-4-3",
     "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
-    "updated_at": "2026-12-17T18:29:00Z",
+    "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juventus-probabili-formazioni-16-giornata",
+    "updated_at": "2026-12-18T14:45:00Z",
     "players": [
       {"name": "Vicario", "x": 0, "z": 7.4},
       {"name": "Kalulu", "x": 3.2, "z": 4.5},
       {"name": "Bremer", "x": 0, "z": 4.5},
       {"name": "Lucumí", "x": -3.2, "z": 4.5},
       {"name": "Çelik", "x": 4.5, "z": 0.6},
-      {"name": "Douglas Luiz", "x": 1.5, "z": 0.6},
-      {"name": "McKennie", "x": -1.5, "z": 0.6},
+      {"name": "McKennie", "x": 1.5, "z": 0.6},
+      {"name": "Koopmeiners", "x": -1.5, "z": 0.6},
       {"name": "Cambiaso", "x": -4.5, "z": 0.6},
       {"name": "Nico González", "x": 3.7, "z": -5},
       {"name": "Woltemade", "x": 0, "z": -5.8},
@@ -28,11 +28,33 @@
     ],
     "details": [
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
+      {"label": "Ballottaggi", "text": "Lucumí-Kelly, Koopmeiners favorito su Douglas Luiz, Nico González-Conceição."},
+      {"label": "In dubbio", "text": "Yildiz (febbre)."},
       {"label": "Squalificati", "text": "Nessuno."},
       {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara e Cabal."}
     ]
   },
   "updates": [
+    {
+      "category": "Condizioni",
+      "title": "Yildiz con la febbre, convocazione in dubbio",
+      "summary": "Il numero 10 è alle prese con qualche linea di febbre: da valutare la sua presenza a Roma.",
+      "detail": "Kenan Yildiz, rientrato in campo contro il Monza, è in dubbio per la trasferta dell'Olimpico a causa della febbre. Non è ancora stata comunicata la lista ufficiale dei convocati.",
+      "source": "Sky Sport",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juventus-probabili-formazioni-16-giornata",
+      "published_at": "2026-12-18T14:45:00Z",
+      "significant": true
+    },
+    {
+      "category": "Conferenza stampa",
+      "title": "Roma, Gasperini conferma il rientro di Rensch",
+      "summary": "Rensch sarà convocato, Hermoso resta da valutare dopo la rifinitura.",
+      "detail": "Nella conferenza del 18 dicembre, Gasperini ha confermato che Rensch si è allenato regolarmente e sarà convocato. Hermoso ha svolto lavoro differenziato e la sua disponibilità resta da verificare.",
+      "source": "Sky Sport",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juve-gasperini-conferenza-live",
+      "published_at": "2026-12-18T13:00:00Z",
+      "significant": true
+    },
     {
       "category": "Disciplina",
       "title": "Kolo Muani rientra dalla squalifica",

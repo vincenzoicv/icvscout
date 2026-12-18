@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T05:46:29Z",
+  "updated_at": "2026-12-18T10:45:04Z",
   "match": {
     "home": "Roma",
     "away": "Juventus",
@@ -51,6 +51,16 @@
       "source": "ANSA",
       "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/juve-ekhator-non-si-allena-per-influenza-spalletti-ritrova-kolo-muani_1dca08db-65ad-4d9d-8acd-612f9a2cc96d.html",
       "published_at": "2026-12-17T17:18:00Z",
+      "significant": true
+    },
+    {
+      "category": "Conferenza stampa",
+      "title": "Spalletti, niente conferenza alla vigilia",
+      "summary": "Il tecnico bianconero non parlerà in conferenza stampa venerdì 18 dicembre.",
+      "detail": "Alla vigilia di Roma-Juventus non è prevista la conferenza stampa di Luciano Spalletti.",
+      "source": "SportMediaset",
+      "source_url": "https://www.sportmediaset.mediaset.it/calcio/roma-juventus-niente-conferenza-dell-ex-per-spalletti_120240897-202602k.shtml",
+      "published_at": "2026-12-17T16:34:00Z",
       "significant": true
     },
     {

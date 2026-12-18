@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T19:45:00Z",
+  "updated_at": "2026-12-18T05:46:29Z",
   "match": {
     "home": "Roma",
     "away": "Juventus",
@@ -41,6 +41,16 @@
       "source": "Sky Sport",
       "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
       "published_at": "2026-12-17T18:29:00Z",
+      "significant": true
+    },
+    {
+      "category": "Condizioni",
+      "title": "Ekhator fermato dall'influenza",
+      "summary": "L'attaccante ha saltato la seduta del 17 dicembre per una sindrome influenzale.",
+      "detail": "Jeff Ekhator non ha partecipato all'allenamento alla Continassa del 17 dicembre. La sua disponibilità per la trasferta contro la Roma resta da verificare.",
+      "source": "ANSA",
+      "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/juve-ekhator-non-si-allena-per-influenza-spalletti-ritrova-kolo-muani_1dca08db-65ad-4d9d-8acd-612f9a2cc96d.html",
+      "published_at": "2026-12-17T17:18:00Z",
       "significant": true
     },
     {

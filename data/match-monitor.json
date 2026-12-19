@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T15:42:24Z",
+  "updated_at": "2026-12-19T11:48:30Z",
   "match": {
     "home": "Roma",
     "away": "Juventus",
@@ -12,7 +12,7 @@
     "module": "3-4-3",
     "source": "Sky Sport",
     "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juventus-probabili-formazioni-16-giornata",
-    "updated_at": "2026-12-18T14:45:00Z",
+    "updated_at": "2026-12-19T09:00:00Z",
     "players": [
       {"name": "Vicario", "x": 0, "z": 7.4},
       {"name": "Kalulu", "x": 3.2, "z": 4.5},
@@ -29,20 +29,19 @@
     "details": [
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
       {"label": "Ballottaggi", "text": "Lucumí-Kelly, Koopmeiners favorito su Douglas Luiz, Nico González-Conceição."},
-      {"label": "In dubbio", "text": "Yildiz (febbre)."},
       {"label": "Squalificati", "text": "Nessuno."},
-      {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara e Cabal."}
+      {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara, Cabal e Yildiz (febbre)."}
     ]
   },
   "updates": [
     {
-      "category": "Condizioni",
-      "title": "Yildiz con la febbre, convocazione in dubbio",
-      "summary": "Il numero 10 è alle prese con qualche linea di febbre: da valutare la sua presenza a Roma.",
-      "detail": "Kenan Yildiz, rientrato in campo contro il Monza, è in dubbio per la trasferta dell'Olimpico a causa della febbre. Non è ancora stata comunicata la lista ufficiale dei convocati.",
-      "source": "Sky Sport",
-      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juventus-probabili-formazioni-16-giornata",
-      "published_at": "2026-12-18T14:45:00Z",
+      "category": "Convocati",
+      "title": "Roma-Juventus: Yildiz fuori, Ekhator convocato",
+      "summary": "Sono 23 i convocati: Yildiz resta a Torino per influenza, presenti Ekhator e Kolo Muani.",
+      "detail": "Luciano Spalletti ha convocato 23 giocatori per la trasferta all'Olimpico. Kenan Yildiz non figura nella lista dopo la febbre dei giorni scorsi. Jeff Ekhator è invece a disposizione, così come Randal Kolo Muani al rientro dalla squalifica.",
+      "source": "Juventus.com",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-roma-juventus-i-convocati",
+      "published_at": "2026-12-19T08:46:16Z",
       "significant": true
     },
     {
@@ -63,16 +62,6 @@
       "source": "Sky Sport",
       "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
       "published_at": "2026-12-17T18:29:00Z",
-      "significant": true
-    },
-    {
-      "category": "Condizioni",
-      "title": "Ekhator fermato dall'influenza",
-      "summary": "L'attaccante ha saltato la seduta del 17 dicembre per una sindrome influenzale.",
-      "detail": "Jeff Ekhator non ha partecipato all'allenamento alla Continassa del 17 dicembre. La sua disponibilità per la trasferta contro la Roma resta da verificare.",
-      "source": "ANSA",
-      "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/juve-ekhator-non-si-allena-per-influenza-spalletti-ritrova-kolo-muani_1dca08db-65ad-4d9d-8acd-612f9a2cc96d.html",
-      "published_at": "2026-12-17T17:18:00Z",
       "significant": true
     },
     {

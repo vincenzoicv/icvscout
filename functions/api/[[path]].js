@@ -943,6 +943,13 @@ function verifiedFinal(date, competition, matchday, home, away, homeScore, awayS
 }
 
 const VERIFIED_PUBLIC_MATCH_DETAILS = {
+  "558481": { ...verifiedFinal("2026-12-19T19:45:00Z", "Serie A", 16, "AS Roma", "Juventus FC", 0, 3,
+    "Stadio Olimpico · Roma", "serie-a-roma-juventus-il-tabellino-x7421", [
+      [18, "Kolo Muani", "away"], [42, "Woltemade", "away", null, "PENALTY"], [79, "Conceição", "away"],
+    ], ["Svilar", "Balerdi", "Ndicka", "Hermoso", "Lulli", "De Roon", "Cristante", "Rensch", "Soulé", "Dybala", "Malen"],
+    ["Vicario", "Kalulu", "Bremer", "Lucumí", "Çelik", "McKennie", "Koopmeiners", "Cambiaso", "Nico González", "Woltemade", "Kolo Muani"]),
+    updatedAt: "2026-12-19T21:39:04.724Z",
+  },
   "558496": { ...verifiedFinal("2026-12-14T19:45:00Z", "Serie A", 15, "Juventus FC", "AC Monza", 1, 2,
     "Allianz Stadium · Torino", "serie-a-juventus-monza-il-tabellino", [
       [35, "Woltemade", "home"], [77, "Touré", "away"], [87, "Gatti", "away", null, "OWN_GOAL"],

@@ -31,6 +31,7 @@ test('Serie A rounds 6-19 use the confirmed dates and Rome kickoffs',async()=>{
       13: ['Como 3-0 Juventus','20261129T214047Z'],
       14: ['Juventus 4-0 Udinese','20261206T200305Z'],
       15: ['Juventus 1-2 Monza','20261214T214244Z'],
+      16: ['Roma 0-3 Juventus','20261219T213904Z'],
     }[round];
     assert.match(event,new RegExp(final ? `SUMMARY:Juventus: ${final[0]}` : `SUMMARY:Serie A: ${home} - ${away}`));
     assert.match(event,new RegExp(`DTSTART:${kickoff}`));
@@ -103,6 +104,17 @@ test('verified Europa League final preserves both braces in chronological order'
   assert.deepEqual([body.status,body.homeScore,body.awayScore,body.matchday],['finished',1,5,6]);
   assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player]),[
     [1,'Ekhator'],[7,'Nico González'],[32,'Kolo Muani'],[53,'Ekhator'],[80,'Kolo Muani'],[87,'João Victor'],
+  ]);
+});
+
+test('verified Roma final exposes all three Juventus goals including the penalty',async()=>{
+  const response=await onRequest({request:new Request('https://example.test/api/public/match?match_id=558481'),env:{}});
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.deepEqual([body.status,body.homeScore,body.awayScore,body.matchday],['finished',0,3,16]);
+  assert.equal(body.scorers,"Kolo Muani 18' · Woltemade 42' (rig.) · Conceição 79'");
+  assert.deepEqual(body.goals.map(goal=>[goal.minute,goal.player,goal.type,goal.team]),[
+    [18,'Kolo Muani','REGULAR','Juventus FC'],[42,'Woltemade','PENALTY','Juventus FC'],[79,'Conceição','REGULAR','Juventus FC'],
   ]);
 });
 

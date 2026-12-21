@@ -1484,7 +1484,8 @@ function isIgnorableAutomationError(message){
 function friendlyAutomationError(message){
   var text = String(message || "");
   if(isIgnorableAutomationError(text)) return "alcuni elementi senza dati utili sono stati saltati";
-  if(/token instagram scaduto|access token|oauth|session has expired|token.*expired/i.test(text)) return "Token Instagram scaduto o revocato. Genera un nuovo token Meta e aggiorna IG_ACCESS_TOKEN in Cloudflare.";
+  if(/token instagram scaduto/i.test(text)) return text;
+  if(/session has expired|token.*expired/i.test(text)) return "Token Instagram scaduto o revocato. Genera un nuovo token Meta e aggiorna IG_ACCESS_TOKEN in Cloudflare.";
   if(/permessi instagram insufficienti|permission|not authorized/i.test(text)) return "Permessi Instagram insufficienti. Ricollega l'account Meta e verifica i permessi.";
   if(/temporaneamente limitato|rate limit|too many requests/i.test(text)) return "Instagram ha limitato temporaneamente le richieste. Attendi qualche minuto e riprova.";
   if(/instagram non (e|è) disponibile/i.test(text)) return "Instagram non è disponibile in questo momento. Riprova tra qualche minuto.";

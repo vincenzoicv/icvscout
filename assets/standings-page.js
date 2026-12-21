@@ -7,6 +7,25 @@
   document.getElementById('statsLink').hidden=european;
   const body=document.getElementById('standingsRows'),status=document.getElementById('standingsStatus'),error=document.getElementById('standingsError');
   function cell(text,cls){const el=document.createElement('td');el.textContent=text;if(cls)el.className=cls;return el;}
+  async function loadSeasonAnalytics(){
+    try{
+      const response=await fetch('/api/public/season-analytics?competition='+competition);
+      if(!response.ok)return;const data=await response.json();
+      if(!data.available||!data.covered||!Array.isArray(data.details))return;
+      const fmt=n=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+      const section=document.createElement('section');section.id='statistiche-juventus';section.className='season-analytics';section.setAttribute('aria-labelledby','seasonAnalyticsTitle');
+      const title=document.createElement('h2');title.id='seasonAnalyticsTitle';title.textContent='Statistiche avanzate Juventus';section.append(title);
+      const scope=document.createElement('p');scope.className='source-note';scope.textContent=`${european?'Europa League':'Serie A'} · ${data.covered}/${data.played} partite con dati xG`;section.append(scope);
+      const metrics=document.createElement('dl');metrics.className='season-metrics';
+      const values=[['xG fatti',fmt(data.xg)],['xG concessi',fmt(data.xga)],['xG per partita',fmt(data.xg/data.covered)],['xG concessi per partita',fmt(data.xga/data.covered)]];
+      if(data.covered===data.played)values.push(['Gol fatti',data.goalsFor],['Gol subiti',data.goalsAgainst]);
+      for(const [label,value] of values){const item=document.createElement('div'),term=document.createElement('dt'),definition=document.createElement('dd');term.textContent=label;definition.textContent=value;item.append(term,definition);metrics.append(item);}section.append(metrics);
+      const table=document.createElement('table');table.className='season-xg-table';table.innerHTML='<thead><tr><th scope="col">Partita</th><th scope="col">xG</th><th scope="col">xG avv.</th></tr></thead><tbody></tbody>';
+      for(const match of data.details){const row=document.createElement('tr');const label=document.createElement('th');label.scope='row';label.textContent=`${new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',timeZone:'Europe/Rome'}).format(new Date(match.date))} · ${match.opponent} (${match.home?'C':'T'})`;row.append(label,cell(fmt(match.xg)),cell(fmt(match.xga)));table.tBodies[0].append(row);}section.append(table);
+      const source=document.createElement('p');source.className='source-note';source.append('Fonte statistiche: ');const link=document.createElement('a');link.href='https://pitchapi.dev/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='PitchAPI';source.append(link);section.append(source);
+      document.getElementById('standingsContent').after(section);const jump=document.getElementById('statsLink');jump.href='#statistiche-juventus';jump.hidden=false;
+    }catch{ /* The official standings do not depend on the analytics feed. */ }
+  }
   async function load(){
     error.hidden=true;status.hidden=false;status.textContent='Caricamento classifica...';document.getElementById('standingsContent').hidden=true;
     try{
@@ -40,6 +59,7 @@
       const source=document.getElementById('standingsSource');source.href=data.source;source.textContent=european?'UEFA':'Lega Serie A';
       status.textContent='';status.hidden=true;
       document.getElementById('standingsContent').hidden=false;
+      if(!document.getElementById('statistiche-juventus'))loadSeasonAnalytics();
     }catch{status.textContent='';status.hidden=true;error.hidden=false;}
   }
   document.getElementById('standingsRetry').addEventListener('click',load);load();

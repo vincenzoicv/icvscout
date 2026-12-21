@@ -3,11 +3,13 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { pitchAnalyticsResponse, pitchSeasonResponse } from "./functions/lib/pitch-analytics.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 8788);
 const env = await readDevVars();
+if (process.env.PITCHAPI_API_KEY) env.PITCHAPI_API_KEY = process.env.PITCHAPI_API_KEY;
 const hasRealEnv = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.ADMIN_TOKEN;
 const adminToken = env.ADMIN_TOKEN || "demo";
 const homeAutoIntervalMs = Math.max(Number(env.HOME_AUTO_INTERVAL_HOURS || 6), 1) * 3600000;
@@ -118,6 +120,10 @@ createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
     if (url.pathname.startsWith("/api/")) {
       if (cloudflareHandler) return proxyCloudflare(req, res);
+      if (process.env.PITCHAPI_PREVIEW === '1' && env.PITCHAPI_API_KEY && req.method === 'GET') {
+        const preview = await previewPitchAnalytics(url);
+        if (preview) { res.writeHead(preview.status, { 'Content-Type': preview.headers.get('Content-Type') || 'application/json', 'Cache-Control': 'no-store' }); return res.end(Buffer.from(await preview.arrayBuffer())); }
+      }
       return mockApi(req, res, url);
     }
     return serveStatic(res, url.pathname);
@@ -129,6 +135,16 @@ createServer(async (req, res) => {
   console.log(`Admin: http://${host}:${port}/icv_admin.html`);
   console.log(hasRealEnv ? "Mode: real Cloudflare function" : `Mode: demo API, ADMIN_TOKEN=${adminToken}`);
 });
+
+async function previewPitchAnalytics(url) {
+  const live = path => fetch('https://ilcalciodivince.com/api/public/' + path + url.search, { signal: AbortSignal.timeout(10000) });
+  const payload = async path => { const response = await live(path); return response.ok ? response.json() : null; };
+  if (url.pathname === '/api/public/match') return live('match');
+  if (url.pathname === '/api/public/standings') return live('standings');
+  if (url.pathname === '/api/public/match-analytics') return pitchAnalyticsResponse(new Request(url),env,()=>payload('match'));
+  if (url.pathname === '/api/public/season-analytics') return pitchSeasonResponse(new Request(url),env,()=>payload('standings'));
+  return null;
+}
 
 async function proxyCloudflare(nodeReq, nodeRes) {
   const chunks = [];

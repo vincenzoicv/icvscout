@@ -34,6 +34,15 @@
 .match-detail-page .match-content-grid>section:first-child{grid-column:1;grid-row:1/span 3}
 .match-detail-page .match-content-grid>section:not(:first-child){grid-column:2}
 .match-content-grid h2{margin-bottom:14px;font:400 25px/1 'Bebas Neue',sans-serif;letter-spacing:.7px}
+.match-analytics{padding:24px 0;border-bottom:1px solid var(--line)}
+.match-analytics h2{font:400 25px/1 'Bebas Neue',sans-serif;margin-bottom:16px;letter-spacing:0}
+.match-analytics table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+.match-analytics th,.match-analytics td{padding:12px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.match-analytics thead th{font-weight:700;font-size:13px}
+.match-analytics tbody th{font-weight:500;font-size:14px}
+.match-analytics tbody td{font-weight:700;font-variant-numeric:tabular-nums}
+.match-analytics th:nth-child(2){width:44%}
+.match-analytics .match-source{margin-top:12px}
 .match-event-list,.lineup-list{display:grid;list-style:none;margin:0;padding:0}
 .match-event{display:grid;grid-template-columns:52px 28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
 .match-minute{color:var(--gold2);font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

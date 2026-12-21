@@ -16,7 +16,7 @@ test('editorial pages share the same complete navigation and brand treatment',()
       assert.match(html,new RegExp(`href="${href.replace(/[?]/g,'\\?')}"`));
     }
     assert.match(html,/id="pageTheme"/);
-    assert.match(html,/section-pages\.css\?v=20261003-2/);
+    assert.match(html,page==='classifica.html'?/section-pages\.css\?v=20261221-1/:/section-pages\.css\?v=20261003-2/);
     assert.match(html,/section-pages\.js\?v=20261004-2/);
   }
 });

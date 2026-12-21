@@ -52,6 +52,20 @@
     window.lucide?.createIcons();
     root.setAttribute('aria-busy','false');
   }
+  async function loadAnalytics(query,match){
+    if(String(match.status).toLowerCase()!=='finished')return;
+    const root=document.getElementById('matchDetail');
+    try{
+      const response=await fetch('/api/public/match-analytics?'+query,{headers:{Accept:'application/json'}});
+      if(!response.ok)return;
+      const data=await response.json();
+      if(!data.available||!Array.isArray(data.rows)||!data.rows.length)return;
+      const value=(n,row)=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:row.decimals,maximumFractionDigits:row.decimals})+(row.unit||'');
+      const section=document.createElement('section');section.className='match-analytics';section.setAttribute('aria-labelledby','matchAnalyticsTitle');
+      section.innerHTML=`<h2 id="matchAnalyticsTitle">Statistiche avanzate</h2><table><thead><tr><th scope="col">${escapeHtml(match.home)}</th><th scope="col">Statistica</th><th scope="col">${escapeHtml(match.away)}</th></tr></thead><tbody>${data.rows.map(row=>`<tr><td>${escapeHtml(value(row.home,row))}</td><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(value(row.away,row))}</td></tr>`).join('')}</tbody></table><p class="match-source">Fonte statistiche: <a href="https://pitchapi.dev/" target="_blank" rel="noopener noreferrer">PitchAPI</a></p>`;
+      root.querySelector('.match-summary')?.after(section);
+    }catch{ /* The original match report remains available. */ }
+  }
   async function loadMatch(){
     const root=document.getElementById('matchDetail');if(!root)return;
     const retrying=document.activeElement?.id==='matchRetry';
@@ -60,7 +74,7 @@
     const params=new URLSearchParams(location.search),id=params.get('match_id'),date=params.get('date');
     if(!id&&!date){root.innerHTML='<p class="match-empty">Link partita incompleto. Apri il calendario per scegliere un incontro.</p>';root.setAttribute('aria-busy','false');return;}
     const query=id?'match_id='+encodeURIComponent(id):'date='+encodeURIComponent(date)+(params.get('home')?'&home='+encodeURIComponent(params.get('home')):'')+(params.get('away')?'&away='+encodeURIComponent(params.get('away')):'');
-    try{const response=await fetch('/api/public/match?'+query,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Dettaglio partita non disponibile. Puoi tornare al calendario e riprovare.');const match=await response.json();renderMatch(match);loadContents(query,match);}
+    try{const response=await fetch('/api/public/match?'+query,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Dettaglio partita non disponibile. Puoi tornare al calendario e riprovare.');const match=await response.json();renderMatch(match);loadAnalytics(query,match);loadContents(query,match);}
     catch(error){root.innerHTML='<div class="page-error"><h2>Referto temporaneamente non disponibile</h2><p class="match-empty">Il caricamento non è riuscito. Riprova oppure scegli un incontro dal calendario.</p><div class="match-error-actions"><button class="match-primary-link" id="matchRetry" type="button"><i data-lucide="rotate-cw" aria-hidden="true"></i>Riprova</button><a href="/calendario-juventus">Apri il calendario</a></div></div>';root.setAttribute('aria-busy','false');window.lucide?.createIcons();document.getElementById('matchRetry').addEventListener('click',loadMatch);}
     if(retrying){const target=document.getElementById('matchRetry')||root;if(target===root)target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
   }

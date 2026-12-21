@@ -5,6 +5,7 @@ import { adminMatchGallery, readMatchGallery, publicMatchGallery, publicMatchAlb
 import { standingsResponse } from '../lib/standings.js';
 import { readVideos, publicVideos, adminVideos, videoFile } from '../lib/videos.js';
 import { privacyReceipt } from '../lib/privacy-receipts.js';
+import { pitchAnalyticsResponse, pitchSeasonResponse } from '../lib/pitch-analytics.js';
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -163,6 +164,10 @@ export async function onRequest(context) {
     if (path === 'public/match-photo' && request.method === 'GET') return await matchPhotoResponse(request, env, sb);
     if (path === "public/home") return await publicHome(env, request, context);
     if (path === 'public/standings' && request.method === 'GET') return await standingsResponse(url,env);
+    if (path === 'public/season-analytics' && request.method === 'GET') return pitchSeasonResponse(request, env, async () => {
+      const response = await standingsResponse(url, env);
+      return response.ok ? response.json() : null;
+    });
     if (path === 'public/media' && request.method === 'GET') return await publicMedia(env);
     if (path === "public/conference-thumbnail" && request.method === "GET") return await publicConferenceThumbnail(env, url);
     if (path === 'public/highlights-thumbnail' && request.method === 'GET') {
@@ -176,6 +181,10 @@ export async function onRequest(context) {
     if (path === "public/players") return publicPlayers(env, url);
     if (/^public\/players\/[a-z0-9-]+$/i.test(path)) return publicPlayer(env, path.split("/").pop());
     if (path === "public/match" && request.method === "GET") return publicMatch(env, url);
+    if (path === "public/match-analytics" && request.method === "GET") return pitchAnalyticsResponse(request, env, async () => {
+      const response = await publicMatch(env, url);
+      return response.ok ? response.json() : null;
+    });
     if (path === "public/match-content" && request.method === "GET") return publicMatchContent(env, url);
     if (path === "public/search" && request.method === "GET") return publicSearch(env, url);
     if (path === "public/graphics") return publicGraphics(env, url);

@@ -6,6 +6,7 @@ import { standingsResponse } from '../lib/standings.js';
 import { readVideos, publicVideos, adminVideos, videoFile } from '../lib/videos.js';
 import { privacyReceipt } from '../lib/privacy-receipts.js';
 import { pitchAnalyticsResponse, pitchSeasonResponse } from '../lib/pitch-analytics.js';
+import { resolveInstagramToken } from '../lib/instagram-token.js';
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -465,8 +466,9 @@ async function emergencyMatchReports(env) {
 async function emergencyInstagramRows(env) {
   if (!env.IG_ACCESS_TOKEN) return [];
   const fields = "id,caption,media_type,media_url,permalink,timestamp,thumbnail_url";
-  const url = "https://graph.instagram.com/me/media?fields=" + encodeURIComponent(fields) + "&limit=25&access_token=" + encodeURIComponent(env.IG_ACCESS_TOKEN);
   try {
+    const { token } = await instagramAccess(env).catch(() => ({ token: env.IG_ACCESS_TOKEN }));
+    const url = "https://graph.instagram.com/me/media?fields=" + encodeURIComponent(fields) + "&limit=25&access_token=" + encodeURIComponent(token);
     const data = await emergencyFetchJson(url, { "User-Agent": "ICV Scout/1.0" });
     return (Array.isArray(data.data) ? data.data : []).filter(item => item.permalink).map(item => ({
       id: "emergency-instagram-" + item.id,
@@ -2924,7 +2926,12 @@ async function isolatedAutomation(env, action, body = {}) {
     if (response.body) await response.body.cancel();
     throw new Error("Reindirizzamento inatteso della fase automazione");
   }
-  if (!response.ok) throw new Error("Fase automazione non disponibile (HTTP " + response.status + ")");
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null);
+    const error = new Error(payload?.provider === "instagram" && payload.error || "Fase automazione non disponibile (HTTP " + response.status + ")");
+    if (payload?.provider === "instagram") error.details = pick(payload, ["provider", "provider_status", "provider_code", "provider_subcode", "action"]);
+    throw error;
+  }
   const result = await response.json();
   if (!result || result.ok !== true) throw new Error(result?.error || "Fase automazione non confermata");
   return result;
@@ -2948,7 +2955,7 @@ async function cronTask(request, env) {
   let result, type;
   if (action === "fetch_news") { type = "news"; result = await fetchNewsDrafts(env, await getSources(env)); }
   else if (action === "market") { type = action; result = await runMarketAutomation(env); }
-  else if (action === "instagram_import") { type = action; result = await importInstagramMedia(env); }
+  else if (action === "instagram_import") { type = action; result = await importInstagramMedia(env, { renew: true }); }
   else if (action === "match_center") { type = action; result = await generateMatchCenter(env); }
   else return json({ error: "Fase non supportata" }, 400);
   await logRun(env, type, result);
@@ -3617,10 +3624,30 @@ async function generateYoutubeScoutDrafts(env) {
   return { ok: true, scanned, inserted, skipped: channelReports.reduce((sum, item) => sum + item.skipped, 0), errors, channels: channelReports };
 }
 
-async function importInstagramMedia(env) {
+async function instagramAccess(env, renew = false) {
+  const key = "instagram_token_encrypted_v1";
+  return resolveInstagramToken(env.IG_ACCESS_TOKEN, {
+    renew,
+    read: async () => {
+      const rows = await sb(env, "/site_settings?key=eq." + key + "&select=value&limit=1");
+      return rows[0]?.value || null;
+    },
+    save: async value => {
+      await sb(env, "/site_settings?on_conflict=key", {
+        method: "POST",
+        body: [{ key, value, updated_at: new Date().toISOString() }],
+        prefer: "resolution=merge-duplicates,return=minimal",
+      });
+    },
+    refresh: token => fetchInstagramJson("https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=" + encodeURIComponent(token)),
+  });
+}
+
+async function importInstagramMedia(env, { renew = false } = {}) {
   if (!env.IG_ACCESS_TOKEN) throw new Error("Configura IG_ACCESS_TOKEN per importare Instagram");
+  const access = await instagramAccess(env, renew);
   const fields = "id,caption,media_type,media_url,permalink,timestamp,thumbnail_url";
-  const url = "https://graph.instagram.com/me/media?fields=" + encodeURIComponent(fields) + "&limit=25&access_token=" + encodeURIComponent(env.IG_ACCESS_TOKEN);
+  const url = "https://graph.instagram.com/me/media?fields=" + encodeURIComponent(fields) + "&limit=25&access_token=" + encodeURIComponent(access.token);
   const data = await fetchInstagramJson(url);
   const media = Array.isArray(data.data) ? data.data : [];
   const existingRows = await sb(env, "/social_drafts?platform=eq.instagram&post_url=not.is.null&select=id,post_url,visible&limit=200");
@@ -3658,7 +3685,12 @@ async function importInstagramMedia(env) {
 
   if (newRows.length) await sb(env, "/social_drafts", { method: "POST", body: newRows });
 
-  return { ok: true, imported: media.length, inserted: newRows.length };
+  return {
+    ok: true, imported: media.length, inserted: newRows.length,
+    ...(access.warning ? { warning: access.warning } : {}),
+    ...(access.expiresAt ? { instagram_token_expires_at: access.expiresAt } : {}),
+    ...(access.refreshed ? { instagram_token_refreshed: true } : {}),
+  };
 }
 
 async function fetchInstagramJson(url) {
@@ -3690,12 +3722,10 @@ function instagramFailureDetails(httpStatus, payload) {
   const providerMessage = cleanText(meta.message || "");
   const code = Number(meta.code || 0);
   const subcode = Number(meta.error_subcode || 0);
-  let message = providerMessage
-    ? "Instagram non ha completato l'importazione: " + providerMessage
-    : "Instagram non ha completato l'importazione (HTTP " + Number(httpStatus || 500) + ")";
+  let message = "Instagram non ha completato l'importazione (HTTP " + Number(httpStatus || 500) + ")";
   let action = "retry";
 
-  if (Number(httpStatus) === 401 || code === 190 || /access token|oauth|session has expired|token.*expired/i.test(providerMessage)) {
+  if (code === 190 || Number(httpStatus) === 401) {
     message = "Token Instagram scaduto o revocato. Genera un nuovo token Meta e aggiorna IG_ACCESS_TOKEN in Cloudflare.";
     action = "refresh_token";
   } else if ([10, 200].includes(code) || /permission|permissions|not authorized/i.test(providerMessage)) {
@@ -3707,7 +3737,11 @@ function instagramFailureDetails(httpStatus, payload) {
   } else if ([500, 502, 503, 504].includes(Number(httpStatus))) {
     message = "Instagram non è disponibile in questo momento. Riprova tra qualche minuto.";
     action = "retry_later";
+  } else if (/session has expired|(?:invalid|expired|revoked) access token|access token.*(?:invalid|expired|revoked)/i.test(providerMessage)) {
+    message = "Token Instagram scaduto o revocato. Genera un nuovo token Meta e aggiorna IG_ACCESS_TOKEN in Cloudflare.";
+    action = "refresh_token";
   }
+  if (code) message += " (Meta " + code + (subcode ? "/" + subcode : "") + ")";
 
   return {
     message,

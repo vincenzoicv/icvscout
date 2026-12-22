@@ -5,7 +5,7 @@ import { adminMatchGallery, readMatchGallery, publicMatchGallery, publicMatchAlb
 import { standingsResponse } from '../lib/standings.js';
 import { readVideos, publicVideos, adminVideos, videoFile } from '../lib/videos.js';
 import { privacyReceipt } from '../lib/privacy-receipts.js';
-import { pitchAnalyticsResponse, pitchSeasonResponse } from '../lib/pitch-analytics.js';
+import { pitchAnalyticsResponse, pitchSeasonResponse, pitchPlayerSeasonResponse } from '../lib/pitch-analytics.js';
 import { resolveInstagramToken } from '../lib/instagram-token.js';
 
 const JSON_HEADERS = {
@@ -166,6 +166,10 @@ export async function onRequest(context) {
     if (path === "public/home") return await publicHome(env, request, context);
     if (path === 'public/standings' && request.method === 'GET') return await standingsResponse(url,env);
     if (path === 'public/season-analytics' && request.method === 'GET') return pitchSeasonResponse(request, env, async () => {
+      const response = await standingsResponse(url, env);
+      return response.ok ? response.json() : null;
+    });
+    if (path === 'public/player-season-analytics' && request.method === 'GET') return pitchPlayerSeasonResponse(request, env, async () => {
       const response = await standingsResponse(url, env);
       return response.ok ? response.json() : null;
     });

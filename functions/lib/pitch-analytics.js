@@ -6,6 +6,67 @@ const teamName = value => {
   return ({ 'internazionale milano': 'inter', 'az alkmaar': 'az' })[name] || name;
 };
 const number = value => value !== null && value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+const JUVENTUS = 't_4ZwKDn';
+const metric = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+
+export function normalizeShotMap(fixture, shots) {
+  if (shots?.match_id !== fixture.id) return [];
+  const teams = [fixture.home_team.id, fixture.away_team.id];
+  return (shots.periods || []).flatMap(period => period.shots || []).filter(shot => !shot.is_own_goal
+    && teams.includes(shot.team_id) && typeof shot.player?.name === 'string' && shot.player.name.trim()
+    && metric(shot.x) !== null && shot.x <= 105 && metric(shot.y) !== null && shot.y <= 68
+    && metric(shot.expected_goals) !== null && shot.expected_goals <= 1).map(shot => ({
+    id: shot.id, player: shot.player.name, playerId: shot.player.id, side: shot.team_id === teams[0] ? 'home' : 'away',
+    x: shot.x, y: shot.y, xg: shot.expected_goals, xgot: metric(shot.expected_goals_on_target),
+    minute: metric(shot.minute), added: metric(shot.minute_added),
+    outcome: shot.event_type === 'Goal' ? 'goal' : shot.is_blocked ? 'blocked' : ({ AttemptSaved:'saved', Miss:'miss', Post:'post' })[shot.event_type] || 'other',
+  }));
+}
+
+export function normalizePlayers(fixture, basic, advanced = null) {
+  if (!Array.isArray(basic) || ![fixture.home_team.id,fixture.away_team.id].includes(JUVENTUS)) return [];
+  const rows = [];
+  const seen = new Set();
+  for (const entry of basic.filter(item => item.team_id === JUVENTUS)) {
+    const id = entry.player?.id, name = entry.player?.name;
+    if (!/^p_[a-z0-9]+$/i.test(id || '') || typeof name !== 'string' || !name.trim()) continue;
+    const fields = (entry.stats || []).flatMap(group => Object.values(group.stats || {}));
+    const stat = key => fields.find(item => item.key === key)?.stat;
+    const value = key => metric(stat(key)?.value);
+    const minutes = value('minutes_played');
+    if (!minutes || minutes > 150) continue;
+    if (seen.has(id)) return [];
+    seen.add(id);
+    const noShots = (entry.stats || []).some(group => group.stats?.Shotmap?.stat?.type === 'boolean' && group.stats.Shotmap.stat.value === 0);
+    const xg = value('expected_goals') ?? (noShots ? 0 : null);
+    const combined = value('xg_and_xa');
+    const xa = value('expected_assists') ?? (combined !== null && xg !== null && combined >= xg ? Math.round((combined-xg)*100)/100 : null);
+    const passes = stat('accurate_passes');
+    const passSuccess = metric(passes?.value), passTotal = metric(passes?.total);
+    const adv = advanced?.match_id === fixture.id ? advanced.players?.find(item => item.team_id === JUVENTUS && item.player?.id === id) : null;
+    rows.push({ id,name,minutes,goals:value('goals'),assists:value('assists'),xg,xa,shots:value('total_shots') ?? (noShots ? 0 : null),
+      chances:value('chances_created'), defensive:value('defensive_actions'), passSuccess:passTotal !== null && passSuccess !== null && passSuccess <= passTotal ? passSuccess : null,
+      passTotal:passTotal !== null && passSuccess !== null && passSuccess <= passTotal ? passTotal : null,
+      progressivePasses:metric(adv?.passing?.progressive_passes), progressiveCarries:metric(adv?.carrying?.progressive_carries), xt:metric(adv?.possession_value?.xt_total),
+      saves:value('saves'), goalsPrevented:typeof stat('goals_prevented')?.value === 'number' && Number.isFinite(stat('goals_prevented').value) ? stat('goals_prevented').value : null });
+  }
+  const teamGoals = fixture.home_team.id === JUVENTUS ? fixture.score_home : fixture.score_away;
+  return rows.length >= 11 && rows.reduce((sum,row) => sum+(row.goals ?? 0),0) <= teamGoals ? rows : [];
+}
+
+const SEASON_FIELDS = ['goals','assists','xg','xa','shots','chances','defensive','passSuccess','passTotal','saves','goalsPrevented'];
+export function aggregatePlayers(games) {
+  const players = new Map();
+  for (const rows of games) for (const row of rows) {
+    const record = players.get(row.id) || { id:row.id,name:row.name,appearances:0,minutes:0, totals:{}, coverage:{} };
+    record.appearances++; record.minutes+=row.minutes;
+    for (const field of SEASON_FIELDS) if (row[field] !== null && Number.isFinite(row[field])) {
+      record.totals[field]=(record.totals[field] || 0)+row[field]; record.coverage[field]=(record.coverage[field] || 0)+1;
+    }
+    players.set(row.id,record);
+  }
+  return [...players.values()].sort((a,b) => b.minutes-a.minutes || a.name.localeCompare(b.name));
+}
 
 export function matchingPitchMatch(match, candidates) {
   const competition = COMPETITIONS[normalize(match.competition)];
@@ -51,7 +112,7 @@ export function normalizePitchStats(fixture, stats, shots, advanced) {
       add('PPDA', ...sides.map(item => number(item.defending?.ppda)), 2);
     }
   }
-  return { source: 'PitchAPI', sourceUrl: 'https://pitchapi.dev/', rows };
+  return { source: 'PitchAPI', sourceUrl: 'https://pitchapi.dev/', rows, shots: normalizeShotMap(fixture,shots), shotTotals:{home:total[0],away:total[1]}, juventusSide: fixture.home_team.id === JUVENTUS ? 'home' : 'away' };
 }
 
 export async function pitchAnalyticsResponse(request, env, loadMatch) {
@@ -61,7 +122,7 @@ export async function pitchAnalyticsResponse(request, env, loadMatch) {
     const match = await loadMatch();
     if (!match || match.status !== 'finished' || !COMPETITIONS[normalize(match.competition)] || !Number.isFinite(Date.parse(match.date))) return unavailable();
     const cache = typeof caches !== 'undefined' ? caches.default : null;
-    const key = new Request(new URL('/api/public/match-analytics?cache=' + encodeURIComponent(JSON.stringify([match.match_id, match.date, match.competition, match.home, match.away, match.homeScore, match.awayScore])), request.url));
+    const key = new Request(new URL('/api/public/match-analytics?cache=v2-' + encodeURIComponent(JSON.stringify([match.match_id, match.date, match.competition, match.home, match.away, match.homeScore, match.awayScore])), request.url));
     if (cache) { try { const hit = await cache.match(key); if (hit) return hit; } catch {} }
     const api = async path => {
       const response = await fetch(BASE + path, { headers: { 'X-API-KEY': env.PITCHAPI_API_KEY }, signal: AbortSignal.timeout(6000) });
@@ -72,10 +133,10 @@ export async function pitchAnalyticsResponse(request, env, loadMatch) {
     const fixture = matchingPitchMatch(match, schedule?.matches || []);
     if (!fixture) return unavailable();
     const prefix = 'matches/' + fixture.id + '/';
-    const [stats, shots, advanced] = await Promise.all([api(prefix + 'stats'), api(prefix + 'shots'), api(prefix + 'advanced').catch(() => null)]);
+    const [stats, shots, advanced, basicPlayers, advancedPlayers] = await Promise.all([api(prefix + 'stats'), api(prefix + 'shots'), api(prefix + 'advanced').catch(() => null), api(prefix + 'players').catch(() => null), api(prefix + 'advanced/players').catch(() => null)]);
     const data = normalizePitchStats(fixture, stats, shots, advanced);
     if (!data) return unavailable();
-    const output = Response.json({ available: true, ...data }, { headers: { 'Cache-Control': 'public, max-age=3600' } });
+    const output = Response.json({ available: true, ...data, players: normalizePlayers(fixture,basicPlayers,advancedPlayers) }, { headers: { 'Cache-Control': 'public, max-age=3600' } });
     if (cache) { try { await cache.put(key, output.clone()); } catch {} }
     return output;
   } catch { return unavailable(); }
@@ -126,6 +187,39 @@ export async function pitchSeasonResponse(request, env, loadStandings) {
     if (!covered) return unavailable();
     const output = Response.json({ available: true, source: 'PitchAPI', covered, played: games.length, xg, xga, goalsFor: official.goalsFor, goalsAgainst: official.goalsAgainst, details: details.sort((a,b) => b.date.localeCompare(a.date)) }, { headers: { 'Cache-Control': 'public, max-age=3600' } });
     if (cache) { try { await cache.put(key, output.clone()); } catch {} }
+    return output;
+  } catch { return unavailable(); }
+}
+
+export async function pitchPlayerSeasonResponse(request, env, loadStandings) {
+  const unavailable = () => Response.json({ available:false }, { headers:{ 'Cache-Control':'no-store' } });
+  const competition = new URL(request.url).searchParams.get('competition');
+  const league = { SA:COMPETITIONS['serie a'], EL:COMPETITIONS['europa league'] }[competition];
+  if (!league || !env.PITCHAPI_API_KEY) return unavailable();
+  try {
+    const standings = await loadStandings(), official = standings?.table?.find(row => row.isJuventus);
+    if (!official?.playedGames || standings.season !== '2026/27') return unavailable();
+    const cache = typeof caches !== 'undefined' ? caches.default : null;
+    const key = new Request(new URL('/api/public/player-season-analytics?cache=v1-' + [competition,official.playedGames,official.won,official.draw,official.goalsFor,official.goalsAgainst].join('-'),request.url));
+    if (cache) { try { const hit=await cache.match(key); if(hit)return hit; } catch {} }
+    const api = async path => {
+      const response=await fetch(BASE+path,{headers:{'X-API-KEY':env.PITCHAPI_API_KEY},signal:AbortSignal.timeout(6000)});
+      return response.ok ? (await response.json()).data : null;
+    };
+    const season=await api('leagues/'+league+'/matches?season=2026%2F2027');
+    const games=verifiedSeasonFixtures(season?.matches || [],official);
+    if (!games || season?.league?.id!==league)return unavailable();
+    const matches=[];
+    // One player-statistics request per fixture keeps a full season within the request budget.
+    for(let i=0;i<games.length;i+=4){
+      const batch=await Promise.all(games.slice(i,i+4).map(async game=>{
+        try { return normalizePlayers(game,await api('matches/'+game.id+'/players')); } catch { return []; }
+      }));
+      matches.push(...batch.filter(rows=>rows.length));
+    }
+    if(!matches.length)return unavailable();
+    const output=Response.json({available:true,source:'PitchAPI',played:games.length,covered:matches.length,players:aggregatePlayers(matches)}, {headers:{'Cache-Control':'public, max-age='+ (matches.length===games.length?3600:300)}});
+    if(cache){try{await cache.put(key,output.clone());}catch{}}
     return output;
   } catch { return unavailable(); }
 }

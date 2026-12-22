@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { pitchAnalyticsResponse, pitchSeasonResponse } from "./functions/lib/pitch-analytics.js";
+import { pitchAnalyticsResponse, pitchSeasonResponse, pitchPlayerSeasonResponse } from "./functions/lib/pitch-analytics.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const host = process.env.HOST || "127.0.0.1";
@@ -143,6 +143,7 @@ async function previewPitchAnalytics(url) {
   if (url.pathname === '/api/public/standings') return live('standings');
   if (url.pathname === '/api/public/match-analytics') return pitchAnalyticsResponse(new Request(url),env,()=>payload('match'));
   if (url.pathname === '/api/public/season-analytics') return pitchSeasonResponse(new Request(url),env,()=>payload('standings'));
+  if (url.pathname === '/api/public/player-season-analytics') return pitchPlayerSeasonResponse(new Request(url),env,()=>payload('standings'));
   return null;
 }
 

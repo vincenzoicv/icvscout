@@ -7,6 +7,18 @@
   document.getElementById('statsLink').hidden=european;
   const body=document.getElementById('standingsRows'),status=document.getElementById('standingsStatus'),error=document.getElementById('standingsError');
   function cell(text,cls){const el=document.createElement('td');el.textContent=text;if(cls)el.className=cls;return el;}
+  async function loadPlayerAnalytics(){
+    try{
+      const response=await fetch('/api/public/player-season-analytics?competition='+competition);
+      if(!response.ok)return;const data=await response.json();
+      if(!data.available||!data.covered)return;
+      const section=window.ICVPitchAnalytics?.playersTable(data.players,{season:true,covered:data.covered,played:data.played});
+      if(!section)return;section.id='statistiche-individuali';
+      const source=document.createElement('p');source.className='source-note';source.append('Fonte statistiche: ');const link=document.createElement('a');link.href='https://pitchapi.dev/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='PitchAPI';source.append(link);section.append(source);
+      (document.getElementById('statistiche-juventus')||document.getElementById('standingsContent')).after(section);
+      const summaryHeading=document.getElementById('seasonAnalyticsTitle');if(summaryHeading){const jump=document.createElement('a');jump.className='pitch-section-jump';jump.href='#statistiche-individuali';jump.textContent='Statistiche dei giocatori';summaryHeading.after(jump);}
+    }catch{ /* The official standings stay available. */ }
+  }
   async function loadSeasonAnalytics(){
     try{
       const response=await fetch('/api/public/season-analytics?competition='+competition);
@@ -24,6 +36,7 @@
       for(const match of data.details){const row=document.createElement('tr');const label=document.createElement('th');label.scope='row';label.textContent=`${new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',timeZone:'Europe/Rome'}).format(new Date(match.date))} · ${match.opponent} (${match.home?'C':'T'})`;row.append(label,cell(fmt(match.xg)),cell(fmt(match.xga)));table.tBodies[0].append(row);}section.append(table);
       const source=document.createElement('p');source.className='source-note';source.append('Fonte statistiche: ');const link=document.createElement('a');link.href='https://pitchapi.dev/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='PitchAPI';source.append(link);section.append(source);
       document.getElementById('standingsContent').after(section);const jump=document.getElementById('statsLink');jump.href='#statistiche-juventus';jump.hidden=false;
+      loadPlayerAnalytics();
     }catch{ /* The official standings do not depend on the analytics feed. */ }
   }
   async function load(){

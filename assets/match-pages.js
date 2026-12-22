@@ -56,7 +56,7 @@
     if(String(match.status).toLowerCase()!=='finished')return;
     const root=document.getElementById('matchDetail');
     try{
-      const response=await fetch('/api/public/match-analytics?'+query,{headers:{Accept:'application/json'}});
+      const response=await fetch('/api/public/match-analytics?'+query+'&v=2',{headers:{Accept:'application/json'}});
       if(!response.ok)return;
       const data=await response.json();
       if(!data.available||!Array.isArray(data.rows)||!data.rows.length)return;

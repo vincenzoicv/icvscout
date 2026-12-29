@@ -65,7 +65,17 @@
       section.innerHTML=`<h2 id="matchAnalyticsTitle">Statistiche avanzate</h2><table><thead><tr><th scope="col">${escapeHtml(match.home)}</th><th scope="col">Statistica</th><th scope="col">${escapeHtml(match.away)}</th></tr></thead><tbody>${data.rows.map(row=>`<tr><td>${escapeHtml(value(row.home,row))}</td><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(value(row.away,row))}</td></tr>`).join('')}</tbody></table><p class="match-source">Fonte statistiche: <a href="https://pitchapi.dev/" target="_blank" rel="noopener noreferrer">PitchAPI</a></p>`;
       const map=window.ICVPitchAnalytics?.shotMap(data,match),players=window.ICVPitchAnalytics?.playersTable(data.players);
       if(map)section.append(map);if(players)section.append(players);
-      root.querySelector('.match-summary')?.after(section);
+      const summary=root.querySelector('.match-summary');
+      if(!summary)return;
+      section.id='statistiche-partita';
+      section.tabIndex=-1;
+      summary.after(section);
+      const jump=document.createElement('a');
+      jump.className='match-stats-jump';
+      jump.href='#'+section.id;
+      jump.innerHTML='Vai alle statistiche <i data-lucide="arrow-down" aria-hidden="true"></i>';
+      summary.querySelector('.match-scoreline').after(jump);
+      window.lucide?.createIcons();
     }catch{ /* The original match report remains available. */ }
   }
   async function loadMatch(){

@@ -9,6 +9,27 @@ test.beforeEach(async({page})=>{
   await page.route('**/api/community/match-room?*',route=>route.fulfill({json:{messages:[{body:'Grande vittoria!',created_at:match.date,author:{display_name:'Tifoso ICV'}}]}}));
   await page.route('**/api/public/highlights-thumbnail?*',route=>route.fulfill({status:404}));
 });
+test('the score links directly to the visible statistics below the sticky header',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/api/public/match-analytics?*',route=>route.fulfill({json:{available:true,rows:[{label:'xG',home:2,away:1,decimals:2}]}}));
+  await page.goto('/partita.html?match_id=558595');
+  const link=page.getByRole('link',{name:'Vai alle statistiche'});
+  await expect(page.locator('.match-scoreline + .match-stats-jump')).toBeVisible();
+  expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await link.click();
+  await expect(page).toHaveURL(/#statistiche-partita$/);
+  const title=page.getByRole('heading',{name:'Statistiche avanzate'});
+  await expect(title).toBeInViewport();
+  expect(await title.evaluate(node=>node.getBoundingClientRect().top>=document.querySelector('.page-header').getBoundingClientRect().bottom)).toBe(true);
+});
+test('no statistics shortcut is shown for an unavailable feed',async({page})=>{
+  await page.route('**/api/public/match-analytics?*',route=>route.fulfill({json:{available:false}}));
+  const response=page.waitForResponse('**/api/public/match-analytics?*');
+  await page.goto('/partita.html?match_id=558595');
+  await response;
+  await expect(page.locator('.match-score')).toBeVisible();
+  await expect(page.locator('.match-stats-jump')).toHaveCount(0);
+});
 test('match media, gallery and discussion remain accessible without preloading external players',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/partita?match_id=558595',{waitUntil:'domcontentloaded'});

@@ -204,6 +204,9 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 70px;position:relative}.lo
         <div class="card admin-panel" data-panel="analytics">
           <div class="item-head"><div><h2>ICV Analytics</h2><div class="meta">Dati proprietari anonimi · nessun indirizzo IP</div></div><select id="analyticsDays" onchange="loadAnalytics()" style="width:auto"><option value="7">7 giorni</option><option value="30" selected>30 giorni</option><option value="90">90 giorni</option></select></div>
           <div id="analyticsKpis" class="analytics-kpis"></div>
+          <div class="item"><h3>Partite e statistiche</h3><div id="analyticsMatchUsage" class="analytics-list"></div>
+            <p class="meta">Sessioni con consenso. Le percentuali si riferiscono alle sessioni con almeno una scheda partita aperta.</p>
+          </div>
           <div class="analytics-grid">
             <div class="item"><h3>Andamento</h3><div id="analyticsChart" class="analytics-chart"></div></div>
             <div class="item"><h3>Provenienze</h3><div id="analyticsSources" class="analytics-list"></div></div>
@@ -604,6 +607,16 @@ function analyticsRows(rows,empty){
 function renderAnalytics(){
   var data=state.analytics;if(!data)return;
   document.getElementById("analyticsKpis").innerHTML=analyticsKpi("Visualizzazioni","page_views")+analyticsKpi("Sessioni","sessions")+analyticsKpi("Azioni","actions")+analyticsKpi("Coinvolgimento","engagement_rate","%");
+  var usage=data.match_usage||{},visits=Number(usage.visits||0);
+  function usageRow(label,key){
+    var count=Number(usage[key]||0);
+    return { label:label+(visits?" · "+(100*count/visits).toLocaleString("it-IT",{maximumFractionDigits:1})+"%":""),count:count };
+  }
+  document.getElementById("analyticsMatchUsage").innerHTML=analyticsRows([
+    {label:"Scheda partita",count:visits},usageRow("Vai alle statistiche","jumps"),
+    usageRow("Interazione con la mappa dei tiri","maps"),usageRow("Mappa dopo il link","afterJump"),
+    {label:"Classifica",count:Number(usage.standings||0)}
+  ]);
   var daily=data.daily||[],max=Math.max.apply(null,daily.map(function(row){return Number(row.page_views||0)}).concat([1]));
   document.getElementById("analyticsChart").innerHTML=daily.map(function(row){var height=Math.max(2,Math.round(Number(row.page_views||0)/max*100));return"<div class='analytics-bar' style='height:"+height+"%' data-label='"+escAttr(row.date+" · "+row.page_views+" viste · "+row.sessions+" sessioni")+"'></div>"}).join("");
   document.getElementById("analyticsSources").innerHTML=analyticsRows(data.top_sources,"Nessuna provenienza registrata");

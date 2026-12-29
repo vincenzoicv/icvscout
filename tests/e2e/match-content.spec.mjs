@@ -9,6 +9,33 @@ test.beforeEach(async({page})=>{
   await page.route('**/api/community/match-room?*',route=>route.fulfill({json:{messages:[{body:'Grande vittoria!',created_at:match.date,author:{display_name:'Tifoso ICV'}}]}}));
   await page.route('**/api/public/highlights-thumbnail?*',route=>route.fulfill({status:404}));
 });
+test('match analytics track only consented clicks and map interactions',async({page})=>{
+  const events=[];
+  await page.route('**/api/analytics',route=>{
+    events.push(route.request().postDataJSON());
+    return route.fulfill({status:202,json:{accepted:true}});
+  });
+  await page.route('**/api/public/match-analytics?*',route=>route.fulfill({json:{
+    available:true,rows:[{label:'xG',home:2,away:1,decimals:2}],juventusSide:'home',
+    shots:[{id:'s_1',side:'home',player:'Player',playerId:'p1',x:90,y:40,xg:.2,minute:12,outcome:'goal'}]
+  }}));
+  await page.goto('/partita.html?match_id=558595');
+  await expect(page.locator('.shot-dot')).toBeVisible();
+  const consent=analytics=>page.evaluate(analytics=>window.ICVPrivacy.save({analytics,external_media:false},'iubenda'),analytics);
+  await page.locator('.shot-row').evaluate(node=>node.click());
+  expect(events).toHaveLength(0);
+  await consent(true);
+  await expect.poll(()=>events.length).toBe(1);
+  expect(events[0]).toMatchObject({event_name:'page_view',page_type:'partita'});
+  await page.locator('.match-stats-jump').click();
+  await page.locator('.shot-row').click();
+  await page.locator('.pitch-filter select').first().selectOption('p1');
+  await expect.poll(()=>events.length).toBe(4);
+  expect(events.slice(1).map(event=>event.metadata.target)).toEqual(['match_stats_jump','shot_map','shot_map']);
+  await consent(false);
+  await page.locator('.shot-row').click();
+  expect(events).toHaveLength(4);
+});
 test('the score links directly to the visible statistics below the sticky header',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.route('**/api/public/match-analytics?*',route=>route.fulfill({json:{available:true,rows:[{label:'xG',home:2,away:1,decimals:2}]}}));

@@ -23,6 +23,8 @@
     }catch(e){ return Date.now().toString(36)+Math.random().toString(36).slice(2); }
   }
   function pageType(path){
+    if(/^\/partita(?:\.html)?\/?$/.test(path)) return "partita";
+    if(/^\/classifica(?:\.html)?\/?$/.test(path)) return "classifica";
     if(/^\/community(?:\/|$)/.test(path)) return "community";
     if(/^\/quiz/.test(path)) return "quiz";
     if(/^\/mercato/.test(path)) return "mercato";
@@ -74,11 +76,17 @@
   });
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){track("page_view")},{once:true}); else track("page_view");
   document.addEventListener("click",function(event){
+    if(event.target.closest('[data-analytics-target="shot_map"] button')){
+      track("navigation",{target:"shot_map"});return;
+    }
     var el=event.target.closest("a[href],[data-analytics-event]"); if(!el) return;
     var explicit=el.getAttribute("data-analytics-event");
     if(explicit){ track(explicit,{target:(el.id||el.getAttribute("data-analytics-target")||"").slice(0,80)}); return; }
     if(el.tagName!=="A") return;
     try{ var url=new URL(el.href,location.href); if(url.origin!==location.origin) track("outbound_click",{host:url.hostname.replace(/^www\./,"").slice(0,100)}); else if(url.pathname!==location.pathname) track("navigation",{destination:url.pathname.slice(0,180)}); }catch(e){}
+  },true);
+  document.addEventListener("change",function(event){
+    if(event.target.closest('[data-analytics-target="shot_map"] select')) track("navigation",{target:"shot_map"});
   },true);
   var originalFetch=window.fetch;
   window.fetch=function(input,options){

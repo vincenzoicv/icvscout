@@ -2289,7 +2289,7 @@ async function adminAnalytics(request, env, url) {
   const end = new Date();
   const start = new Date(end.getTime() - days * 86400000);
   const previousStart = new Date(start.getTime() - days * 86400000);
-  const rows = await safeAdminRead(() => sb(env, "/analytics_events?created_at=gte." + encodeURIComponent(previousStart.toISOString()) + "&select=event_name,session_id,path,page_type,source,referrer_host,campaign,device_type,created_at&order=created_at.desc&limit=10000"), []);
+  const rows = await safeAdminRead(() => sb(env, "/analytics_events?created_at=gte." + encodeURIComponent(previousStart.toISOString()) + "&select=event_name,session_id,path,page_type,source,referrer_host,campaign,device_type,metadata,created_at&order=created_at.desc&limit=10000"), []);
   const current = rows.filter(row => new Date(row.created_at) >= start);
   const previous = rows.filter(row => new Date(row.created_at) < start);
   return json({
@@ -2298,6 +2298,29 @@ async function adminAnalytics(request, env, url) {
     range: { days, start: start.toISOString(), end: end.toISOString() },
     capped: rows.length >= 10000,
   });
+}
+
+function matchAnalyticsUsage(rows) {
+  const visits = new Set(), standings = new Set(), jumps = new Map(), maps = new Map();
+  for (const row of rows) {
+    const id = row.session_id;
+    if (!id) continue;
+    if (row.event_name === "page_view" && row.page_type === "classifica") standings.add(id);
+    if (row.page_type !== "partita") continue;
+    if (row.event_name === "page_view") visits.add(id);
+    if (row.event_name !== "navigation") continue;
+    const time = Date.parse(row.created_at);
+    if (!Number.isFinite(time)) continue;
+    if (row.metadata?.target === "match_stats_jump") jumps.set(id, Math.min(jumps.get(id) ?? Infinity, time));
+    if (row.metadata?.target === "shot_map") maps.set(id, Math.max(maps.get(id) ?? -Infinity, time));
+  }
+  const usage = { visits: visits.size, standings: standings.size, jumps: 0, maps: 0, afterJump: 0 };
+  for (const id of visits) {
+    if (jumps.has(id)) usage.jumps++;
+    if (maps.has(id)) usage.maps++;
+    if (maps.has(id) && jumps.has(id) && maps.get(id) > jumps.get(id)) usage.afterJump++;
+  }
+  return usage;
 }
 
 function analyticsSummary(rows, days, start, end) {
@@ -2313,6 +2336,7 @@ function analyticsSummary(rows, days, start, end) {
   return {
     totals: { page_views: pageViews.length, sessions: sessions.size, actions: rows.length - pageViews.length, engagement_rate: sessions.size ? Math.round(engagedSessions.size / sessions.size * 100) : 0 },
     daily,
+    match_usage: matchAnalyticsUsage(rows),
     top_paths: analyticsTop(pageViews, "path", 10),
     top_sources: analyticsTop(pageViews, "source", 10),
     top_pages: analyticsTop(pageViews, "page_type", 8),
@@ -2332,7 +2356,7 @@ function analyticsTop(rows, field, limit) {
 }
 
 function emptyAnalyticsSummary(days) {
-  return { totals: { page_views: 0, sessions: 0, actions: 0, engagement_rate: 0 }, previous: { page_views: 0, sessions: 0, actions: 0, engagement_rate: 0 }, daily: [], top_paths: [], top_sources: [], top_pages: [], devices: [], events: [], campaigns: [], range: { days }, capped: false };
+  return { totals: { page_views: 0, sessions: 0, actions: 0, engagement_rate: 0 }, previous: { page_views: 0, sessions: 0, actions: 0, engagement_rate: 0 }, daily: [], match_usage: matchAnalyticsUsage([]), top_paths: [], top_sources: [], top_pages: [], devices: [], events: [], campaigns: [], range: { days }, capped: false };
 }
 
 function normalizeAnalyticsPath(value) {

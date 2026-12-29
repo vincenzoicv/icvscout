@@ -7,6 +7,24 @@ const env={ADMIN_TOKEN:'test-admin',SUPABASE_URL:'https://admin-db.test',SUPABAS
 const request=(method='GET',body)=>new Request('https://icv.test/api/admin/news',{method,headers:{'X-ICV-Admin-Token':env.ADMIN_TOKEN,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
 const run=req=>onRequest({request:req,env});
 
+test('match analytics count sessions once and require a map action after the shortcut',async t=>{
+  const rows=[];
+  const add=(id,target,page_type='partita')=>rows.push({
+    session_id:id,page_type,event_name:target?'navigation':'page_view',metadata:{target},
+    created_at:new Date(Date.now()-60000+rows.length*1000).toISOString()
+  });
+  add('a');add('a');add('a','match_stats_jump');add('a','shot_map');add('a','shot_map');
+  add('b');add('b','shot_map');add('b','match_stats_jump');
+  add('c');add('d',null,'classifica');add('d',null,'classifica');add('e','shot_map');
+  t.mock.method(globalThis,'fetch',async url=>{
+    assert.match(String(url),/metadata/);
+    return Response.json(rows.reverse());
+  });
+  const response=await run(new Request('https://icv.test/api/admin/analytics?days=7',{headers:{'X-ICV-Admin-Token':env.ADMIN_TOKEN}}));
+  assert.equal(response.status,200);
+  assert.deepEqual((await response.json()).match_usage,{visits:3,standings:1,jumps:2,maps:2,afterJump:1});
+});
+
 test('monitor exposes nested failures without counting partial results as clean successes',()=>{
   const monitor=buildAutomationMonitor([{type:'home_autopilot',status:'ok',created_at:'2026-10-06T10:00:00Z',payload:{ok:true,tasks:[{type:'market',result:{ok:false,error:'Fonte non disponibile'}},{type:'news',result:{ok:true,tasks:[{type:'feed',result:{ok:false}}]}}]}}],{now:'2026-10-06T11:00:00Z'});
   const job=monitor.jobs.find(job=>job.key==='home_autopilot');

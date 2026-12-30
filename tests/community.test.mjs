@@ -308,6 +308,26 @@ test("il calendario deduplica le gare e conserva il referto di Cagliari", async 
   assert.match(api, /dateTo = isoDateOffset\(now, 60\)/);
 });
 
+test("il Match Hub mostra Inter una sola volta e lascia spazio alla gara successiva", async () => {
+  const html = await read("index.html");
+  const source = html.slice(html.indexOf("function icvEsc("), html.indexOf("function renderMatchHubScorers("));
+  const box = {innerHTML:""};
+  class MatchDate extends Date { static now() { return Date.parse("2026-12-30T15:00:00Z"); } }
+  const {allRows, render} = new Function("document", "Date", source + ";return {allRows:allMatchHubRows,render:renderMatchHubUpcoming}")({
+    getElementById:id => id === "matchHubUpcomingPanel" ? {hidden:true} : box,
+  }, MatchDate);
+  const rows = allRows([
+    {match_id:"inter-api",match_date:"2027-01-10T19:45:00Z",status:"scheduled",competition:"Serie A",source_payload:{homeTeam:{name:"FC Internazionale Milano"},awayTeam:{name:"Juventus FC"},matchday:19}},
+    {match_id:"next-api",match_date:"2027-01-17T19:45:00Z",status:"scheduled",competition:"Serie A",source_payload:{homeTeam:{name:"Juventus FC"},awayTeam:{name:"Lazio"},matchday:20}}
+  ]);
+  const derby = rows.filter(match => match.matchday === 19 && match.competition === "Serie A");
+  assert.equal(derby.length, 1);
+  assert.equal(derby[0].matchId, "inter-api");
+  render(rows, rows.find(match => match.matchday === 17 && match.competition === "Serie A"));
+  assert.equal((box.innerHTML.match(/Inter/g) || []).length, 1);
+  assert.match(box.innerHTML, /Torino[\s\S]*Inter <em>vs<\/em> Juventus[\s\S]*Lazio/);
+});
+
 test("il finale Venezia prevale sul prepartita del provider", async () => {
   const html = await read("index.html");
   const source = html.slice(html.indexOf("function icvEsc("), html.indexOf("function renderMatchHubScorers("));

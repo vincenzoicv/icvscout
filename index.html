@@ -1882,6 +1882,7 @@ function matchHubTeamKey(value) {
     .replace(/\b(fc|cfc|ac|acf|us|bc|ss|ssc|calcio|football club)\b/g, "")
     .replace(/[^a-z0-9]/g, "");
   var clubAliases = [
+    [/^internazionale(?:milano)?$/, "inter"],
     [/^como1907$/, "como"], [/^asroma$/, "roma"], [/^bologna1909$/, "bologna"],
     [/nijmegen|^nec$/, "necnijmegen"], [/rennes|rennais/, "rennes"],
     [/celta/, "celtavigo"], [/omonia/, "omonianicosia"],
@@ -2015,6 +2016,7 @@ function matchHubVenue(match) {
 
 function matchHubCompactTeam(name) {
   return String(name || "")
+    .replace(/^(?:FC\s+)?Internazionale(?:\s+Milano)?$/i, "Inter")
     .replace(/^US\s+/i, "")
     .replace(/^AC\s+/i, "")
     .replace(/\s+FC$/i, "")

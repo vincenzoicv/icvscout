@@ -670,7 +670,7 @@ test("News e Statistiche scorrono alla sezione richiesta", async () => {
   assert.match(html, /function scrollSectionIntoView\(section, behavior\)/);
   assert.match(html, /scrollSectionIntoView\(el, scrollBehavior \|\| "smooth"\)/);
   assert.match(html, /showSection\(id, button \|\| null, "auto"\)/);
-  assert.match(html, /renderHomeLinks\("homeInstagramList"[\s\S]*?alignHashedSection\(\)/);
+  assert.match(html, /renderHomeInstagram\(social\)[\s\S]*?alignHashedSection\(\)/);
   assert.doesNotMatch(html, /function showSec\(id,btn\)\{[\s\S]*?window\.scrollTo\(\{top:0/);
 });
 
@@ -736,7 +736,7 @@ test("il calendario Juventus si aggiorna su Apple e Google con i risultati", asy
   assert.match(worker, /\/calendario-juventus\.html/);
   assert.doesNotMatch(worker, /\/mercato\.html/);
   assert.doesNotMatch(home, /location\.href=["']\/mercato|>Mercato<\/button>/);
-  assert.match(home, /location\.href='\/calendario-juventus'">Calendario/);
+  assert.match(home, /id="heroCalendarLink">Calendario ufficiale/);
 
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => new Response(JSON.stringify({ matches: [

@@ -6,10 +6,36 @@ const news=[
   {id:3,title:'Amichevole Juventus-Cremonese',body:'Amichevole Juventus-Cremonese',category:'juventus',source:'Juventus.com',source_url:'javascript:alert(1)',created_at:'invalid'},
 ];
 test.beforeEach(async({page})=>{
+  const reject=page.getByRole('button',{name:'Rifiuta tutti',exact:true});
+  await page.addLocatorHandler(reject,()=>reject.click());
   await page.route('https://**',route=>route.abort());
   await page.route('**/api/**',route=>route.fulfill({json:{}}));
   await page.route('**/api/public/news?*',route=>route.fulfill({json:news}));
   await page.route('**/api/public/home',route=>route.fulfill({json:{news,market:[],matches:[],social:[]}}));
+});
+
+test('home shows the Juventus standings and real post covers without embedding Instagram',async({page})=>{
+  await page.route('**/api/public/home',route=>route.fulfill({json:{news,market:[],matches:[],social:[
+    {post_url:'https://www.instagram.com/p/TEST/',cover:'/api/public/instagram-thumbnail?id=12',caption:'#kolomuani',published_at:'2026-12-30T12:00:00Z'},
+    {post_url:'https://www.instagram.com/reel/TEST/',cover:'/api/public/instagram-thumbnail?id=13',caption:'Un anno allo Stadium'}
+  ]}}));
+  await page.route('**/api/public/instagram-thumbnail?id=12',route=>route.fulfill({path:'assets/icv-logo-160.jpg'}));
+  await page.route('**/api/public/instagram-thumbnail?id=13',route=>route.fulfill({status:404}));
+  await page.route('**/api/public/standings?competition=SA',route=>route.fulfill({json:{table:[
+    {position:1,team:{name:'Inter'},points:32,playedGames:16},
+    {position:2,team:{name:'Juventus'},points:31,playedGames:16,isJuventus:true,goalsFor:27,goalsAgainst:17},
+    {position:3,team:{name:'Roma'},points:29,playedGames:16}
+  ]}}));
+  await page.goto('/');
+  await expect(page.locator('#homeSerieA .juve-row')).toContainText('Juventus');
+  await expect(page.locator('#homeSerieA')).toContainText('1 punto dal 1° posto');
+  await expect(page.locator('#homeSerieA')).toContainText('+10');
+  await page.locator('#homeInstagram').scrollIntoViewIfNeeded();
+  await expect(page.locator('#homeInstagram a.home-ig-post')).toHaveCount(1);
+  await expect(page.locator('#homeInstagramList')).toContainText('Randal Kolo Muani');
+  await expect(page.locator('#homeInstagramList')).toContainText('30 dic');
+  await expect(page.locator('#homeInstagram iframe')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 test('News combines category and accent-insensitive search, with safe source links',async({page})=>{

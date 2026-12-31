@@ -4,6 +4,50 @@ import { onRequest } from '../functions/api/[[path]].js';
 
 const env = { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'test' };
 
+test('la home assegna ogni notizia a un solo spazio e distingue le firme ICV', async t => {
+  const rows = [
+    ['Juventus, Kelly nel mirino della Premier', 'Sky Sport', 'calciomercato'],
+    ['Roma-Juventus | Le interviste', 'Juventus.com'],
+    ['Roma-Juve | Le stats post match', 'Juventus.com'],
+    ['Locatelli parla della stagione', 'Sky Sport'],
+    ['Le condizioni di Bremer', 'Juventus.com'],
+    ['Le condizioni di Bremer, aggiornamento', 'Sky Sport'],
+    ['Come cambia il centrocampo', 'Il Calcio di Vince'],
+  ].map(([title,source,category='juventus'],i)=>({id:i+1,title,source,category,visible:true,created_at:new Date(Date.now()-1000*i).toISOString()}));
+  t.mock.method(globalThis,'fetch',async input=>Response.json(new URL(input).pathname.endsWith('/news')?rows:[]));
+  const response = await onRequest({request:new Request('https://example.test/api/public/home'),env});
+  const data = await response.json();
+  assert.equal(data.news[0].source,'Il Calcio di Vince');
+  const titles = [...data.news,...data.live_desk].map(row=>row.title);
+  assert.equal(titles.filter(title=>title.includes('Roma')).length,1);
+  assert.equal(titles.filter(title=>title.includes('Bremer')).length,1);
+  assert.equal(titles.filter(title=>title.includes('Kelly')).length,0);
+  assert.equal(new Set(titles).size,titles.length);
+  assert.equal(data.live_desk.length,1);
+});
+
+test('le copertine Instagram sono limitate ai post pubblici e ai CDN autorizzati',async t=>{
+  let rows=[];
+  t.mock.method(globalThis,'fetch',async input=>{
+    const url=new URL(input);
+    if(url.hostname==='db.test'){
+      assert.equal(url.searchParams.get('visible'),'eq.true');
+      assert.equal(url.searchParams.get('status'),'eq.published');
+      return Response.json(rows);
+    }
+    assert.equal(url.hostname,'scontent.cdninstagram.com');
+    return new Response('image',{headers:{'Content-Type':'image/jpeg'}});
+  });
+  const request = new Request('https://example.test/api/public/instagram-thumbnail?id=42');
+  assert.equal((await onRequest({request,env})).status,404);
+  rows=[{post_url:'https://www.instagram.com/p/TEST/',thumbnail_url:'https://example.test/image.jpg'}];
+  assert.equal((await onRequest({request,env})).status,404);
+  rows[0].thumbnail_url='https://scontent.cdninstagram.com/image.jpg';
+  const response=await onRequest({request,env});
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),'image/jpeg');
+});
+
 test('la home ritenta i timeout Supabase temporanei senza restituire errore 500', async t => {
   let newsAttempts = 0;
   t.mock.method(globalThis, 'fetch', async input => {

@@ -32,8 +32,7 @@ test('header brand stays on one line on the narrowest phones',()=>{
 });
 
 test('Instagram metadata uses reader-friendly labels instead of API values',()=>{
-  assert.match(home,/type\.indexOf\("carousel"\) >= 0 \? "Carosello"/);
-  assert.match(home,/type === "image" \|\| type === "photo" \? "Foto"/);
-  assert.match(home,/mediaLabel \+ " · Instagram"/);
+  assert.match(home,/var mediaLabel = reel \? "Reel" .* "Carosello" .* "Video" : "Foto"/);
+  assert.match(home,/mediaLabel,liveDeskTime\(row\.published_at/);
   assert.doesNotMatch(home,/s\.media_type \|\| s\.platform/);
 });

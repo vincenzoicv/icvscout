@@ -175,6 +175,7 @@ export async function onRequest(context) {
     });
     if (path === 'public/media' && request.method === 'GET') return await publicMedia(env);
     if (path === "public/conference-thumbnail" && request.method === "GET") return await publicConferenceThumbnail(env, url);
+    if (path === "public/instagram-thumbnail" && request.method === "GET") return await publicInstagramThumbnail(env, url);
     if (path === 'public/highlights-thumbnail' && request.method === 'GET') {
       const highlights = publicHighlights(await readHighlightsSetting(env));
       const id = url.searchParams.get('id');
@@ -355,21 +356,25 @@ async function publicHome(env, request, context) {
     if (!resolvedMatches.length) resolvedMatches = orderPublicMatches(emergency.matches).slice(0, 12);
     if (!socialRows.length) socialRows = publicSocialRows(emergency.social);
   }
-  const cleanNews = allCleanNews.slice(0, 6);
   const cleanMarketNews = publicNewsRows(marketNews);
   const cleanMarket = publicMarketRows([
     ...publicMarketFromNews([...allCleanNews, ...cleanMarketNews]),
     ...(market || []),
   ]);
   const aggregatedMarket = aggregateMarketItems(cleanMarket);
+  const { news: cleanNews, deskNews } = selectHomeStories(allCleanNews, aggregatedMarket);
   const playerIndex = buildPlayerIndex(aggregatedMarket, cleanNews);
   const linkedNews = cleanNews.map(row => ({ ...row, related_players: playerEntitiesInText([row.title, row.body].join(" "), playerIndex) }));
   const payload = {
     news: linkedNews,
     market: aggregatedMarket,
     matches: resolvedMatches,
-    live_desk: buildLiveDeskEntries({ news: allCleanNews, market: aggregatedMarket, matches: resolvedMatches }, 6),
-    social: socialRows,
+    live_desk: buildLiveDeskEntries({ news: deskNews, matches: resolvedMatches.filter(row => !/finished|final|awarded/i.test(row.status)) }, 6),
+    social: socialRows.map(({id,hook,caption,post_url,media_type,published_at,created_at,thumbnail_url,media_url}) => ({
+      id,hook,caption,post_url,media_type,published_at,created_at,
+      cover: Number.isSafeInteger(Number(id)) && Number(id)>0 && instagramThumbnail(thumbnail_url || (media_type !== "video" && media_url))
+        ? "/api/public/instagram-thumbnail?id=" + Number(id) : null,
+    })),
     featured_conference: conference?.featured || null,
     recent_conferences: conference?.recent || [],
     featured_highlights: publicHighlights(highlights),
@@ -566,7 +571,19 @@ async function publicConferenceThumbnail(env, url) {
     if (!conferenceArchive(archived,setting).length) return json({error:'Anteprima non disponibile'},404);
   }
   const rows = await sb(env,'/social_drafts?id=eq.'+id+'&select=thumbnail_url&limit=1');
-  const source = instagramThumbnail(rows[0]?.thumbnail_url);
+  return serveInstagramThumbnail(rows[0]?.thumbnail_url);
+}
+
+async function publicInstagramThumbnail(env, url) {
+  const id = Number(url.searchParams.get("id"));
+  if (!hasSupabase(env) || !Number.isSafeInteger(id) || id <= 0) return json({error:"Anteprima non disponibile"},404);
+  const [row] = await sb(env, "/social_drafts?id=eq."+id+"&platform=eq.instagram&visible=eq.true&status=eq.published&select=post_url,media_type,thumbnail_url,media_url&limit=1");
+  if (!row || !/^https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\//i.test(row.post_url)) return json({error:"Anteprima non disponibile"},404);
+  return serveInstagramThumbnail(row.thumbnail_url || (row.media_type !== "video" && row.media_url));
+}
+
+async function serveInstagramThumbnail(value) {
+  const source = instagramThumbnail(value);
   if (!source) return json({error:'Anteprima non disponibile'},404);
   const response = await fetch(source,{redirect:'manual',signal:AbortSignal.timeout(8000)});
   const type = response.headers.get('content-type')?.split(';')[0];
@@ -6766,6 +6783,35 @@ function publicMarketRows(rows) {
     reliability: cleanText(row.reliability),
     note: cleanText(row.note),
   }));
+}
+
+function selectHomeStories(rows, market) {
+  const seen = [];
+  const news = [], deskNews = [];
+  const original = row => /^(?:il calcio di vince|icv(?: scout)?|redazione icv)$/i.test(row.source) && !row.auto_fetched;
+  const ordered = rows.filter(row => original(row) || (!isLowValueLiveDeskText([row.title,row.source].join(" ")) &&
+    !/holidays at home|new year.s pack/i.test(row.title)))
+    .sort((a,b) => Number(original(b))-Number(original(a)) || Date.parse(b.created_at)-Date.parse(a.created_at));
+  const fixtures = new Set();
+  for (const row of [...market, ...ordered]) {
+    const title = canonicalNewsTitle(row.title || row.note).replace(/\s+(?:aggiornamento|ultime|novita)$/, "");
+    const tokens = titleTokens(title);
+    const url = canonicalNewsUrl(row.source_url);
+    if (!title || seen.some(item => item.title === title || (url && url === item.url) ||
+      (tokens.size >= 3 && titleSimilarity(tokens, item.tokens) >= .7))) continue;
+    seen.push({title, tokens, url});
+    if (!row.title || row.category === "calciomercato" ||
+      /\b(?:calciomercato|mercato|prestito|cessione|trattativa|trasferimento|rinnovo)\b/i.test(row.title)) continue;
+    const fixture = title.match(/\b(\w+) juve\b|\bjuve (\w+)\b/);
+    if (fixture && /\b(?:matchday|stats|statistiche|convocati|interviste|tabellino|pagelle)\b/.test(title)) {
+      const opponent = fixture[1] || fixture[2];
+      if (fixtures.has(opponent)) continue;
+      fixtures.add(opponent);
+    }
+    if (news.length < 3) news.push(row);
+    else deskNews.push(row);
+  }
+  return {news, deskNews};
 }
 
 function buildLiveDeskEntries({ news = [], market = [], matches = [] } = {}, limit = 10) {

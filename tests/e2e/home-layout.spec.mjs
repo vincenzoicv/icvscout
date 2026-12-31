@@ -1,0 +1,65 @@
+import {test, expect} from '@playwright/test';
+
+test.beforeEach(async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('https://**',route=>route.abort());
+  await page.route('**/api/**',route=>route.fulfill({json:{}}));
+  await page.route('**/api/public/home',route=>route.fulfill({json:{
+    news:[{id:1,title:'Dal campo',category:'juventus',source:'Juventus.com'}],
+    market:[{note:'Mercato Juventus',source_name:'Sky Sport'}],
+    live_desk:[{title:'La conferenza',source:'Juventus.com',label:'Campo'}],
+    social:[{post_url:'https://www.instagram.com/reel/TEST/',cover:'/api/public/instagram-thumbnail?id=13',caption:'Un anno allo Stadium'}]
+  }}));
+  await page.route('**/api/public/instagram-thumbnail?id=13',route=>route.fulfill({path:'assets/icv-logo-160.jpg'}));
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await page.evaluate(()=>document.fonts.ready);
+  const reject=page.getByRole('button',{name:'Rifiuta tutti',exact:true});
+  if(await reject.isVisible())await reject.click();
+  await expect(page.locator('#homeInstagram')).toBeVisible();
+});
+
+test('editorial grid, mobile controls and footer remain usable across breakpoints',async({page})=>{
+  for(const width of [1920,1440,1024,768,430,390,360]){
+    await page.setViewportSize({width,height:900});
+    const result=await page.evaluate(()=>{
+      window.scrollTo(0,document.documentElement.scrollHeight);
+      const links=[...document.querySelectorAll('.site-footer a')];
+      const floating=[...document.querySelectorAll('.mob-nav,.icv-privacy-reopen')].filter(el=>el.offsetWidth);
+      const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+      const nav=[...document.querySelectorAll('header .hlogo,header nav,header .hsocial,.icv-privacy-reopen')].filter(el=>el.offsetWidth);
+      const cover=document.querySelector('.home-ig-cover').getBoundingClientRect();
+      const hub=document.querySelector('#homeMatchHub').getBoundingClientRect();
+      return {
+        overflow:document.documentElement.scrollWidth>innerWidth,
+        navClipped:[...document.querySelectorAll('.mob-btn,.vince-top')].some(el=>el.scrollWidth>el.clientWidth+1),
+        headerOverlap:nav.some((el,i)=>nav.slice(i+1).some(other=>overlaps(el.getBoundingClientRect(),other.getBoundingClientRect()))),
+        footerOverlap:links.some(link=>floating.some(el=>overlaps(link.getBoundingClientRect(),el.getBoundingClientRect()))),
+        gridAligned:['#homeInstagram','#homeLiveDeskPanel','#storieBianconere'].every(selector=>{
+          const box=document.querySelector(selector).getBoundingClientRect();
+          return Math.abs(hub.left-box.left)<1&&Math.abs(hub.width-box.width)<1;
+        }),
+        coverRatio:cover.width/cover.height,
+        controls:[...document.querySelectorAll('.match-hub-form-dot,.mob-btn,header button')].filter(el=>el.offsetWidth).every(el=>el.offsetWidth>=44&&el.offsetHeight>=44)
+      };
+    });
+    expect(result,'viewport '+width).toMatchObject({overflow:false,navClipped:false,headerOverlap:false,footerOverlap:false,gridAligned:true,controls:true});
+    expect(result.coverRatio).toBeCloseTo(.8,2);
+  }
+});
+
+test('keyboard focus and the standings menu remain visible in both themes',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  for(const light of [false,true]){
+    if(light)await page.locator('#themeBtn').click();
+    const menu=page.locator('header .classifica-menu summary');
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    const link=page.locator('header .classifica-menu a').first();
+    await expect(link).toBeFocused();
+    await expect(link).toHaveCSS('outline-style','solid');
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
+    await expect(page.locator('header .classifica-menu')).not.toHaveAttribute('open');
+  }
+});

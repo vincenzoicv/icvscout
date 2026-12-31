@@ -499,7 +499,7 @@ test("la home propone l'installazione PWA senza essere invadente", async () => {
     read("sw.js"),
   ]);
   for (const marker of [
-    "Porta ICV Scout nella Home",
+    "Porta icv Scout nella Home",
     "Senza store · sempre con te",
     "function scheduleInstallCard()",
     'matchMedia("(max-width: 768px)").matches',
@@ -531,7 +531,7 @@ test("ICV Match Hub gestisce avvicinamento, live e finale senza stampante refert
   for (const marker of [
     'id="homeMatchHub"',
     '<div class="match-hub-head">',
-    "ICV Match Hub",
+    "icv Match Hub",
     "Prossimo incontro",
     "function matchHubPhase",
     "function homeDashboardInterval",

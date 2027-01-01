@@ -31,16 +31,19 @@ test('la home riconosce le fonti dietro Bing e non rilancia vecchie interviste c
   const rows=[
     {title:'Roma-Juventus | Le interviste',source_url:'http://www.bing.com/news/apiclick.aspx?url='+encodeURIComponent(direct)},
     {title:'Voci bianconere',source_url:direct},
+    {title:'JUVENTUS',source_url:'https://www.juventus.com/it/news/articoli/juventus-monza-match-program-legends-club-nord'},
+    {title:'Legends Club Nord',source_url:'https://www.juventus.com/it/news/articoli/juventus-monza-match-program-legends-club-sud'},
     {title:'Allenamento della squadra'},
     {title:'La conferenza del tecnico'},
     {title:'Le formazioni di dicembre'}
-  ].map((row,i)=>({...row,id:i+1,visible:true,category:'juventus',source:'Juventus.com',created_at:new Date(Date.now()-(i===4?14*86400000:i*1000)).toISOString()}));
+  ].map((row,i)=>({...row,id:i+1,visible:true,category:'juventus',source:'Juventus.com',created_at:new Date(Date.now()-(i===6?14*86400000:i*1000)).toISOString()}));
   t.mock.method(globalThis,'fetch',async input=>Response.json(new URL(input).pathname.endsWith('/news')?rows:[]));
   const response=await onRequest({request:new Request('https://example.test/api/public/home'),env});
   const data=await response.json();
   assert.equal(data.news[0].source_url,direct);
   assert.equal(data.news.length,3);
   assert.ok(!data.news.some(row=>row.title==='Voci bianconere'));
+  assert.deepEqual(data.news.map(row=>row.title),['Roma-Juventus | Le interviste','Allenamento della squadra','La conferenza del tecnico']);
   assert.deepEqual(data.live_desk,[]);
 });
 

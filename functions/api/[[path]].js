@@ -6790,7 +6790,8 @@ function selectHomeStories(rows, market) {
   const news = [], deskNews = [];
   const original = row => /^(?:il calcio di vince|icv(?: scout)?|redazione icv)$/i.test(row.source) && !row.auto_fetched;
   const ordered = rows.filter(row => original(row) || (!isLowValueLiveDeskText([row.title,row.source].join(" ")) &&
-    !/holidays at home|new year.s pack/i.test(row.title)))
+    !/holidays at home|new year.s pack|^juventus$/i.test(row.title.trim()) &&
+    !/\b(?:legends-club|match-program|hospitality)\b/i.test(sourceOrigin(row.source_url)?.pathname || "")))
     .sort((a,b) => Number(original(b))-Number(original(a)) || Date.parse(b.created_at)-Date.parse(a.created_at));
   const fixtures = new Set();
   for (const row of [...market, ...ordered]) {

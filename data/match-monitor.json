@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T11:48:30Z",
+  "updated_at": "2027-01-01T19:43:53Z",
   "match": {
-    "home": "Roma",
+    "home": "Bologna",
     "away": "Juventus",
-    "kickoff": "2026-12-19T19:45:00Z",
+    "kickoff": "2027-01-03T19:45:00Z",
     "competition": "Serie A"
   },
   "formation": {
     "status": "Probabile",
-    "module": "3-4-3",
+    "module": "3-4-2-1",
     "source": "Sky Sport",
-    "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juventus-probabili-formazioni-16-giornata",
-    "updated_at": "2026-12-19T09:00:00Z",
+    "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+    "updated_at": "2027-01-01T18:19:52Z",
     "players": [
       {"name": "Vicario", "x": 0, "z": 7.4},
       {"name": "Kalulu", "x": 3.2, "z": 4.5},
@@ -22,66 +22,35 @@
       {"name": "McKennie", "x": 1.5, "z": 0.6},
       {"name": "Koopmeiners", "x": -1.5, "z": 0.6},
       {"name": "Cambiaso", "x": -4.5, "z": 0.6},
-      {"name": "Nico González", "x": 3.7, "z": -5},
-      {"name": "Woltemade", "x": 0, "z": -5.8},
-      {"name": "Kolo Muani", "x": -3.7, "z": -5}
+      {"name": "Nico González", "x": 2.5, "z": -3.1},
+      {"name": "Kolo Muani", "x": -2.5, "z": -3.1},
+      {"name": "Woltemade", "x": 0, "z": -6.2}
     ],
     "details": [
       {"label": "Nota", "text": "Formazione probabile, non ufficiale."},
-      {"label": "Ballottaggi", "text": "Lucumí-Kelly, Koopmeiners favorito su Douglas Luiz, Nico González-Conceição."},
       {"label": "Squalificati", "text": "Nessuno."},
-      {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara, Cabal e Yildiz (febbre)."}
+      {"label": "Indisponibili", "text": "Locatelli, Thuram, Grabara e Cabal."}
     ]
   },
   "updates": [
     {
-      "category": "Convocati",
-      "title": "Roma-Juventus: Yildiz fuori, Ekhator convocato",
-      "summary": "Sono 23 i convocati: Yildiz resta a Torino per influenza, presenti Ekhator e Kolo Muani.",
-      "detail": "Luciano Spalletti ha convocato 23 giocatori per la trasferta all'Olimpico. Kenan Yildiz non figura nella lista dopo la febbre dei giorni scorsi. Jeff Ekhator è invece a disposizione, così come Randal Kolo Muani al rientro dalla squalifica.",
-      "source": "Juventus.com",
-      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-roma-juventus-i-convocati",
-      "published_at": "2026-12-19T08:46:16Z",
-      "significant": true
-    },
-    {
-      "category": "Conferenza stampa",
-      "title": "Roma, Gasperini conferma il rientro di Rensch",
-      "summary": "Rensch sarà convocato, Hermoso resta da valutare dopo la rifinitura.",
-      "detail": "Nella conferenza del 18 dicembre, Gasperini ha confermato che Rensch si è allenato regolarmente e sarà convocato. Hermoso ha svolto lavoro differenziato e la sua disponibilità resta da verificare.",
+      "category": "Formazione",
+      "title": "Yildiz, possibile rientro a gara in corso",
+      "summary": "Spalletti potrebbe confermare gli undici di Roma. Yildiz è un’opzione dalla panchina.",
+      "detail": "Per la trasferta di Bologna, Spalletti potrebbe riproporre la formazione che ha iniziato la gara all’Olimpico. Nico González e Kolo Muani sono favoriti alle spalle di Woltemade. Yildiz potrebbe entrare a gara in corso.",
       "source": "Sky Sport",
-      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/18/roma-juve-gasperini-conferenza-live",
-      "published_at": "2026-12-18T13:00:00Z",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+      "published_at": "2026-12-31T12:44:08Z",
       "significant": true
     },
     {
-      "category": "Disciplina",
-      "title": "Kolo Muani rientra dalla squalifica",
-      "summary": "Scontati i due turni contro Udinese e Monza, può tornare a disposizione all'Olimpico.",
-      "detail": "Randal Kolo Muani ha scontato i due turni di stop in Serie A. Per la gara con la Roma non ha più vincoli disciplinari.",
+      "category": "Indisponibili",
+      "title": "Bologna-Juventus, quattro assenti tra i bianconeri",
+      "summary": "Fuori Locatelli, Thuram, Grabara e Cabal. Nessuno squalificato.",
+      "detail": "Per la 17ª giornata non sono disponibili Manuel Locatelli, Khéphren Thuram, Kamil Grabara e Juan Cabal. A centrocampo è prevista la conferma di McKennie e Koopmeiners.",
       "source": "Sky Sport",
-      "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
-      "published_at": "2026-12-17T18:29:00Z",
-      "significant": true
-    },
-    {
-      "category": "Conferenza stampa",
-      "title": "Spalletti, niente conferenza alla vigilia",
-      "summary": "Il tecnico bianconero non parlerà in conferenza stampa venerdì 18 dicembre.",
-      "detail": "Alla vigilia di Roma-Juventus non è prevista la conferenza stampa di Luciano Spalletti.",
-      "source": "SportMediaset",
-      "source_url": "https://www.sportmediaset.mediaset.it/calcio/roma-juventus-niente-conferenza-dell-ex-per-spalletti_120240897-202602k.shtml",
-      "published_at": "2026-12-17T16:34:00Z",
-      "significant": true
-    },
-    {
-      "category": "Disciplina",
-      "title": "Roma, Gasperini squalificato contro la Juventus",
-      "summary": "Due giornate di stop dopo il derby con la Lazio. In panchina ci sarà il vice Gritti.",
-      "detail": "Il Giudice Sportivo ha squalificato Gian Piero Gasperini per due giornate dopo l'espulsione nel derby. Il tecnico non sarà in panchina contro Juventus e Frosinone.",
-      "source": "Sky Sport",
-      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/15/gasperini-squalifica-lazio-roma",
-      "published_at": "2026-12-15T15:49:00Z",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+      "published_at": "2026-12-31T12:44:08Z",
       "significant": true
     }
   ]

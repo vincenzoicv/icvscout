@@ -14,7 +14,7 @@
     const load=document.createElement('button');load.type='button';load.className='editorial-social-load';
     const label=()=>{load.textContent=(window.ICVPrivacy?.enabled('external_media')?'Carica video ':'Consenti e carica video ')+provider;};label();
     const close=document.createElement('button');close.type='button';close.className='editorial-social-close';close.textContent='Chiudi video';close.hidden=true;
-    const disclosure=document.createElement('p');disclosure.className='editorial-social-privacy';disclosure.textContent=provider+' riceve dati di navigazione e puo usare cookie.';
+    const disclosure=document.createElement('p');disclosure.className='editorial-social-privacy';disclosure.textContent=provider+' riceve dati di navigazione e può usare cookie.';
     const player={frame,iframe:null,visible:false,dismissed:false,autoLoad(){if(item.kind==='tiktok'&&player.visible&&!player.dismissed&&window.ICVPrivacy?.enabled('external_media'))mount();},close(){player.dismissed=true;if(player.iframe){player.iframe.remove();player.iframe=null;}load.hidden=false;close.hidden=true;label();}};players.add(player);observer.observe(frame);
     function mount(){
       if(player.iframe)return;
@@ -53,7 +53,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
   window.addEventListener('pagehide',()=>stopAll());
   window.addEventListener('icv:privacychange',()=>{for(const player of players){if(!window.ICVPrivacy?.enabled('external_media'))player.close();else{player.dismissed=false;player.autoLoad();}}});
-  window.addEventListener('message',event=>{if(event.origin!=='https://www.tiktok.com'||event.data?.['x-tiktok-player']!==true)return;for(const player of players)if(player.iframe?.contentWindow===event.source&&event.data.type==='onPlayerError'){player.close();const error=player.frame.closest('article').querySelector('.editorial-video-error');error.textContent='TikTok non puo riprodurre questo video. Verifica che sia pubblico e incorporabile.';error.hidden=false;}});
+  window.addEventListener('message',event=>{if(event.origin!=='https://www.tiktok.com'||event.data?.['x-tiktok-player']!==true)return;for(const player of players)if(player.iframe?.contentWindow===event.source&&event.data.type==='onPlayerError'){player.close();const error=player.frame.closest('article').querySelector('.editorial-video-error');error.textContent='TikTok non può riprodurre questo video. Verifica che sia pubblico e incorporabile.';error.hidden=false;}});
   const home=document.getElementById('homeVideos');
   if(home){
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);

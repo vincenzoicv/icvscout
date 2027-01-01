@@ -7,7 +7,7 @@
   const poster=document.getElementById('highlightsPoster'),status=document.getElementById('highlightsStatus');
   let selected=null,timer,firstRender=true;
   function syncConsent(){
-    const label=window.ICVPrivacy?.enabled('external_media')?'Carica highlights YouTube':'Consenti e carica highlights YouTube';
+    const label=window.ICVPrivacy?.enabled('external_media')?'Riproduci highlights YouTube':'Riproduci highlights YouTube e consenti i contenuti esterni';
     play.setAttribute('aria-label',label);play.title=label;
   }
   function closePlayer(focus=false){
@@ -42,7 +42,7 @@
     frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.allowFullscreen=true;
     stage.setAttribute('aria-busy','true');status.textContent='Caricamento YouTube...';
-    frame.addEventListener('load',()=>{clearTimeout(timer);stage.removeAttribute('aria-busy');status.textContent='Se il video non e disponibile qui, scegli Guarda su YouTube.';});
+    frame.addEventListener('load',()=>{clearTimeout(timer);stage.removeAttribute('aria-busy');status.textContent='Se il video non è disponibile qui, scegli Guarda su YouTube.';});
     frame.addEventListener('error',()=>{closePlayer();status.textContent='Player non disponibile. Scegli Guarda su YouTube.';});
     timer=setTimeout(()=>{stage.removeAttribute('aria-busy');status.textContent='Caricamento lento. Puoi scegliere Guarda su YouTube.';},12000);
     embed.hidden=false;embed.append(frame);play.hidden=true;stop.hidden=false;

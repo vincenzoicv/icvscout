@@ -47,6 +47,46 @@ test('editorial grid, mobile controls and footer remain usable across breakpoint
   }
 });
 
+test('Instagram keeps full captions but aligns the three cards',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  const caption='Un anno allo Stadium. '.repeat(12).trim();
+  await page.evaluate(text=>window.renderHomeInstagram(['Juventus','Una serata allo Stadium',text].map((caption,i)=>({
+    post_url:'https://www.instagram.com/p/TEST'+i+'/',cover:'/api/public/instagram-thumbnail?id=13',caption
+  }))),caption);
+  const titles=page.locator('.home-ig-post strong');
+  await expect(titles).toHaveCount(3);
+  await expect(titles.last()).toHaveText(caption);
+  await expect(titles.last()).toHaveCSS('-webkit-line-clamp','2');
+  const bases=await titles.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().bottom));
+  expect(new Set(bases).size).toBe(1);
+});
+
+test('Highlights keeps the artwork unobstructed and loads the player on request',async({page})=>{
+  await page.route('**/api/public/highlights-thumbnail?*',route=>route.fulfill({path:'assets/icv-logo-160.jpg'}));
+  await page.route('https://www.youtube-nocookie.com/embed/**',route=>route.fulfill({contentType:'text/html',body:'<title>Player</title>'}));
+  await page.evaluate(()=>window.ICVHighlights.render({video_id:'lBJZ-dcb0yk',title:'Roma 0 Juventus 3'}));
+  const poster=page.locator('#highlightsPoster');
+  const play=page.locator('#highlightsPlay');
+  const frame=page.locator('#highlightsEmbed iframe');
+  await expect(poster).toHaveCSS('object-fit','contain');
+  await expect(poster).toHaveCSS('transform','none');
+  for(const width of [1920,1440,1024,768,430,390,360]){
+    await page.setViewportSize({width,height:900});
+    await page.locator('#featuredHighlights').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    const box=await poster.boundingBox();
+    const button=await play.boundingBox();
+    expect(box.width/box.height).toBeCloseTo(16/9,2);
+    expect(button.y+button.height).toBeLessThanOrEqual(box.y);
+    expect(box.y+box.height).toBeLessThanOrEqual(900);
+  }
+  await expect(frame).toHaveCount(0);
+  await play.click();
+  await expect(frame).toBeVisible();
+  await page.locator('#highlightsStop').click();
+  await expect(frame).toHaveCount(0);
+  await expect(play).toBeFocused();
+});
+
 test('keyboard focus and the standings menu remain visible in both themes',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   for(const light of [false,true]){

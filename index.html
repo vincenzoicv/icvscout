@@ -842,11 +842,11 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
 .icv-story-play{min-width:0;max-width:100%;padding:0;border:0;}
 .icv-story-poster{display:block;width:100%;max-width:100%;height:100%;object-fit:contain;}
 </style>
-<link rel="stylesheet" href="/assets/home-20261025.min.css?v=20270101-1">
+<link rel="stylesheet" href="/assets/home-20261025.min.css?v=20270101-2">
 <script defer src="/assets/vince-hero.js?v=20261130-2"></script>
-<script defer src="/assets/editorial-videos.js?v=20261013-3"></script>
+<script defer src="/assets/editorial-videos.js?v=20270101-1"></script>
 <script defer src="/assets/featured-conference.js?v=20261128-1"></script>
-<script defer src="/assets/featured-highlights.js?v=20261013-3"></script>
+<script defer src="/assets/featured-highlights.js?v=20270101-1"></script>
 <script defer src="/assets/match-gallery.js?v=20260924-1"></script>
 <script defer src="/assets/icv-stories.js?v=20260831-1"></script>
 <script defer src="/assets/section-pages.js?v=20261004-2"></script>
@@ -1045,16 +1045,18 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
   <section class="featured-highlights" id="featuredHighlights" aria-labelledby="highlightsHeading" hidden>
     <div class="highlights-header">
       <div><span class="highlights-eyebrow">Highlights</span><h2 id="highlightsHeading"></h2></div>
-      <a id="highlightsOriginal" target="_blank" rel="noopener noreferrer">Guarda su YouTube <i class="conference-icon external" aria-hidden="true"></i></a>
+      <div class="highlights-actions">
+        <button id="highlightsPlay" type="button" aria-label="Consenti e carica highlights YouTube" aria-describedby="highlightsPrivacy"><i class="conference-icon play" aria-hidden="true"></i>Riproduci</button>
+        <button id="highlightsStop" type="button" hidden><i class="conference-icon stop" aria-hidden="true"></i>Chiudi video</button>
+        <a id="highlightsOriginal" target="_blank" rel="noopener noreferrer">Guarda su YouTube <i class="conference-icon external" aria-hidden="true"></i></a>
+      </div>
     </div>
     <div class="highlights-stage" id="highlightsStage">
-      <img id="highlightsPoster" alt="" width="480" height="360" loading="lazy" decoding="async">
-      <button id="highlightsPlay" type="button" aria-label="Consenti e carica highlights YouTube" aria-describedby="highlightsPrivacy"><i class="conference-icon play" aria-hidden="true"></i></button>
+      <img id="highlightsPoster" alt="" width="1280" height="720" loading="lazy" decoding="async">
       <div id="highlightsEmbed" hidden></div>
     </div>
     <div class="highlights-footer">
       <p id="highlightsPrivacy">Video YouTube. Il caricamento attiva i contenuti esterni. <a href="#" data-privacy-settings>Preferenze privacy</a></p>
-      <button id="highlightsStop" type="button" hidden><i class="conference-icon stop" aria-hidden="true"></i>Chiudi video</button>
     </div>
     <p id="highlightsStatus" role="status" aria-live="polite"></p>
   </section>
@@ -1084,7 +1086,7 @@ footer{justify-content:center;overflow:hidden;padding:20px 14px calc(96px + env(
           <button class="conference-stop" id="conferenceStop" type="button" hidden><i class="conference-icon stop" aria-hidden="true"></i>Chiudi video</button>
           <a id="conferenceOriginal" target="_blank" rel="noopener noreferrer">Guarda su Instagram <i class="conference-icon external" aria-hidden="true"></i></a>
         </div>
-        <p class="conference-privacy" id="conferencePrivacy">Il player Instagram riceve dati di navigazione e puo usare cookie. <a href="#" data-privacy-settings>Preferenze privacy</a></p>
+        <p class="conference-privacy" id="conferencePrivacy">Il player Instagram riceve dati di navigazione e può usare cookie. <a href="#" data-privacy-settings>Preferenze privacy</a></p>
         <p class="conference-status" id="conferenceStatus" role="status" aria-live="polite"></p>
       </div>
     </div>

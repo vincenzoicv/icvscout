@@ -6796,7 +6796,8 @@ function selectHomeStories(rows, market) {
   for (const row of [...market, ...ordered]) {
     const title = canonicalNewsTitle(row.title || row.note).replace(/\s+(?:aggiornamento|ultime|novita)$/, "");
     const tokens = titleTokens(title);
-    const url = canonicalNewsUrl(row.source_url);
+    const origin = sourceOrigin(row.source_url);
+    const url = canonicalNewsUrl(origin?.href || row.source_url);
     if (!title || seen.some(item => item.title === title || (url && url === item.url) ||
       (tokens.size >= 3 && titleSimilarity(tokens, item.tokens) >= .7))) continue;
     seen.push({title, tokens, url});
@@ -6808,8 +6809,9 @@ function selectHomeStories(rows, market) {
       if (fixtures.has(opponent)) continue;
       fixtures.add(opponent);
     }
-    if (news.length < 3) news.push(row);
-    else deskNews.push(row);
+    const story = origin?.protocol === "https:" ? {...row,source_url:origin.href} : row;
+    if (news.length < 3) news.push(story);
+    else deskNews.push(story);
   }
   return {news, deskNews};
 }
@@ -6896,7 +6898,7 @@ function buildLiveDeskEntries({ news = [], market = [], matches = [] } = {}, lim
   return entries
     .filter(item => {
       const timestamp = new Date(item.occurred_at || 0).getTime();
-      return !timestamp || timestamp >= now - 10 * 86400000 || item.kind === "match";
+      return !!item.status || (timestamp > 0 && timestamp >= now - 10 * 86400000 && timestamp <= now);
     })
     .sort((a, b) => {
       const dateDiff = new Date(b.occurred_at || 0) - new Date(a.occurred_at || 0);

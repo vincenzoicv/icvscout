@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grafiche ICV - Il Calcio di Vince</title>
-<meta name="description" content="Archivio grafiche ICV Scout per Juventus, mercato, statistiche e contenuti social.">
+<title>Grafiche icv - Il Calcio di Vince</title>
+<meta name="description" content="Archivio grafiche icv Scout per Juventus, mercato, statistiche e contenuti social.">
 <link rel="canonical" href="https://ilcalciodivince.com/grafiche">
-<meta property="og:title" content="Grafiche ICV · Il Calcio di Vince">
-<meta property="og:description" content="L'archivio delle grafiche ICV Scout dedicate alla Juventus.">
+<meta property="og:title" content="Grafiche icv · Il Calcio di Vince">
+<meta property="og:description" content="L'archivio delle grafiche icv Scout dedicate alla Juventus.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilcalciodivince.com/grafiche">
 <meta property="og:image" content="https://ilcalciodivince.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Grafiche ICV · Il Calcio di Vince">
-<meta name="twitter:description" content="L'archivio delle grafiche ICV Scout dedicate alla Juventus.">
+<meta name="twitter:title" content="Grafiche icv · Il Calcio di Vince">
+<meta name="twitter:description" content="L'archivio delle grafiche icv Scout dedicate alla Juventus.">
 <meta name="twitter:image" content="https://ilcalciodivince.com/og-image.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#C4962A">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="ICV Scout">
+<meta name="application-name" content="icv Scout">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ICV Scout">
+<meta name="apple-mobile-web-app-title" content="icv Scout">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
@@ -61,13 +61,13 @@ footer{border-top:1px solid var(--bdr);padding:18px 22px;color:var(--t3);font-fa
 <body>
 <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
 <header class="page-header"><div class="page-header-inner">
-  <a class="page-brand" href="/"><img src="/assets/icv-logo-160.jpg" alt="" width="40" height="40"><span class="page-brand-copy"><strong>Il Calcio di Vince</strong><small>ICV Scout</small></span></a>
+  <a class="page-brand" href="/"><img src="/assets/icv-logo-160.jpg" alt="" width="40" height="40"><span class="page-brand-copy"><strong>Il Calcio di Vince</strong><small>icv Scout</small></span></a>
   <nav aria-label="Menu principale"><a href="/">Home</a><details class="classifica-menu"><summary>Classifica</summary><div><a href="/classifica?competizione=serie-a">Serie A</a><a href="/classifica?competizione=europa-league">Europa League</a></div></details><a href="/calendario-juventus">Calendario</a><a href="/media">Media</a><a href="/community">Community</a><a href="/news">News</a><a href="/cerca">Cerca</a></nav>
   <button class="page-theme" id="pageTheme" type="button" aria-label="Cambia tema" aria-pressed="false" title="Cambia tema"><i data-lucide="sun-moon" aria-hidden="true"></i></button>
 </div></header>
 <main id="main-content" tabindex="-1">
   <section class="hero">
-    <div class="eyebrow">Archivio ICV</div>
+    <div class="eyebrow">Archivio icv</div>
     <h1>Grafiche</h1>
     <p>Le immagini pubblicate da Il Calcio di Vince, raccolte in una galleria unica.</p>
     <div class="bar"></div>
@@ -77,7 +77,8 @@ footer{border-top:1px solid var(--bdr);padding:18px 22px;color:var(--t3);font-fa
   </section>
 </main>
 <footer>
-  <span>© 2026 Il Calcio di Vince · ICV Scout</span>
+  <span>© <span data-copyright-year>2027</span> Il Calcio di Vince · icv Scout</span>
+  <script defer src="/assets/copyright.js"></script>
   <nav><a href="/privacy">Privacy</a><a href="/cookie-policy">Cookie</a><a href="/regolamento-community">Regolamento</a><a href="#" data-privacy-settings>Preferenze</a></nav>
 </footer>
 <script>
@@ -89,7 +90,7 @@ function renderGraphics(rows){
   grid.innerHTML = list.map(function(item){
     var tag = item.link_url ? "a" : "div";
     var attrs = item.link_url ? " href='" + esc(item.link_url) + "' target='_blank' rel='noopener'" : "";
-    return "<" + tag + " class='card'" + attrs + "><img src='" + esc(item.image_url) + "' alt='" + esc(item.title || "Grafica ICV") + "' loading='lazy'><h2>" + esc(item.title || "Grafica ICV") + "</h2></" + tag + ">";
+    return "<" + tag + " class='card'" + attrs + "><img src='" + esc(item.image_url) + "' alt='" + esc(item.title || "Grafica icv") + "' loading='lazy'><h2>" + esc(item.title || "Grafica icv") + "</h2></" + tag + ">";
   }).join("");
 }
 fetch("/api/public/graphics?meta=1&limit=48").then(function(response){return response.json();}).then(function(data){renderGraphics(data || []);}).catch(function(){document.getElementById("graphicsArchive").innerHTML = "<div class='empty'>Grafiche non disponibili</div>";});

@@ -42,7 +42,7 @@
     var title = document.createElement("strong"), detail = document.createElement("span");
     title.style.overflowWrap = "anywhere";
     title.textContent = type === "players" ? item.name : type === "profiles" ? item.display_name : type === "posts" ? item.author && item.author.display_name || "Community" : item.title;
-    detail.textContent = type === "players" ? (item.news_count || 0) + " news" : type === "profiles" ? "@" + item.username : item.body || "News ICV";
+    detail.textContent = type === "players" ? (item.news_count || 0) + " news" : type === "profiles" ? "@" + item.username : item.body || "News icv";
     copy.append(title, detail);
     element.append(copy);
     return element;
@@ -67,7 +67,7 @@
       var data = await communityApi("search?q=" + encodeURIComponent(q), { signal: controller.signal });
       if (current !== request) return;
       var count = 0;
-      [["players", "Giocatori"], ["profiles", "Profili"], ["posts", "Discussioni"], ["news", "News ICV"]].forEach(function (group) {
+      [["players", "Giocatori"], ["profiles", "Profili"], ["posts", "Discussioni"], ["news", "News icv"]].forEach(function (group) {
         var items = Array.isArray(data[group[0]]) ? data[group[0]] : [];
         if (!items.length) return;
         var heading = document.createElement("h3");

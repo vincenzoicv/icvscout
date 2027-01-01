@@ -35,7 +35,7 @@ test('context links connect search to the player archive and market',async({page
   await page.route('**/api/public/players?**',route=>route.fulfill({json:[{name:'Bremer',slug:'bremer',market:[],news_count:1}]}));
   await page.route('**/api/public/home',route=>route.fulfill({json:{market:[]}}));
   await page.goto('/cerca.html',{waitUntil:'domcontentloaded'});
-  const nav=page.getByRole('navigation',{name:'Archivi ICV'});
+  const nav=page.getByRole('navigation',{name:'Archivi icv'});
   await nav.getByRole('link',{name:'Giocatori',exact:true}).click();
   await expect(page).toHaveURL(/\/giocatori/);
   await expect(page.locator('.player-index-row')).toContainText('Bremer');

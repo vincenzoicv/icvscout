@@ -1,6 +1,6 @@
 {
-  "name": "ICV Scout - Il Calcio di Vince",
-  "short_name": "ICV Scout",
+  "name": "icv Scout - Il Calcio di Vince",
+  "short_name": "icv Scout",
   "description": "Formazioni, analisi tattiche, statistiche e mercato della Juventus.",
   "id": "/",
   "start_url": "/?source=pwa",
@@ -42,33 +42,33 @@
     {
       "name": "Home",
       "short_name": "Home",
-      "description": "Apri la home di ICV Scout",
+      "description": "Apri la home di icv Scout",
       "url": "/",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Mercato",
       "short_name": "Mercato",
-      "description": "Apri il radar mercato ICV",
+      "description": "Apri il radar mercato icv",
       "url": "/mercato",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Grafiche",
       "short_name": "Grafiche",
-      "description": "Apri l'archivio grafiche ICV",
+      "description": "Apri l'archivio grafiche icv",
       "url": "/grafiche",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "News",
       "short_name": "News",
-      "description": "Vai alle ultime news ICV",
+      "description": "Vai alle ultime news icv",
       "url": "/#news",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "ICV Community",
+      "name": "icv Community",
       "short_name": "Community",
       "description": "Apri la community bianconera",
       "url": "/community",

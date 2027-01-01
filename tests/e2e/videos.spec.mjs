@@ -1,19 +1,30 @@
 import {test,expect} from '@playwright/test';
 const videos=Array.from({length:4},(_,i)=>({id:'00000000-0000-0000-0000-00000000000'+i,title:'Video di prova '+i,description:'Anteprima privata della sezione video',published_at:'2026-10-0'+(5-i)+'T12:00:00Z',url:'/api/public/video-file?id=00000000-0000-0000-0000-00000000000'+i,poster:null,captions:null}));
 test('TikTok: anteprima automatica con consenso salvato, senza autoplay',async({page},info)=>{
+  await page.route('https://embeds.iubenda.com/**',route=>route.fulfill({contentType:'text/javascript',body:`
+    window._iub.cs={api:{
+      isPreferenceExpressed:()=>true,
+      getPreferences:()=>({purposes:{3:localStorage.getItem('test-media')==='yes'}})
+    }};
+    window._iub.csConfiguration.callback.onReady();
+  `}));
+  const consent=enabled=>page.evaluate(value=>{
+    localStorage.setItem('test-media',value?'yes':'no');
+    window._iub.csConfiguration.callback.onPreferenceChange();
+  },enabled);
   const item={...videos[0],kind:'tiktok',source_url:'https://www.tiktok.com/@scout2015/video/6718335390845095173',url:null};
   await page.route('https://www.tiktok.com/**',route=>route.fulfill({body:'<p>Player TikTok</p>',contentType:'text/html'}));
   await page.route('**/api/public/videos',route=>route.fulfill({json:{videos:[item]}}));
   await page.goto('/');await expect(page.locator('#homeVideoList article')).toHaveCount(1);
   await expect(page.locator('#homeVideoList iframe')).toHaveCount(0);
-  await page.evaluate(()=>ICVPrivacy.save({...ICVPrivacy.get(),external_media:true}));
+  await consent(true);
   await page.locator('#homeVideos').scrollIntoViewIfNeeded();
   await expect(page.locator('#homeVideoList iframe')).toHaveAttribute('src',/autoplay=0/);
   await page.screenshot({path:'/tmp/icv-tiktok-auto-'+info.project.name+'.png'});
   await page.reload();await page.locator('#homeVideos').scrollIntoViewIfNeeded();
   await expect(page.locator('#homeVideoList iframe')).toHaveCount(1);
   await page.locator('.editorial-social-close').click();await expect(page.locator('#homeVideoList iframe')).toHaveCount(0);
-  await page.evaluate(()=>ICVPrivacy.save({...ICVPrivacy.get(),external_media:false}));
+  await consent(false);
   await page.reload();await page.locator('#homeVideos').scrollIntoViewIfNeeded();await expect(page.locator('#homeVideoList iframe')).toHaveCount(0);
 });
 test('social: nessun iframe prima del consenso, player interno e revoca immediata',async({page},info)=>{

@@ -26,6 +26,24 @@ test('la home assegna ogni notizia a un solo spazio e distingue le firme ICV', a
   assert.equal(data.live_desk.length,1);
 });
 
+test('la home riconosce le fonti dietro Bing e non rilancia vecchie interviste come live',async t=>{
+  const direct='https://www.juventus.com/it/news/articoli/roma-juventus';
+  const rows=[
+    {title:'Roma-Juventus | Le interviste',source_url:'http://www.bing.com/news/apiclick.aspx?url='+encodeURIComponent(direct)},
+    {title:'Voci bianconere',source_url:direct},
+    {title:'Allenamento della squadra'},
+    {title:'La conferenza del tecnico'},
+    {title:'Le formazioni di dicembre'}
+  ].map((row,i)=>({...row,id:i+1,visible:true,category:'juventus',source:'Juventus.com',created_at:new Date(Date.now()-(i===4?14*86400000:i*1000)).toISOString()}));
+  t.mock.method(globalThis,'fetch',async input=>Response.json(new URL(input).pathname.endsWith('/news')?rows:[]));
+  const response=await onRequest({request:new Request('https://example.test/api/public/home'),env});
+  const data=await response.json();
+  assert.equal(data.news[0].source_url,direct);
+  assert.equal(data.news.length,3);
+  assert.ok(!data.news.some(row=>row.title==='Voci bianconere'));
+  assert.deepEqual(data.live_desk,[]);
+});
+
 test('le copertine Instagram sono limitate ai post pubblici e ai CDN autorizzati',async t=>{
   let rows=[];
   t.mock.method(globalThis,'fetch',async input=>{

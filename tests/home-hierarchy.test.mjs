@@ -31,7 +31,7 @@ test('every news card opens its source or an internal detail with safe external-
   assert.ok(home.includes('var destination = sourceUrl || (n.id ? "/community?news=" + encodeURIComponent(n.id) : "/#news");'));
   assert.ok(home.includes("class='news-card-link'"));
   assert.ok(home.includes('(external ? " target=\'_blank\' rel=\'noopener noreferrer\'" : "")'));
-  assert.ok(home.includes('external ? "Apri fonte" : "Leggi su ICV"'));
+  assert.ok(home.includes('external ? "Apri fonte" : "Leggi su icv"'));
   assert.ok(!home.includes("class='news-card-static'"));
   assert.match(home,/function renderHomeNews\(news\)/);
   assert.ok(home.includes("class='home-news-story'"));

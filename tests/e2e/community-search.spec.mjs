@@ -4,6 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https:\/\//, route => route.abort());
   await page.route("**/api/community/**", route => route.fulfill({ json: { configured: false, posts: [], profiles: [], players: [], items: [] } }));
   await page.goto("/community.html");
+  await page.getByRole("button",{name:"Rifiuta tutti",exact:true}).click();
   await page.evaluate(() => openSearch());
 });
 
@@ -47,7 +48,7 @@ test("editing a query prevents an older response from replacing results", async 
   await page.locator("#searchModal .publish").click();
   await page.getByRole("searchbox").fill("Nuova");
   await page.locator("#searchModal .publish").click();
-  await expect(page.getByRole("link", { name: "Nuova notizia News ICV" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Nuova notizia News icv" })).toBeVisible();
   await page.waitForTimeout(450);
   await expect(page.locator("#searchResults")).not.toContainText("Vecchia notizia");
   await page.setViewportSize({ width: 320, height: 740 });

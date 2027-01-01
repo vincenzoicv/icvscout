@@ -10,7 +10,7 @@ test('editorial pages share the same complete navigation and brand treatment',()
     const html=file(page);
     assert.match(html,/class="page-header"/);
     assert.match(html,/class="page-brand-copy"/);
-    assert.match(html,/<strong>Il Calcio di Vince<\/strong><small>ICV Scout<\/small>/);
+    assert.match(html,/<strong>Il Calcio di Vince<\/strong><small>icv Scout<\/small>/);
     assert.match(html,/<nav aria-label="Menu principale">/);
     for(const href of ['/','/classifica?competizione=serie-a','/classifica?competizione=europa-league','/calendario-juventus','/media','/community','/news']){
       assert.match(html,new RegExp(`href="${href.replace(/[?]/g,'\\?')}"`));
@@ -30,7 +30,7 @@ test('News ha un archivio dedicato con ricerca e link espliciti a fonte e discus
   assert.match(js,/\/api\/public\/news\?limit=30/);
   assert.match(js,/Apri la fonte/);
   assert.match(js,/<h2><a href=/);
-  assert.match(js,/Discussione ICV/);
+  assert.match(js,/Discussione icv/);
   assert.match(js,/url\.protocol==='https:'/);
 });
 
@@ -47,7 +47,7 @@ test('shared header stays visible and synchronizes the browser theme color',()=>
 test('all editorial destinations expose the same navigation and primary brand',()=>{
   for(const page of [...editorialPages,'news.html','partita.html','cerca.html','mercato.html','grafiche.html','giocatore.html']){
     const html=file(page);
-    assert.match(html,/<strong>Il Calcio di Vince<\/strong><small>ICV Scout<\/small>/);
+    assert.match(html,/<strong>Il Calcio di Vince<\/strong><small>icv Scout<\/small>/);
     for(const href of ['/','/classifica?competizione=serie-a','/classifica?competizione=europa-league','/calendario-juventus','/media','/community','/news','/cerca']){
       assert.ok(html.includes('href="'+href+'"'),page+' missing '+href);
     }

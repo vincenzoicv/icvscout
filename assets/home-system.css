@@ -128,18 +128,55 @@ body header .hsocial :is(a,button),body.light header .hsocial :is(a,button){
 body header .hsocial :is(a,button)::before,body .mob-nav button::before{display:none}
 body header .hsocial :is(a,button):hover,body.light header .hsocial :is(a,button):hover{background:var(--accent-tint);color:var(--accent)}
 body header .hsocial .install-app-btn{color:var(--accent);border-color:var(--accent-edge);padding:0 12px}
-body header .hsocial .theme-toggle{border:var(--frame);min-width:44px;padding:0 10px;gap:6px}
-body header .theme-toggle-knob,body.light header .theme-toggle-knob{width:20px;height:20px;background:none;color:var(--muted);box-shadow:none}
-body header .theme-toggle-label{font-size:14px}
+/* The glass thumb moves independently of the label, keeping the header width fixed. */
+body header .hsocial #themeBtn{
+  --track:100px;
+  --travel:calc(var(--track) - 44px);
+  --position:0px;
+  --fill:rgb(255 255 255 / 11%);
+  --glass:rgb(255 255 255 / 6%);
+  --rim:rgb(255 255 255 / 32%);
+  width:var(--track);height:44px;flex:none;padding:0;gap:0;flex-direction:row;
+  background:var(--fill);color:var(--paper);border:0;border-radius:var(--chip);
+  box-shadow:inset 0 0 0 1px var(--rule);touch-action:pan-y;user-select:none;
+  -webkit-user-select:none;transition:background .2s ease;
+}
+body.light header .hsocial #themeBtn{
+  --position:var(--travel);--fill:rgb(30 30 30 / 9%);--glass:rgb(255 255 255 / 78%);
+  --rim:rgb(255 255 255 / 94%);
+}
+body header .hsocial #themeBtn:hover{box-shadow:inset 0 0 0 1px var(--accent-edge)}
+body header #themeBtn .theme-toggle-knob{
+  position:absolute;left:4px;top:4px;width:36px;height:36px;color:var(--paper);
+  transform:translateX(var(--drag,var(--position)));
+  background:linear-gradient(145deg,rgb(255 255 255 / 18%),transparent 50%),var(--glass);
+  box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 3px rgb(255 255 255 / 24%),
+    inset 0 -2px 3px rgb(255 255 255 / 10%),0 2px 5px rgb(0 0 0 / 22%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),background .2s ease;
+}
+body header #themeBtn .theme-toggle-label{
+  position:absolute;left:44px;width:var(--travel);text-align:center;font-size:14px;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1);
+}
+body.light header #themeBtn .theme-toggle-label{transform:translateX(-44px)}
+body header #themeBtn .theme-icon{width:19px;height:19px}
+body header #themeBtn[data-dragging] .theme-toggle-knob{transition:none}
+body header #themeBtn[data-dragging] .theme-toggle-label{opacity:0}
+@media(prefers-reduced-motion:reduce){
+  body header .hsocial #themeBtn,body header #themeBtn *{transition:none!important}
+}
 @media(max-width:1100px){
   body header nav.icv-pill-nav>:is(a,button),body header nav.icv-pill-nav>details>summary{padding-inline:7px;font-size:14px!important}
   body header .hsocial{gap:1px}
+  body header .hsocial #themeBtn{--track:70px}
   body header .hsocial .theme-toggle-label{display:none}
 }
 @media(min-width:769px) and (max-width:980px){
   body{--bar:108px}
   body>header{flex-wrap:wrap;align-content:center;gap:6px}
   body header nav.icv-pill-nav{order:3;flex:0 0 100%;justify-content:center;gap:12px}
+  body header .hsocial #themeBtn{--track:100px}
   body header .hsocial .theme-toggle-label{display:block}
 }
 @media(max-width:768px){
@@ -159,9 +196,8 @@ body header .theme-toggle-label{font-size:14px}
   body header .hlogo{gap:6px}
   body header .hlogo-main{font-size:15px}
   body header .hsocial .install-app-btn{padding:0 8px}
-  body header .hsocial .theme-toggle{padding:0 6px}
 }
-@media(max-width:360px){body header .hlogo img{width:36px;height:36px}body header .hlogo-main{font-size:14px}}
+@media(max-width:374px){body header .hsocial #themeBtn{--track:44px}body header .hlogo img{width:36px;height:36px}body header .hlogo-main{font-size:14px}}
 
 /* The wordmark is the only use of the italic serif. */
 body .hero{
@@ -276,7 +312,7 @@ body .icv-privacy-reopen{min-height:44px;font:600 14px/1.3 var(--icv-font-body)!
   body .site-footer{margin-top:24px;padding-top:24px;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
   body .icv-privacy-reopen{
     bottom:auto!important;top:10px;
-    right:calc(var(--gutter) + 282px)!important;
+    right:calc(var(--gutter) + 308px)!important;
     width:44px;padding:0!important;overflow:hidden;font-size:0!important;
     color:var(--muted)!important;background:none!important;border:0!important;
   }
@@ -286,7 +322,8 @@ body .icv-privacy-reopen{min-height:44px;font:600 14px/1.3 var(--icv-font-body)!
     mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6zM8 12l3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat;
   }
 }
-@media(max-width:520px){body .icv-privacy-reopen{right:calc(var(--gutter) + 136px)!important}}
+@media(max-width:520px){body .icv-privacy-reopen{right:calc(var(--gutter) + 162px)!important}}
+@media(max-width:374px){body .icv-privacy-reopen{right:calc(var(--gutter) + 136px)!important}}
 @media(max-width:340px){body .icv-privacy-reopen{top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;right:10px!important;background:var(--raised)!important}}
 @media(max-width:540px){
   .site-footer .footer-grid{grid-template-columns:1fr;gap:16px}

@@ -7,7 +7,7 @@ test.beforeEach(async({page})=>{
   await page.route('**/api/public/home',route=>route.fulfill({json:{
     news:[{id:1,title:'Dal campo',category:'juventus',source:'Juventus.com'}],
     market:[{note:'Mercato Juventus',source_name:'Sky Sport'}],
-    live_desk:[{title:'La conferenza',source:'Juventus.com',label:'Campo'}],
+    live_desk:[{title:'La conferenza',source:'Juventus.com',label:'Campo',occurred_at:new Date().toISOString()}],
     social:[{post_url:'https://www.instagram.com/reel/TEST/',cover:'/api/public/instagram-thumbnail?id=13',caption:'Un anno allo Stadium'}]
   }}));
   await page.route('**/api/public/instagram-thumbnail?id=13',route=>route.fulfill({path:'assets/icv-logo-160.jpg'}));
@@ -45,6 +45,16 @@ test('editorial grid, mobile controls and footer remain usable across breakpoint
     expect(result,'viewport '+width).toMatchObject({overflow:false,navClipped:false,headerOverlap:false,footerOverlap:false,gridAligned:true,controls:true});
     expect(result.coverRatio).toBeCloseTo(.8,2);
   }
+});
+
+test('the homepage uses the article date and hides stale desk items',async({page})=>{
+  const result=await page.evaluate(()=>{
+    const headline=window.homeMarketHeadline({note:'Contatti per Bernasconi (oggi 31 dicembre 2026)',updated_at:'2027-01-01T12:31:40Z'});
+    window.renderLiveDesk([{title:'Interviste',kind:'match',occurred_at:new Date(Date.now()-3*86400000).toISOString()},{title:'Verso la partita',status:'pre_match',occurred_at:new Date().toISOString()}]);
+    return {headline,hidden:document.getElementById('homeLiveDeskPanel').hidden};
+  });
+  expect(result).toEqual({headline:{title:'Contatti per Bernasconi',date:'31 dic'},hidden:true});
+  await expect(page.locator('[data-copyright-year]')).toHaveText(new Date().toLocaleDateString('it-IT',{year:'numeric',timeZone:'Europe/Rome'}));
 });
 
 test('Instagram keeps full captions but aligns the three cards',async({page})=>{
@@ -96,6 +106,7 @@ test('a missing conference poster never collapses the active Instagram player',a
   });
   const poster=page.locator('#conferencePoster');
   const frame=page.locator('#conferenceEmbed iframe');
+  await expect(page.locator('#featuredConference button[aria-describedby="conferencePrivacy"]')).toHaveCount(1);
   await expect(poster).toBeVisible();
   for(const id of [1,2]){
     await page.locator('.conference-choice[data-id="'+id+'"]').click();
@@ -113,6 +124,36 @@ test('a missing conference poster never collapses the active Instagram player',a
     await expect(frame).toHaveCount(0);
     await expect(page.locator('#conferenceLoad')).toBeFocused();
   }
+});
+
+test('theme switch supports short drags, full slides, keyboard and persistence',async({page})=>{
+  const toggle=page.getByRole('button',{name:'Tema chiaro'});
+  const thumb=toggle.locator('.theme-toggle-knob');
+  await expect(thumb).toHaveCSS('transition-duration','0s');
+  const slide=async distance=>{
+    const box=await thumb.boundingBox();
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+distance,y,{steps:5});
+    await page.mouse.up();
+  };
+  await slide(10);
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  await slide(48);
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  await slide(-48);
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  await toggle.press('Space');
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  await expect(toggle).toHaveCSS('outline-style','solid');
+  await page.setViewportSize({width:390,height:844});
+  await slide(-23);
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
 });
 
 test('keyboard focus and the standings menu remain visible in both themes',async({page})=>{

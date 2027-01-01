@@ -8,6 +8,7 @@
   const stop=document.getElementById('conferenceStop');
   const status=document.getElementById('conferenceStatus');
   const poster=document.getElementById('conferencePoster');
+  const posterPlay=document.getElementById('conferencePosterPlay');
   let selected=null, pending=null, timer, firstRender=true, choices=[], userChoice=null;
   const recent=document.getElementById('conferenceRecent'), choiceList=document.getElementById('conferenceChoices');
   function valid(value) { return value && postUrl(value.post_url) && Number.isFinite(Date.parse(value.published_at)); }
@@ -55,7 +56,7 @@
   }
   function syncConsent() {
     load.querySelector('span').textContent=window.ICVPrivacy?.enabled('external_media') ? 'Carica video Instagram' : 'Consenti e carica video';
-    document.getElementById('conferencePosterPlay').setAttribute('aria-label',load.querySelector('span').textContent);
+    posterPlay?.setAttribute('aria-label',load.querySelector('span').textContent);
   }
   function closePlayer(focus) {
     clearTimeout(timer);embed.replaceChildren();embed.hidden=true;
@@ -98,7 +99,7 @@
     firstRender=false;
   }
   load.addEventListener('click',openPlayer);
-  document.getElementById('conferencePosterPlay').addEventListener('click',openPlayer);
+  posterPlay?.addEventListener('click',openPlayer);
   stop.addEventListener('click',()=>closePlayer(true));
   poster.addEventListener('error',()=>{poster.hidden=true;status.textContent='Anteprima non disponibile. Il video resta accessibile su Instagram.';});
   window.addEventListener('icv:privacychange',()=>{syncConsent();if(!window.ICVPrivacy?.enabled('external_media'))closePlayer(false);});

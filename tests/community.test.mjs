@@ -861,7 +861,7 @@ test("i collegamenti intelligenti uniscono giocatori, news, mercato e Community"
     read("index.html"),
     read("_redirects"),
   ]);
-  for (const marker of ["ICV Player Hub", "Ultime notizie", "Mercato Board", "Discussioni"]) {
+  for (const marker of ["icv Player Hub", "Ultime notizie", "Mercato Board", "Discussioni"]) {
     assert.ok(page.includes(marker), `manca ${marker}`);
   }
   assert.ok(market.includes("/giocatore?slug="));
@@ -988,7 +988,7 @@ test("la Community espone discovery, sondaggi e conversazioni evolute", async ()
     "function timeUntil",
     "openPostPermalink",
     "openCommunitySettings",
-    "Nota ICV",
+    "Nota icv",
   ]) assert.ok(html.includes(marker), `manca ${marker}`);
 });
 
@@ -1047,7 +1047,7 @@ test("privacy, regolamento e sitemap sono pubblicabili", async () => {
   ]);
   assert.match(privacy, /cancellare definitivamente account e dati/i);
   assert.match(privacy, /Supabase/);
-  assert.match(cookies, /Statistiche ICV/);
+  assert.match(cookies, /Statistiche icv/);
   assert.match(cookies, /data-privacy-settings/);
   assert.match(rules, /Moderazione/);
   assert.match(sitemap, /<loc>https:\/\/ilcalciodivince\.com\/privacy<\/loc>/);
@@ -1329,7 +1329,7 @@ test("la rifinitura segmenta notifiche, spiega le fonti e monitora le automazion
     read("icv_admin.html"),
     read("functions/api/[[path]].js"),
   ]);
-  for (const marker of ["Interazioni", "Aggiornamenti ICV", "icv_notification_filter", "notificationTypeMeta"]) {
+  for (const marker of ["Interazioni", "Aggiornamenti icv", "icv_notification_filter", "notificationTypeMeta"]) {
     assert.ok(community.includes(marker), `manca ${marker}`);
   }
   for (const marker of ["Salute Automazioni", "reliability-guide", "updateContentFilters", "renderAutomationMonitor"]) {

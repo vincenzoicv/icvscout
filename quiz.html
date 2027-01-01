@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quanto sei juventino? · ICV Scout</title>
-<meta name="description" content="Quiz ICV Scout: scopri che tipo di tifoso juventino sei e resta aggiornato con Il Calcio di Vince.">
-<meta property="og:title" content="Quanto sei juventino? · ICV Scout">
-<meta property="og:description" content="10 domande, un profilo bianconero e i link ICV per seguire news, mercato e Mondiali.">
+<title>Quanto sei juventino? · icv Scout</title>
+<meta name="description" content="Quiz icv Scout: scopri che tipo di tifoso juventino sei e resta aggiornato con Il Calcio di Vince.">
+<meta property="og:title" content="Quanto sei juventino? · icv Scout">
+<meta property="og:description" content="10 domande, un profilo bianconero e i link icv per seguire news, mercato e Mondiali.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilcalciodivince.com/quiz">
 <script defer src="/assets/turnstile.js"></script>
 <meta property="og:image" content="https://ilcalciodivince.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quanto sei juventino? · ICV Scout">
+<meta name="twitter:title" content="Quanto sei juventino? · icv Scout">
 <meta name="twitter:description" content="10 domande per scoprire il tuo profilo bianconero.">
 <meta name="twitter:image" content="https://ilcalciodivince.com/og-image.png">
 <link rel="canonical" href="https://ilcalciodivince.com/quiz">
@@ -318,7 +318,7 @@ h1 em{font-style:normal;color:var(--gold-2)}
   <a class="brand" href="/">
     <strong>ICV</strong>
     <span aria-hidden="true"></span>
-    <b>Quiz ICV</b>
+    <b>Quiz icv</b>
   </a>
   <div class="top-actions">
     <a class="pill" href="/community">Community</a>
@@ -357,14 +357,14 @@ h1 em{font-style:normal;color:var(--gold-2)}
 
   <section class="wrap result-card" id="resultCard">
     <h2>Scopri che tipo di juventino sei</h2>
-    <p>Inserisci la mail: ti mandiamo il profilo finale e tutti i link ICV per restare aggiornato sulla Juventus.</p>
+    <p>Inserisci la mail: ti mandiamo il profilo finale e tutti i link icv per restare aggiornato sulla Juventus.</p>
     <form class="mail-box" id="leadForm">
       <label class="hidden-field">Non compilare <input name="website" autocomplete="off"></label>
       <label class="visually-hidden" for="emailInput">Indirizzo email</label>
       <input id="emailInput" type="email" name="email" placeholder="La tua email" autocomplete="email" required>
       <button type="submit">Ricevi risultato</button>
     </form>
-    <div class="form-note">Il risultato non viene mostrato qui: lo ricevi direttamente via email. Usiamo il tuo indirizzo solo per il quiz e gli aggiornamenti ICV, con disiscrizione sempre disponibile.</div>
+    <div class="form-note">Il risultato non viene mostrato qui: lo ricevi direttamente via email. Usiamo il tuo indirizzo solo per il quiz e gli aggiornamenti icv, con disiscrizione sempre disponibile.</div>
     <div class="status" id="formStatus"></div>
     <div class="controls">
       <button class="control-btn" type="button" id="restartBtn">Rifai il quiz</button>
@@ -373,7 +373,8 @@ h1 em{font-style:normal;color:var(--gold-2)}
 </main>
 
 <footer class="footer">
-  <div class="wrap">© 2026 Il Calcio di Vince · ICV Scout · <a href="/privacy">Privacy</a> · <a href="/cookie-policy">Cookie</a> · <a href="/regolamento-community">Regolamento</a> · <a href="#" data-privacy-settings>Preferenze</a></div>
+  <div class="wrap">© <span data-copyright-year>2027</span> Il Calcio di Vince · icv Scout · <a href="/privacy">Privacy</a> · <a href="/cookie-policy">Cookie</a> · <a href="/regolamento-community">Regolamento</a> · <a href="#" data-privacy-settings>Preferenze</a></div>
+  <script defer src="/assets/copyright.js"></script>
 </footer>
 
 <script>
@@ -475,7 +476,7 @@ const profiles = [
     min:10,
     max:17,
     title:"Tifoso occasionale",
-    text:"La Juve ti interessa, ma scegli i momenti. ICV può essere il tuo riepilogo pulito: poche cose, buone fonti, niente confusione."
+    text:"La Juve ti interessa, ma scegli i momenti. icv può essere il tuo riepilogo pulito: poche cose, buone fonti, niente confusione."
   },
   {
     min:18,
@@ -492,7 +493,7 @@ const profiles = [
   {
     min:34,
     max:38,
-    title:"Scout ICV",
+    title:"Scout icv",
     text:"Sei il tipo che legge la partita e pesa le notizie. Fonti, ruoli, calendario e mercato per te sono parti dello stesso quadro."
   },
   {
@@ -626,8 +627,8 @@ document.getElementById("leadForm").addEventListener("submit",async(event)=>{
     }
     formStatus.style.color = "var(--green)";
     formStatus.textContent = data.sent
-      ? "Perfetto: controlla la mail, il tuo profilo ICV è in arrivo."
-      : "Perfetto: abbiamo ricevuto la tua mail. Il profilo ICV sarà inviato appena l'invio automatico è attivo.";
+      ? "Perfetto: controlla la mail, il tuo profilo icv è in arrivo."
+      : "Perfetto: abbiamo ricevuto la tua mail. Il profilo icv sarà inviato appena l'invio automatico è attivo.";
     form.reset();
   }catch(err){
     formStatus.style.color = "var(--red)";

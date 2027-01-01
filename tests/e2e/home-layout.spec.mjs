@@ -87,6 +87,34 @@ test('Highlights keeps the artwork unobstructed and loads the player on request'
   await expect(play).toBeFocused();
 });
 
+test('a missing conference poster never collapses the active Instagram player',async({page})=>{
+  await page.route('**/api/public/conference-thumbnail?*',route=>route.fulfill({path:'assets/icv-logo-160.jpg'}));
+  await page.route('https://www.instagram.com/reel/**',route=>route.fulfill({contentType:'text/html',body:'<title>Player</title>'}));
+  await page.evaluate(()=>{
+    const first={id:1,title:'Conferenza 1',published_at:'2026-12-20',post_url:'https://www.instagram.com/reel/FIRST/',thumbnail_url:'/api/public/conference-thumbnail?id=1&v=1'};
+    window.ICVConference.render(first,[{...first,id:2,title:'Conferenza 2',post_url:'https://www.instagram.com/reel/SECOND/',thumbnail_url:''}]);
+  });
+  const poster=page.locator('#conferencePoster');
+  const frame=page.locator('#conferenceEmbed iframe');
+  await expect(poster).toBeVisible();
+  for(const id of [1,2]){
+    await page.locator('.conference-choice[data-id="'+id+'"]').click();
+    if(id===2)await expect(poster).toBeHidden();
+    await page.locator('#conferenceLoad').click();
+    await expect(frame).toBeVisible();
+    for(const width of [1440,390,360]){
+      await page.setViewportSize({width,height:900});
+      const box=await frame.boundingBox();
+      expect(box.height).toBeGreaterThan(420);
+      expect(box.width/box.height).toBeCloseTo(9/16,2);
+      expect(box.right ?? box.x+box.width).toBeLessThanOrEqual(width);
+    }
+    await page.locator('#conferenceStop').click();
+    await expect(frame).toHaveCount(0);
+    await expect(page.locator('#conferenceLoad')).toBeFocused();
+  }
+});
+
 test('keyboard focus and the standings menu remain visible in both themes',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   for(const light of [false,true]){
